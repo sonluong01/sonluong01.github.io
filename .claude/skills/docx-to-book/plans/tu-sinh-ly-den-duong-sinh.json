@@ -1,0 +1,568 @@
+{
+  "_source": "Internet Archive item tusinhlydenduongsinh: the scan PDF (\"…Nguyễn Khắc Viện.pdf\", 108 pp, ~240 dpi bitonal) re-OCR'd with macOS Vision (kc-viet-1/ocr/vocr.js) and fused word-by-word with the IA text layer from \"…_text.pdf\" (kcl_vote.py); paragraphs + figures by tsl_layout.py (figures = full-width bands between running text, text set beside a figure kept; a period followed by a lowercase word is read as a comma — 121 of them) and fed as .docx. The EPUB in dl2/ is the same IA OCR without paragraphs and was not used. Cover = page 1 of the scan; pp.1-3 (title pages), 105-108 (Mục lục, colophon) not included.",
+  "_generated": "kc-viet-1/gen_tsl.py",
+  "_chapters": "Book's own parts; \"Cơ thể trước thử thách\" (~6.6k words) split in two at its numbered sections; numbered sub-headings -> h3. Figure legends kept as italic text, footnotes as <small> right after the paragraph that cites them.",
+  "source": "tu-sinh-ly-den-duong-sinh.docx",
+  "output": "../../../../books/tu-sinh-ly-den-duong-sinh",
+  "work": "../work",
+  "title": "Từ sinh lý đến dưỡng sinh",
+  "byline": "Bác sĩ Nguyễn Khắc Viện",
+  "cover": 0,
+  "chapters": {
+    "3": "Lời tựa · Lời giới thiệu",
+    "22": "Phần một: Từ sinh lý — Bộ máy sinh lý",
+    "143": "Cơ thể trước thử thách — Cố gắng cơ bắp · Kích động và phản ứng nội tại",
+    "187": "Cơ thể trước thử thách — Trương lực cơ bắp · Đòi hỏi của thời đại",
+    "241": "Phần hai: Tập luyện dưỡng sinh — Khí công, nội công",
+    "295": "Nghệ thuật vận động",
+    "407": "Tập tĩnh - Luyện ý",
+    "454": "Võ dưỡng sinh"
+  },
+  "sections": {
+    "3": "Lời tựa",
+    "15": "Lời giới thiệu",
+    "24": "1. Thế nào là sức khỏe tốt?",
+    "52": "2. Sự trao đổi chất và năng lượng",
+    "65": "3. Hoạt động của Thần kinh",
+    "95": "4. Hệ thống nội tiết",
+    "118": "5. Thần kinh và cơ bắp",
+    "144": "1. Cố gắng cơ bắp",
+    "165": "2. Kích động và phản ứng nội tại",
+    "187": "3. Trương lực cơ bắp",
+    "214": "4. Đòi hỏi của thời đại",
+    "243": "1. Động tác thở",
+    "263": "2. Vận dụng hơi thở",
+    "284": "3. Trình tự tập thở",
+    "297": "1. Tập cột sống",
+    "309": "2. Tập hai chi dưới",
+    "314": "3. Tập hai chi trên",
+    "324": "4. Tập vận động tổng hợp",
+    "351": "5. Tập võ",
+    "408": "1. Tập Tĩnh",
+    "417": "2. Thư giãn",
+    "440": "3. Đẻ không đau"
+  },
+  "drop": [
+    22,
+    23,
+    24,
+    31,
+    32,
+    39,
+    52,
+    58,
+    62,
+    63,
+    65,
+    87,
+    95,
+    117,
+    118,
+    131,
+    132,
+    133,
+    137,
+    143,
+    144,
+    165,
+    185,
+    187,
+    214,
+    221,
+    238,
+    241,
+    242,
+    243,
+    263,
+    284,
+    295,
+    297,
+    302,
+    305,
+    308,
+    309,
+    314,
+    318,
+    324,
+    351,
+    407,
+    408,
+    417,
+    438,
+    440,
+    454
+  ],
+  "merge": [],
+  "quote": [
+    487,
+    488
+  ],
+  "rewrite": {
+    "2": "<em>(1913 – 1997)</em>",
+    "13": "<em>Hà Nội tháng 4 năm 1979</em>",
+    "14": "<em>Giáo sư HỒ ĐẮC DI</em>",
+    "21": "<em>Tháng 3 năm 2007</em></p>\n<p><em>TS NGUYỄN MẠNH HÙNG - FPT Telemedicine</em>",
+    "29": "- Một bộ phận tiếp nhận và chuyển hóa năng lượng từ ngoài vào gồm nhiều cơ quan. Những thức ăn, thức uống giàu năng lượng (chất đường tức glu-xit, chất béo tức li-pit) và những chất liệu quan yếu (prô-tê-in) qua hệ thống tiêu hóa chuyển thành những chất được sử dụng ngay hoặc tích trữ lại. Cùng với ô-xy do phổi hít vào, các chất liệu cung cấp năng lượng và dùng để xây dựng cơ thể được phân phối khắp nơi theo dòng máu.",
+    "30": "<small>(1) Một cảm giác từ bên ngoài, như mắt thấy tai nghe, da cảm thấy nóng, đụng phải môi vật gì; hoặc một cảm giác từ bên trong như dạ dầy cảm thấy đầy, cảm giác căng hay chùng của cơ bắp của các khớp xương; những ý nghĩ đều là những thông tin tác động lên cơ thể.</small>",
+    "34": "<em>Sơ đồ tác động qua lại giữa các bộ phận trong cơ thể</em>",
+    "38": "Một đặc điểm quan trọng là tất cả các cơ quan, các tế bào chỉ hoạt động được nếu môi trường bên trong được ổn định, mặc dù môi trường bên ngoài luôn luôn thay đổi, hoặc nhu cầu của cơ thể luôn luôn biến động. Nhiệt độ bên ngoài có thể lên đến 40 hay 45°C hay xuống - 10°C, nhưng nhiệt độ bên trong của cơ thể không dao động quá một hai độ xung quanh số 36-37°, và nồng độ của một số phân tử hay i-ông trong máu phải ổn định. Huyết áp trong các động mạch cũng vậy.",
+    "57": "a-đê-nô-zin-PO4-PO4-PO4 ⇆ a-đê-nô-zin-PO4-PO4+PO4+7calo<br>(ATP) (ADP)",
+    "81": "<em>1. Cảm giác từ da - 2. Lông với cơ chân lóng</em>",
+    "82": "<em>3. Tuyến mồ hôi - 4. Động mạch - 5. Cơ hô hấp</em></p>\n<p>Toàn bộ các nội tạng (tim, phổi, dạ dày, ruột, gan, thận, bàng quang, tử cung, các tuyến tiêu hóa, tuyến mồ hôi...) cùng các động mạch lớn nhỏ đều được các sợi thần kinh giao cảm và phó giao cảm nối liền với các trung tâm (hình 5).",
+    "110": "<em>H: Trung tâm dưới đổi thị, T: Phân trước,</em>",
+    "111": "<em>: Phần sau (Tuyến yên)</em>",
+    "112": "<em>1. Giáp trạng, 2. Thượng thận, 3. . Buồng trứng,</em>",
+    "113": "<em>+. Tinh hoàn, 5. Vú, 6. Tử cung,</em>",
+    "114": "<em>7. Thận, 8. Mạch máu</em>",
+    "139": "<em>1. Tín lệnh vận động truyền ra, 2. Tín lệnh tăng giảm trương lực,</em>",
+    "140": "<em>. Tín hiệu từ cơ bắp, da chuyển về</em>",
+    "148": "<small>(1) Tức là mạch cung cấp máu cho tim hoạt động.</small>",
+    "154": "i = [4x(P1 + P2 + P3) - 200] / 10",
+    "155": "<em>i trên 15 là yếu, 15 - 10 là trung bình, 10 - 5 là tốt, 5 - 0,1 là khỏe, dưới 0 là rất khỏe.</em>",
+    "158": "<em>Biểu đồ tiêu thụ oxy</em>",
+    "159": "<em>OA: Giai đoạn nghỉ ngơi. A: Bắt đầu hoạt động</em>",
+    "160": "<em>AB: Công suất tối đa. OC: Khả năng tiêu thụ oxy tối đa. D: Ngừng vận động (Phổi còn hoạt động nhiều để trả &quot;nợ oxy&quot; trước lúc trở về bình thường)</em>",
+    "161": "<em>E: trở lại bình thường</em>",
+    "184": "<small>(1) Stress: Đây là một tình trạng tâm lý rất khó dịch sang Việt ngữ, do đó nhiều tác giả để nguyên vì đó được coi là tiếng quốc tế.</small>",
+    "194": "<em>Những cơ bắp thường căng lên hay giãn mềm trong các tư thế đứng thẳng, cúi hay đứng nghiêng.</em>",
+    "211": "<em>1. Cơ thái dương - 2. Cơ gò má - 3. Cơ nâng góc miệng - 4. Cơ cười</em>",
+    "212": "<em>- 5. Cơ trán - 6. Cơ vòng mắt - 7. Cơ mũi - 8. Cơ nâng môi trên - 9. Cơ vòng miệng - 10. Cơ nâng góc miệng - 11. Cơ hạ môi dưới - 12. Cơ hạ góc miệng.</em>",
+    "219": "Mỗi ngày, người đời nay cũng nhận được rất nhiều tin tức khắp nơi. Mỗi tin lại làm cho tâm tư xúc động ít nhiều. Qua sách báo, đài phát thanh, vô tuyến truyền hình, gặp gỡ nhiều người, chúng ta nhận được nhiều thông tin hơn người xưa rất nhiều. Đời xưa sống trong làng xã, có khi sống ngay ở thành thị nhưng suốt đời chẳng mấy khi có một tin gì mới lạ; sinh hoạt, làm ăn, lễ tiết, năm này qua năm kia cứ tuần tự diễn ra theo một trình tự nhất định, con người từ bé đã thích nghi với nhịp sống ấy.",
+    "220": "<small>(1) Đê-xi-ben (decibel): Đơn vị để do mức áp suất âm thanh.</small>",
+    "237": "Giải pháp ấy là tự rèn luyện cơ thể và con người của mình. Phương pháp rèn luyện cơ thể và con người của mình để bảo vệ và nâng cao sức khỏe gọi là Phép Dưỡng Sinh. Như trên kia đã nói, sự điều chinh các hoạt động sinh lý tốt thì sức khỏe tốt, cho nên tập luyện dưỡng sinh là tìm cách Điều khiển cơ thể, điều hòa các hoạt động sinh lý.",
+    "265": "d = v x f",
+    "274": "<em>A: Cơ hoành nâng lên cao nhất (thở ra) - B: Hạ thấp nhất (thở vào)</em>",
+    "294": "<em>1. Ngồi -2. Năm ngửa - 3. Quỳ - 4. Năm bò - 5. Đứng</em>",
+    "301": "<em>THỞ RA: Các động tác 1, 3, 6, 10 và 12. HÍT VÀO: Các động tác 2, 4, 7 và 11. NGỪNG THỞ: Các động tác 5, 8 và 9.</em>",
+    "304": "<em>1. Gấp lưng 2. Xoay tròn lưng 3. Gấp nghiêng lưng 4. Nằm ngửa đưa chân ra sau 5. Năm ngửa gấp lưng ra phía trước 6. Năm sấp ngâng đầu cong lưng lên 7. Năm sấp lần lượt đưa từng chân duỗi lên cao 8. Ngồi lên gót, cúi đầu ra phía trước, ngừa người ra sau. 9. Văn lưng 10. Cây nến 11. Trồng chuối.</em>",
+    "307": "<small>(1) Tùy theo tình hình sức khỏe của từng người mà tập động tác này. Nếu cần nên kiểm tra y học để bác sĩ góp ý nên hay không.</small>",
+    "317": "<small>(1) Chơi đá cầu có cái lợi là không cần sân bãi lớn, có thế phổ biến khắp nơi, chơi trên via hè, sàn chơi ở trường... không tốn kém gì cả.</small>",
+    "364": "<em>Chào mở đầu</em>",
+    "372": "- Đánh móc ngang với ngón tay cong lại (trảo).</p>\n<p>4 động tác chân gồm:",
+    "435": "Ngay từ mẫu giáo, có người đã áp dụng trò chơi tĩnh: cho cả lớp ngồi nhắm mát, rồi thi đua xem ai ngồi yên được lâu nhất, ai mở mắt trước là thua; kết hợp tĩnh và tập trung, trong lúc cả lớp nhằm mất ngồi yên, cô giáo khẽ gọi tên một học sinh, gọi đúng tên ai người đó đứng dậy. Học sinh phải thật tập trung không nghĩ miên man mới nghe rõ được.",
+    "436": "<small>(1) Thường còn gọi là chứng Loạn thần kinh.</small>",
+    "437": "<small>(2) Thường còn gọi là chứng Loạn Tâm thần.</small>"
+  },
+  "replace": [
+    [
+      "môi trường bên trong&quot;)",
+      "môi trường bên trong<sup>(1)</sup>"
+    ],
+    [
+      "mạch vành tim&quot;&#39;)",
+      "mạch vành tim<sup>(1)</sup>"
+    ],
+    [
+      "đe-xi-ben&#39;)",
+      "đe-xi-ben<sup>(1)</sup>"
+    ],
+    [
+      "về não&#39;!.",
+      "về não<sup>(1)</sup>."
+    ],
+    [
+      "thì càng tốt&quot;&quot;)",
+      "thì càng tốt<sup>(1)</sup>"
+    ],
+    [
+      "(névros- cs) (&#39;&#39; thì",
+      "(névroses)<sup>(1)</sup> thì"
+    ],
+    [
+      "(psychose)(2)",
+      "(psychose)<sup>(2)</sup>"
+    ],
+    [
+      "e = 1/2mv-,",
+      "e = 1/2mv<sup>2</sup>,"
+    ],
+    [
+      "êm 4&quot;",
+      "êm ả&quot;"
+    ],
+    [
+      "&#39;Võ Dương Sinh&quot;",
+      "&quot;Võ Dưỡng Sinh&quot;"
+    ],
+    [
+      "Tôi dược biết",
+      "Tôi được biết"
+    ],
+    [
+      "bước vàn học",
+      "bước vào học"
+    ],
+    [
+      "(Im70)",
+      "(1m70)"
+    ],
+    [
+      "tập luyện bà lại",
+      "tập luyện bù lại"
+    ],
+    [
+      "kiến thức rán mạn",
+      "kiến thức tản mạn"
+    ],
+    [
+      "thành hệ thông",
+      "thành hệ thống"
+    ],
+    [
+      "những hoại động",
+      "những hoạt động"
+    ],
+    [
+      "chứa dựng",
+      "chứa đựng"
+    ],
+    [
+      "thần lượng của tôi",
+      "thần tượng của tôi"
+    ],
+    [
+      "Tôi dã đọc",
+      "Tôi đã đọc"
+    ],
+    [
+      "sức khoe",
+      "sức khỏe"
+    ],
+    [
+      "chỉ dối với",
+      "chỉ đối với"
+    ],
+    [
+      "Nhà xuất bán",
+      "Nhà xuất bản"
+    ],
+    [
+      "cúon sách",
+      "cuốn sách"
+    ],
+    [
+      "kỳ niệm",
+      "kỷ niệm"
+    ],
+    [
+      "do lường chức năng",
+      "đo lường chức năng"
+    ],
+    [
+      "xơ phối",
+      "xơ phổi"
+    ],
+    [
+      "viêm phối",
+      "viêm phổi"
+    ],
+    [
+      "khi phối thở",
+      "khi phổi thở"
+    ],
+    [
+      "Phối thở nhanh",
+      "Phổi thở nhanh"
+    ],
+    [
+      "tim phối",
+      "tim phổi"
+    ],
+    [
+      "nếu phối tốt",
+      "nếu phổi tốt"
+    ],
+    [
+      "điều chinh",
+      "điều chỉnh"
+    ],
+    [
+      "một bèn",
+      "một bên"
+    ],
+    [
+      "mòi trường",
+      "môi trường"
+    ],
+    [
+      "đầu do thần kinh",
+      "đều do thần kinh"
+    ],
+    [
+      "10 tý",
+      "10 tỷ"
+    ],
+    [
+      "Các động mạnh dưới da",
+      "Các động mạch dưới da"
+    ],
+    [
+      "cơ chân lóng",
+      "cơ chân lông"
+    ],
+    [
+      "Tiếu não",
+      "Tiểu não"
+    ],
+    [
+      "ka-ÌI",
+      "ka-li"
+    ],
+    [
+      "giu-xir",
+      "glu-xit"
+    ],
+    [
+      "là số PI:",
+      "là số P1:"
+    ],
+    [
+      "- Tìm đập nhanh",
+      "- Tim đập nhanh"
+    ],
+    [
+      "hồn hển",
+      "hổn hển"
+    ],
+    [
+      "mặt thấy, đa có",
+      "mắt thấy, da có"
+    ],
+    [
+      "cơ báp",
+      "cơ bắp"
+    ],
+    [
+      "cơ băp",
+      "cơ bắp"
+    ],
+    [
+      "cánh tay duôi ra",
+      "cánh tay duỗi ra"
+    ],
+    [
+      "thóp lai...",
+      "thóp lại..."
+    ],
+    [
+      "cãng thẳng",
+      "căng thẳng"
+    ],
+    [
+      "lổn thương",
+      "tổn thương"
+    ],
+    [
+      "lài năng",
+      "tài năng"
+    ],
+    [
+      "buối",
+      "buổi"
+    ],
+    [
+      "màu thuẫn",
+      "mâu thuẫn"
+    ],
+    [
+      "thoát khói",
+      "thoát khỏi"
+    ],
+    [
+      "năm ngoài ý muốn",
+      "nằm ngoài ý muốn"
+    ],
+    [
+      "em bé năm ngủ",
+      "em bé nằm ngủ"
+    ],
+    [
+      "Năm ngửa",
+      "Nằm ngửa"
+    ],
+    [
+      "Năm bò",
+      "Nằm bò"
+    ],
+    [
+      "Năm sấp",
+      "Nằm sấp"
+    ],
+    [
+      "ngâng đầu",
+      "ngẩng đầu"
+    ],
+    [
+      "tập thờ thì",
+      "tập thở thì"
+    ],
+    [
+      "Thờ như vậy",
+      "Thở như vậy"
+    ],
+    [
+      "môi phút",
+      "mỗi phút"
+    ],
+    [
+      "cho bùng phình",
+      "cho bụng phình"
+    ],
+    [
+      "to lăm,",
+      "to lắm,"
+    ],
+    [
+      "thật năng,",
+      "thật nặng,"
+    ],
+    [
+      "đẹp mất",
+      "đẹp mắt"
+    ],
+    [
+      "cố truyền",
+      "cổ truyền"
+    ],
+    [
+      "Đá thằng",
+      "Đá thẳng"
+    ],
+    [
+      "đánh thắng vào",
+      "đánh thẳng vào"
+    ],
+    [
+      "đá thắng vào",
+      "đá thẳng vào"
+    ],
+    [
+      "như con khi,",
+      "như con khỉ,"
+    ],
+    [
+      "qua mất.",
+      "qua mắt."
+    ],
+    [
+      "mất hãn",
+      "mất hẳn"
+    ],
+    [
+      "tập ĩnh",
+      "tập tĩnh"
+    ],
+    [
+      "nhắm mát",
+      "nhắm mắt"
+    ],
+    [
+      "nhằm mất",
+      "nhắm mắt"
+    ],
+    [
+      "Tiệp Khác",
+      "Tiệp Khắc"
+    ],
+    [
+      "phương pháp để không đau",
+      "phương pháp đẻ không đau"
+    ],
+    [
+      "Sở di đẻ",
+      "Sở dĩ đẻ"
+    ],
+    [
+      "luân quân",
+      "luẩn quẩn"
+    ],
+    [
+      "mới rận",
+      "mới rặn"
+    ],
+    [
+      "bom đạn nố",
+      "bom đạn nổ"
+    ],
+    [
+      "động và tính,",
+      "động và tĩnh,"
+    ],
+    [
+      "ở hờ đê",
+      "ở bờ đê"
+    ],
+    [
+      "sân hãi",
+      "sân bãi"
+    ],
+    [
+      "thành thao,",
+      "thành thạo,"
+    ],
+    [
+      "bên bỉ",
+      "bền bỉ"
+    ],
+    [
+      "tấm tư",
+      "tâm tư"
+    ],
+    [
+      "nhẹ nhàng vào điều hòa",
+      "nhẹ nhàng và điều hòa"
+    ],
+    [
+      "thánh thời",
+      "thảnh thơi"
+    ],
+    [
+      "tĩnh thần của Hái Thượng",
+      "tinh thần của Hải Thượng"
+    ],
+    [
+      "cảm xúc đầu thông qua",
+      "cảm xúc đều thông qua"
+    ],
+    [
+      "hoàn chính",
+      "hoàn chỉnh"
+    ],
+    [
+      "không nối,",
+      "không nổi,"
+    ],
+    [
+      "via hè",
+      "vỉa hè"
+    ],
+    [
+      "có thế phổ biến",
+      "có thể phổ biến"
+    ],
+    [
+      "Chi riêng",
+      "Chỉ riêng"
+    ],
+    [
+      "(i-đê-nô-zin tri- phôt-phat)",
+      "(a-đê-nô-zin tri-phôt-phat)"
+    ],
+    [
+      "thành AT.",
+      "thành ATP."
+    ],
+    [
+      "Ốn định",
+      "Ổn định"
+    ],
+    [
+      "ý muốn của ra.",
+      "ý muốn của ta."
+    ],
+    [
+      "giycogen",
+      "glycogen"
+    ]
+  ]
+}

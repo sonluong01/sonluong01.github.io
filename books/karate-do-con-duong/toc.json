@@ -1,0 +1,36 @@
+{
+  "chapters": [
+    {
+      "title": "Lời Giới Thiệu và Lời Nói Đầu",
+      "file": "001.html"
+    },
+    {
+      "title": "Bước Vào Đạo",
+      "file": "002.html"
+    },
+    {
+      "title": "Không Vũ Khí",
+      "file": "003.html"
+    },
+    {
+      "title": "Rèn Luyện Cho Cuộc Sống",
+      "file": "004.html"
+    },
+    {
+      "title": "Sự Công Nhận",
+      "file": "005.html"
+    },
+    {
+      "title": "Một Đời Người",
+      "file": "006.html"
+    },
+    {
+      "title": "Những Điểm Quan Trọng",
+      "file": "007.html"
+    },
+    {
+      "title": "Quá Khứ, Tương Lai",
+      "file": "008.html"
+    }
+  ]
+}

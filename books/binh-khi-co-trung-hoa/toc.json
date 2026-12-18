@@ -1,0 +1,36 @@
+{
+  "chapters": [
+    {
+      "title": "Lời Dâng Tặng, Lời Tựa, Lời Nói Đầu và Về Tác Giả",
+      "file": "001.html"
+    },
+    {
+      "title": "Tổng Quan Binh Khí Trung Hoa",
+      "file": "002.html"
+    },
+    {
+      "title": "Trường Binh (Long Weapons)",
+      "file": "003.html"
+    },
+    {
+      "title": "Đoản Binh (Short Weapons)",
+      "file": "004.html"
+    },
+    {
+      "title": "Nhuyễn Binh (Soft Weapons)",
+      "file": "005.html"
+    },
+    {
+      "title": "Binh Khí Phóng & Ném (Projectile and Throwing Weapons)",
+      "file": "006.html"
+    },
+    {
+      "title": "Khiên và Giáp (Shields and Armor)",
+      "file": "007.html"
+    },
+    {
+      "title": "Kết Luận và Phụ Lục",
+      "file": "008.html"
+    }
+  ]
+}

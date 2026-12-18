@@ -1,0 +1,29 @@
+{
+  "source": "dat-ma-can-kinh.docx",
+  "_source": "quangduc.com ebook (Nam Thiên, 2009), Word 97 .doc. Converted with `textutil -convert docx`, then inspect_docx.py. textutil drops Word list numbering, so the work/ raw.html was post-processed by wrap_lists.py (_prep-2026-12-18/kc-viet-2) to wrap the one-line item runs 40-47, 61-67, 78-111, 118-120, 127-129, 145-149, 151-153, 158-163 in <ul>; text and block numbers unchanged.",
+  "output": "../../../../books/dat-ma-can-kinh",
+  "work": "../work",
+  "_front": "0-8: title lines, ebook credit (quangduc.com, Nam Thiên, audio link) — dropped. No cover image, so no title/byline chapter. 170-171: closing ---o0o--- / Hết.",
+  "_chapters": "The source has no headings; 'Dẫn nhập' is a self-chosen label for the untitled opening (history, khí huyết, case reports).",
+  "chapters": {
+    "9": "Dẫn nhập",
+    "50": "Phương Pháp Luyện Tập Đạt Ma Dịch Cân Kinh"
+  },
+  "sections": {
+    "51": "Trước tiên nói về tư tưởng",
+    "60": "Các bước tập cụ thể như sau",
+    "76": "Những phản ứng",
+    "124": "Một số điểm cần chú ý",
+    "164": "Ghi chú thêm"
+  },
+  "drop": [0, 1, 2, 3, 4, 5, 6, 7, 8, 49, 50, 51, 60, 76, 124, 164, 170, 171],
+  "quote": [25],
+  "_replace": "Typed '* ' bullets inside items that are now <li>; one missing closing parenthesis.",
+  "replace": [
+    ["* Buổi", "Buổi"],
+    ["* Hết lòng", "Hết lòng"],
+    ["* Kiên quyết", "Kiên quyết"],
+    ["* Tập đủ", "Tập đủ"],
+    ["(chai chân, mụn cóc", "(chai chân, mụn cóc)"]
+  ]
+}

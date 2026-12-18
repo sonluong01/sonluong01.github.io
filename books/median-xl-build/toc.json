@@ -1,0 +1,56 @@
+{
+  "chapters": [
+    {
+      "title": "Lời mở đầu",
+      "file": "001.html"
+    },
+    {
+      "title": "Những điểm khác bản gốc",
+      "file": "002.html"
+    },
+    {
+      "title": "Đồ đạc, cube và chế tạo",
+      "file": "003.html"
+    },
+    {
+      "title": "Lính đánh thuê",
+      "file": "004.html"
+    },
+    {
+      "title": "Lộ trình từ cấp 1 đến endgame",
+      "file": "005.html"
+    },
+    {
+      "title": "Amazon",
+      "file": "006.html"
+    },
+    {
+      "title": "Assassin",
+      "file": "007.html"
+    },
+    {
+      "title": "Barbarian",
+      "file": "008.html"
+    },
+    {
+      "title": "Druid",
+      "file": "009.html"
+    },
+    {
+      "title": "Necromancer",
+      "file": "010.html"
+    },
+    {
+      "title": "Paladin",
+      "file": "011.html"
+    },
+    {
+      "title": "Sorceress",
+      "file": "012.html"
+    },
+    {
+      "title": "Phụ lục: công cụ, thuật ngữ và nguồn",
+      "file": "013.html"
+    }
+  ]
+}

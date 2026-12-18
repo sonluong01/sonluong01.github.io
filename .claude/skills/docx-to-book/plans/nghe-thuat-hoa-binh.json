@@ -1,0 +1,53 @@
+{
+  "source": "/private/tmp/claude-501/-Users-son-skylab-books/ad90ea02-5b78-414a-afb7-2a12dbbfbd96/scratchpad/vo-nhat/nghe-thuat-hoa-binh/nghe-thuat-hoa-binh.docx",
+  "output": "../../../../books/nghe-thuat-hoa-binh",
+  "work": "../work",
+  "_source": "Nguồn: trang HTML một tệp của TaichiNOW (Internet Archive, item taichinow-vi-translations), bản dịch tiếng Việt từ bản tiếng Anh \"The Art of Peace\" do John Stevens biên soạn. Tiền xử lý bằng work/_prep-2026-12-18/vo-nhat/prep.py: chỉ giữ <main>; bỏ div.book-hero, hộp \"Về bản dịch này\" (nút EN, link tải PDF, dòng bản quyền) và chapter-nav; div.callout thành <blockquote>; rồi `pandoc in.html -o <id>.docx` (inspect_docx không nhận .html). Mỗi lời dạy (article.teaching) thành một đoạn mở bằng số in đậm; lời dạy dạng thơ thành <blockquote>, giữ xuống dòng.",
+  "_chapters": "h2 của trang = chương (Lời Tựa và năm phần do trang nguồn chia).",
+  "chapters": {
+    "1": "Lời Tựa: Đại Sư Morihei Ueshiba",
+    "10": "Phần I · Khởi Nguyên & Vũ Trụ (1–20)",
+    "31": "Phần II · Đạo Của Võ Sĩ (21–45)",
+    "60": "Phần III · Kỹ Thuật & Thân Tâm (46–70)",
+    "86": "Phần IV · Đối Diện Kẻ Thù (71–95)",
+    "112": "Phần V · Thiêng Liêng & Đạo Lộ (96–114)"
+  },
+  "sections": {},
+  "quote": [
+    15,
+    17,
+    26,
+    33,
+    35,
+    48,
+    55,
+    56,
+    59,
+    73,
+    77,
+    79,
+    84,
+    88,
+    91,
+    93,
+    94,
+    100,
+    106,
+    108,
+    110,
+    111,
+    117,
+    123,
+    131
+  ],
+  "drop": [
+    0,
+    1,
+    10,
+    31,
+    60,
+    86,
+    112
+  ],
+  "note": "Bản nguồn là bản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh do John Stevens biên soạn, không kèm hình hay thư pháp. Việc chia năm phần có tên là của trang nguồn. Chữ viết hoa ở đầu nhiều lời dạy là lối trình bày của bản in, được giữ nguyên."
+}

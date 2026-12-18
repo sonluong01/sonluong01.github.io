@@ -1,0 +1,271 @@
+<h2>Paladin</h2>
+
+<p>Paladin của Median XL Σ 2.14 có ba "phe": thánh (holy), tà (unholy) và trung lập (neutral). Phe bạn chọn quyết định tuyệt kỹ (ultimate) ở cuối game và cả những cây kỹ năng dùng được cùng nhau. Chương này giới thiệu sáu cây, các thay đổi lớn của 2.14 (cây Nephalem được dựng lại, kỹ năng mới Sentence, tuyệt kỹ mới Arbiter), rồi đi chi tiết build Vesseldin — một build trung lập dễ chơi, farm (cày quái lấy đồ và kinh nghiệm) nhanh, đánh boss tốt.</p>
+<p>Tên kỹ năng, vật phẩm, nhiệm vụ được giữ nguyên tiếng Anh để bạn tìm đúng trong game; phần trong ngoặc là giải thích tiếng Việt.</p>
+
+<h3>Thông số cơ bản và vật phẩm riêng</h3>
+<ul>
+<li>Chỉ số khởi đầu: Sức mạnh (Strength) 25, Nhanh nhẹn (Dexterity) 20, Thể lực (Vitality) 25, Năng lượng (Energy) 15.</li>
+<li>Mỗi điểm Vitality cho 2.75 máu (life); mỗi cấp +5 mana. Docs ghi +35 máu mỗi cấp và 1.5 mana mỗi Energy; dữ liệu MedianDB ghi 32.5 máu mỗi cấp và 2 mana mỗi Energy. Nguồn không nói rõ con số nào đúng.</li>
+<li>Vật phẩm riêng: Paladin Hammer (búa, một tay), Paladin Maul (chuỳ lớn) và Paladin Spear (giáo), hai tay; Paladin Shield (khiên), Paladin Helm (mũ).</li>
+<li>Kỹ năng bẩm sinh (innate — miễn phí, không cộng điểm): <strong>Vindicate</strong> (Minh Oan — buff hồi máu và tăng sát thương). Hồi máu cho cả nhóm (100% máu theo thời gian, tối đa 15,000) và cộng sát thương vật lý của vũ khí.</li>
+</ul>
+
+<h3>Hệ thống "Devotion" (phe)</h3>
+<ul>
+<li>Ba tuyệt kỹ ở cây Reward ứng với ba phe: <strong>Dragon's Blessing</strong> (Phúc Lành Của Rồng) = thánh, <strong>Superbeast</strong> (Siêu Thú) = tà, <strong>Arbiter</strong> (Trọng Tài) = trung lập. Chọn một là khoá hai phe kia.</li>
+<li>Theo ghi chú 2.0.0 (do ghi chú lớp nhân vật trích lại), có điểm trong cây <strong>Nephalem</strong> thì mọi kỹ năng thánh và tà bị vô hiệu, và ngược lại.</li>
+<li>Việc gán cây nào thuộc phe nào (Templar + Incarnation = thánh, Ritualist + Warlock = tà) là suy luận của người ghi chép, nguồn không nói thẳng.</li>
+</ul>
+
+<h3>Sáu cây kỹ năng</h3>
+<p>Số trong ngoặc là cấp nhân vật (clvl) cần để học.</p>
+
+<h4>Aspects — buff dùng chung (từ 2.0 dùng được cùng lúc)</h4>
+<ul>
+<li><strong>Elemental Wisdom</strong> (Trí Tuệ Nguyên Tố — buff, 1): đòn của bạn bỏ qua một phần kháng của kẻ địch; không phá miễn nhiễm.</li>
+<li><strong>Veneration of Justice</strong> (Tôn Kính Công Lý — buff, 5): tăng Vitality, Energy và sát thương vũ khí.</li>
+<li><strong>Spark of Hope</strong> (Tia Hy Vọng — buff, 10): tạm thời tăng tốc độ cho đồng minh xung quanh (2.14.0: giờ áp cho mọi đồng minh ở gần).</li>
+<li><strong>Ward of Fate</strong> (Lá Chắn Định Mệnh — buff, 30): khiên ánh sáng bảo vệ bạn.</li>
+<li><strong>Valiance</strong> (Dũng Cảm — nâng cấp, 35; từ 2.14.0 mở ở cấp 35): tăng tốc độ di chuyển.</li>
+<li><strong>Servants of Valor</strong> (Tôi Tớ Dũng Cảm — gọi quân, 35): gọi một nhóm tín đồ chiến đấu. <strong>Conclave</strong> (Mật Nghị — 40) và <strong>Fervor</strong> (Nhiệt Thành — 50) là nâng cấp tăng sức cho nhóm này.</li>
+<li><strong>Resurrect</strong> (Hồi Sinh — 90, cần 10 điểm Servants of Valor): hồi sinh xác thành revenant (hồn báo thù). Từ 2.14.0 chuyển từ Reward sang đây và dùng được với bất kỳ tuyệt kỹ nào. <strong>Habeas Corpus</strong> (90, tạo lại xác của những kẻ vừa được Resurrect) đi kèm.</li>
+</ul>
+
+<h4>Templar — cận chiến thánh</h4>
+<ul>
+<li><strong>Retaliate</strong> (Trả Đũa — đòn đánh, 1) và <strong>Divine Judgement</strong> (Phán Xét Thần Thánh — đòn đánh tạo thác sức mạnh thánh, 10): cần vũ khí cận chiến.</li>
+<li><strong>Sanctity</strong> (Thánh Khiết — 15) và <strong>Consecration</strong> (Hiến Thánh — 15) loại trừ nhau: Sanctity nghiêng về nguyên tố; Consecration nghiêng về vật lý và bạn không còn gây sát thương lửa. Hai kỹ năng này tự tăng theo cấp nhân vật (mỗi 5 cấp, tới 5), không cộng điểm.</li>
+<li><strong>Lionheart</strong> (Tim Sư Tử — buff, 20, khoá cận chiến): tăng công và thủ; tỉ lệ Đòn Chí Mạng (Deadly Strike) theo Strength (2.14.0 sửa lỗi: 1% mỗi 400 Strength ở cấp gốc 25).</li>
+<li><strong>Holy Fire</strong> (Lửa Thánh — bị động, 20): lửa thánh trên vũ khí, bạn không gây sát thương độc; tự tăng mỗi 2 cấp nhân vật, tới 25.</li>
+<li><strong>Colosseum</strong> (Đấu Trường — lao tới đánh, 55): lao vào mục tiêu, làm yếu kẻ địch trong vùng va chạm.</li>
+</ul>
+
+<h4>Incarnation — phép lửa thánh</h4>
+<ul>
+<li><strong>Dragon Jaws</strong> (Hàm Rồng — phép, 1, nanh vuốt xé vùng mục tiêu), <strong>Annihilation</strong> (Huỷ Diệt — phép, 20, gọi rắn lửa): kỹ năng tấn công chính. <strong>Combustion</strong> (Bùng Cháy — nâng cấp, 75) tăng sức Annihilation.</li>
+<li><strong>Solar Flare</strong> (Lửa Mặt Trời — 10): đốt và làm mù diện rộng, dùng được khi bị khoá cận chiến. 2.14.0: cấp gốc tối đa 15, nhân đôi độ tăng theo cấp gốc.</li>
+<li><strong>Dragonbone Armor</strong> (Giáp Xương Rồng — buff, 15): rào chắn và 20% né sát thương (mới ở 2.14.0), đổi lại tăng mana của kỹ năng.</li>
+<li><strong>Scion</strong> (Hậu Duệ — bị động, 20, chỉ chạy khi có Solar Flare), <strong>Apex Predator</strong> (Kẻ Săn Mồi Đỉnh Cao — nâng cấp, 25, chỉ huy tôi tớ thánh và hút máu kẻ địch), <strong>Dragon's Breath</strong> (Hơi Thở Rồng — debuff, 40, giảm kháng lửa và sát thương lửa của địch).</li>
+</ul>
+
+<h4>Nephalem — trung lập, dựng lại ở 2.14.0</h4>
+<ul>
+<li><strong>Vessel of Judgement</strong> (Bình Phán Xét — phép định kỳ, 1): định kỳ bắn vụ nổ thánh, tầm tìm mục tiêu 10 yard.</li>
+<li><strong>Vessel of Retribution</strong> (Bình Báo Ứng — phép định kỳ, 1): định kỳ đánh kẻ địch gần, tầm tìm 4 yard; 2.14.0 tăng tầm khoảng 42% để dọn quái tốt hơn.</li>
+<li><strong>Life and Death</strong> (Sống và Chết — nâng cấp cho Vessel of Judgement, 10) và <strong>Solstice and Equinox</strong> (Chí Điểm và Phân Điểm — nâng cấp cho Vessel of Retribution, 5): tăng sát thương và số mục tiêu (+1 mục tiêu mỗi 4 cấp kỹ năng, tối đa 9).</li>
+<li><strong>Absolution</strong> (Xá Tội — đòn sát thương chính, 15, 1 điểm, cần Vessel of Judgement + Life and Death): gom sức hai Vessel đánh một chỗ, gây 100% sát thương Vessel — công cụ đơn mục tiêu dễ đoán.</li>
+<li><strong>Sentence</strong> (Tuyên Án — 15, 1 điểm, cần Vessel of Retribution + Solstice and Equinox): mới ở 2.14.0. Đánh liên tục vào kẻ địch ngẫu nhiên xung quanh; khi chỉ còn một mục tiêu thì dồn toàn bộ sát thương vào nó.</li>
+<li><strong>Reverence</strong> (Tôn Sùng — bị động, 40, cần Absolution + Sentence): thụ động cho hiệu ứng của Ward of Fate và Veneration of Justice, nhưng bạn không còn tự niệm hai buff đó.</li>
+</ul>
+<blockquote>Lệch số liệu: ghi chú vá lỗi 2.14.0 và trang docs ghi cấp gốc tối đa của Life and Death và Solstice and Equinox là 10 (trước là 25); dữ liệu cây của MedianDB ghi 15. Theo thứ tự ưu tiên nguồn, coi trần là 10.</blockquote>
+
+<h4>Ritualist — cận chiến-phép tà</h4>
+<ul>
+<li><strong>Grim Presence</strong> (Hiện Diện U Ám — buff, 1, khoá cận chiến): kẻ địch quanh bạn yếu đi. Loại trừ với Tainted Blood.</li>
+<li><strong>Lemures</strong> (Oan Hồn — phép qua vũ khí, 3): 8 hồn băng tự tìm mục tiêu, cần vũ khí cận chiến và Grim Presence. <strong>Blood Thorns</strong> (Gai Máu — 20): bắn gai lửa.</li>
+<li><strong>Rite of the Restless</strong> (Nghi Lễ Bất An — tăng Lemures) và <strong>Rite of Thorns</strong> (Nghi Lễ Gai — tăng Blood Thorns), cùng ở cấp 30, loại trừ nhau; mỗi cái đổi vùng ảnh hưởng lấy sát thương.</li>
+<li><strong>Possession</strong> (Nhập Hồn — bị động, 10, tăng sức chịu đòn), <strong>Sanguine Covenant</strong> (Giao Ước Máu — buff, 35, tăng sức phép và hồi máu), <strong>Transcendence</strong> (Siêu Thoát — nâng cấp, 50, cho Servants of Valor xuyên kháng lửa), <strong>Frostbite</strong> (Tê Cóng — nâng cấp, 90, thêm sát thương băng cho Divine Apparition).</li>
+</ul>
+
+<h4>Warlock — phép sét tà</h4>
+<ul>
+<li><strong>Mind Flay</strong> (Xé Tâm Trí — phép, 1): tia sét hỗn loạn. <strong>Confluence</strong> (Hợp Lưu — nâng cấp, 10): Mind Flay mạnh hơn khi bạn khoẻ.</li>
+<li><strong>Slayer</strong> (Đồ Tể — phép, 15): bóng ma đứng yên giật sét kẻ địch gần, niệm 25 lần, thừa hưởng chỉ số phép. <strong>Symphony of Destruction</strong> (Bản Giao Hưởng Huỷ Diệt — nâng cấp, 30): thêm một tia Mind Flay khi đứng trong vùng Slayer.</li>
+<li><strong>Stormlord</strong> (Chúa Tể Bão — bị động, 10): cộng mọi chỉ số. <strong>Tainted Blood</strong> (Máu Ô Uế — buff, 20): loại trừ với Grim Presence. <strong>Acumen</strong> (Nhạy Bén — bị động, 70).</li>
+</ul>
+
+<h4>Reward và Mastery</h4>
+<ul>
+<li><strong>Divine Apparition</strong> (Thần Hiện — dịch chuyển, 90): dịch chuyển và đóng băng quái xung quanh, hồi chiêu 3 giây. Đây là kỹ năng Ennead của Paladin, mở bằng charm Eye of Divinity (yêu cầu 90).</li>
+<li>Dragon's Blessing (tăng sức chiến đấu), Arbiter (làm mù kẻ địch, tăng phòng thủ), Superbeast (hoá thú bóng tối, tăng sát thương), đều ở cấp 90: ba tuyệt kỹ của ba phe.</li>
+<li><strong>Blessed Life</strong> (Sinh Mệnh Được Ban Phước — bị động, 115): giảm sát thương vật lý nhận vào; là kỹ năng The Black Road của Paladin.</li>
+<li>Mastery dùng chung cho mọi lớp (Meditation, Purity, Melee Devotion, Freedom, Tenacity, Endurance, Continuity, Specialization, Chemistry — xem chương Necromancer hoặc phụ lục).</li>
+</ul>
+
+<h3>Những gì bản 2.14 thay đổi cho Paladin</h3>
+<p>2.14.0 (2026-09-04) là bản duy nhất trong 2.14.x có thay đổi cân bằng cho Paladin; 2.14.1 chỉ thêm dòng mô tả synergy (cộng hưởng) với Vessel cho Sentence và Absolution.</p>
+<ul>
+<li><strong>Nephalem dựng lại</strong>: hai Vessel ở đỉnh và đáy cây, tiếp theo là hai bị động sát thương, rồi hội tụ ở giữa với kỹ năng đơn mục tiêu và bị động cuối cây. Thêm Sentence; Absolution giờ gây 100% sát thương Vessel (trước 96 và 48 từ hai Vessel) và không còn được thưởng sát thương khi đứng gần revenant của Resurrect.</li>
+<li>Life and Death, Solstice and Equinox: cấp tối đa 10, sát thương mỗi cấp tăng khoảng 20%, tổng thưởng sát thương tăng thêm 3% mỗi cấp gốc.</li>
+<li>Reverence giờ cho hiệu ứng của các buff liên quan một cách thụ động.</li>
+<li><strong>Arbiter</strong> thay Resurrect làm tuyệt kỹ của phe trung lập: làm mù kẻ địch để chúng ngừng tấn công cho tới khi bạn lại gần, cộng mạnh phòng thủ, +3% tần suất kích hoạt (Activation Frequency) mỗi cấp gốc. Lý do theo ghi chú: Resurrect là minion, mà lúc đánh boss — lúc cần nhất — lại là lúc minion kém hữu dụng nhất.</li>
+<li>Resurrect và Habeas Corpus chuyển sang Aspects; Resurrect cần 10 điểm Servants of Valor, dùng với tuyệt kỹ nào cũng được, không còn thưởng sát thương cho Absolution.</li>
+<li>Servants of Valor: Blessed Life không còn là synergy. Transcendence không còn cho kháng vật lý cho Servants.</li>
+<li>Dragonbone Armor, Solar Flare, Lionheart, Spark of Hope, Valiance: như đã ghi ở phần cây kỹ năng.</li>
+<li>Chung cho mọi lớp: hồi mana khi đánh trúng (Mana on Striking) và hút mana (Mana Leech) bị xoá khỏi đồ, thay bằng chi phí mana của kỹ năng (Mana Cost of Skills). Ilmatar (runeword mũ Paladin) giờ luôn cho +4 kỹ năng Paladin. Bonehexer's Puzzlebox cho Paladin +8% kháng phép thuật (magic). Bộ Yaerius' Grey Omen bị giảm thưởng cho Vessel. Cinadide's Craft (bộ Templar) nằm trong danh sách bộ đồ rơi ở Mirror Temple của bản này.</li>
+</ul>
+
+<h3>Build chính: Vesseldin (Nephalem trung lập)</h3>
+<p>Theo hướng dẫn «[2.14] Controller's Vesseldin Guide to Win» (Hướng dẫn Vesseldin để chiến thắng) của Controlledanger trên diễn đàn Median XL (Guide Center, bản 2.14). Build dùng cây Nephalem ("Vessel") với tuyệt kỹ Arbiter.</p>
+<ul>
+<li>Ưu: farm nhanh, trâu, rất dễ, thân thiện với người mới, sát thương boss tốt.</li>
+<li>Nhược: cần ngắm và đứng đúng chỗ một chút (vì Absolution); dọn lab (Dimensional Labyrinth — mê cung cuối game) ở mức vừa phải.</li>
+<li>Lời khuyên của tác giả: luôn mở sẵn <code>docs.median-xl.com</code> — nó trả lời 90% câu hỏi.</li>
+</ul>
+
+<h4>Lối chơi</h4>
+<ul>
+<li>Đứng gần quái: hai Vessel (bình thánh tự đánh định kỳ) làm việc quanh bạn.</li>
+<li>Khi dọn quái, niệm <strong>Sentence</strong> (Tuyên Án — đánh ngẫu nhiên quanh bạn) mỗi giây, ngay khi hết hồi chiêu.</li>
+<li><strong>Absolution</strong> (Xá Tội — đòn sát thương chính) là nguồn sát thương chính. Đứng cách mục tiêu một khoảng theo chiều ngang, bấm vào giữa mục tiêu. Với quái có hitbox (vùng nhận đòn) to, đánh từ trên xuống là tốt nhất.</li>
+<li>Giữ innate <strong>Vindicate</strong> (hồi máu) luôn bật.</li>
+<li>Buff lính đánh thuê bằng <strong>Spark of Hope</strong> (tăng tốc độ đồng minh).</li>
+</ul>
+
+<h4>Thứ tự cộng điểm kỹ năng (cấp 1–115)</h4>
+<p>Hướng dẫn gọi tắt "Judgement", "Retribution", "Solstice" — tức Vessel of Judgement, Vessel of Retribution, Solstice and Equinox.</p>
+<ol>
+<li>Vessel of Judgement (bình bắn vụ nổ thánh, tầm 10 yard) 1.</li>
+<li>Life and Death (nâng cấp sát thương và số mục tiêu cho Vessel of Judgement) 1.</li>
+<li>Solstice and Equinox (nâng cấp tương tự cho Vessel of Retribution) 1.</li>
+<li>Max Vessel of Retribution (bình đánh kẻ địch gần).</li>
+<li>Spark of Hope (buff tốc độ) 3–6, để kéo dài thời gian buff.</li>
+<li>Ward of Fate (khiên ánh sáng) 8.</li>
+<li>Valiance (tốc độ di chuyển) 4–10.</li>
+<li>Divine Apparition (dịch chuyển và đóng băng) 1.</li>
+<li>Max Vessel of Judgement.</li>
+<li>Max Life and Death.</li>
+<li>Max Arbiter (tuyệt kỹ trung lập — làm mù, tăng phòng thủ).</li>
+<li>Sau đó dồn vào Valiance / Ward of Fate.</li>
+</ol>
+<blockquote>Theo dữ liệu cây: Solstice and Equinox cần có Vessel of Retribution, nên thực tế bạn phải có 1 điểm Retribution trước bước 3. Absolution và Sentence đều mở ở clvl 15, mỗi cái chỉ 1 điểm — hướng dẫn không ghi chúng vào danh sách nhưng lối chơi dùng cả hai. Valiance mở ở 35; Divine Apparition và Arbiter ở 90. Hướng dẫn không nhắc Reverence.</blockquote>
+
+<h4>Phân điểm chỉ số</h4>
+<ul>
+<li>Lên 85 Dexterity trước, để mặc mũ coronet TU3 <strong>The Allseeing Eye</strong> (mũ này cộng % Strength).</li>
+<li>Sau đó Strength đủ cho thanh kiếm dài TU4.</li>
+<li>Còn lại chia cho Energy và Vitality.</li>
+<li>Energy có các mốc (breakpoint) cho hệ số nhân synergy. Mục tiêu là 1000 tập trung phép (spell focus — đạt trần). Tác giả dùng 1580 Energy.</li>
+</ul>
+
+<h4>Trang bị lên cấp (TU)</h4>
+<p>TU (Tiered Unique — đồ unique có 4 bậc, nâng bậc bằng Arcane Crystal):</p>
+<ul>
+<li><strong>Vũ khí</strong>: Herr Donner (kiếm dài, TU4).</li>
+<li><strong>Giáp</strong>: Dragon's Blood (light plate, TU3 → TU4).</li>
+<li><strong>Găng</strong>: Witching Gloves (TU4).</li>
+<li><strong>Đai</strong>: Moonwrap (TU4).</li>
+<li><strong>Mũ</strong>: The Allseeing Eye (giữ ở TU3).</li>
+<li><strong>Giày</strong>: Wake of Destruction (TU4).</li>
+<li><strong>Khiên</strong>: Thunderhead (khiên heraldic, TU4).</li>
+<li><strong>Vũ khí phụ (swap)</strong>: Pax Mystica (runeword Tir trên gậy, để dịch chuyển chớp nhoáng).</li>
+<li><strong>Nhẫn</strong>: đồ rare hoặc Ring of Regha. <strong>Dây chuyền</strong>: rare 3 kỹ năng hoặc Jerhyn's Tawiz → Angel Heart.</li>
+<li>Thay thế được: Lumen Arcana, Akara's Robe, Stone, Rainbow, Kali.</li>
+</ul>
+
+<h4>Trước khi vào Hell</h4>
+<ul>
+<li>Farm vàng ở Stony Tomb tầng 2 (Act 2), quái grubber.</li>
+<li>Làm vũ khí TU bằng Arcane Crystal (AC) nhận từ phần thưởng nhiệm vụ.</li>
+<li>Sau nhiệm vụ Anya, farm Nihlathak lấy unique TU3–4 và AC (26 AC khoảng 43 lượt; không bắt buộc).</li>
+<li>Làm Tran Athulua ở Normal Act 5 (cấp 50) để có Sunstone và kháng từ Anya.</li>
+<li>Làm Forges, Countess (lấy rune), và các nhiệm vụ: Den (A1), Sewer (A2), chim và sách (A3), Izual (A4), nhiệm vụ lính đánh thuê, Anya (A5) — tác giả ghi "đều quan trọng trong mod này".</li>
+<li>Charm lớp (Ennead Challenge): vào được từ cấp 80, sau khi giết Mephisto ở Nightmare (hướng dẫn ghi "cổng Mephisto ở A3"); bản thân charm yêu cầu cấp 90.</li>
+<li>Hướng dẫn còn ghi "token charm lớp" ở Island of Skartara (A2, phía trên Tran Athulua) — dungeon có đồ set, giết Nemesis (Hell). Theo docs, đó là The Mirror Temple (cấp 120, khó): Nemesis rơi Mirror of Shadows kèm hộp đồ set của mùa hiện tại; docs không nói nó liên quan tới charm lớp.</li>
+<li>Nhiệm vụ Imbue biến đồ trắng thành base rare để chế đồ bằng điện thờ.</li>
+</ul>
+
+<h4>Giữa game</h4>
+<ul>
+<li>Chế đồ bằng điện thờ (shrine craft — Eerie + Enchanted): Hundsgugel, Light Plate, Gauntlets, Plated Belt, Aerin Shield. Eerie cho tập trung phép/Energy; Enchanted cho sát thương phép vật lý/phép thuật và kháng phép thuật.</li>
+<li>Bộ Yaerius' Grey Omen.</li>
+<li>Vũ khí: Imperius' Sky Hammer / Aeterna (tốt nhất) / Dead Lake's Lady / The Angiris Star / Dreamflange / Adjudicator.</li>
+<li>Vũ khí phụ: Shamanka (buff Bloodlust — Khát Máu).</li>
+<li>Ngọc jewel: tập trung phép + pmsd (sát thương phép vật lý/phép thuật). Chế khoảng cấp 115–120 bằng AC lấy từ Nihlathak Normal hoặc Mephisto Hell.</li>
+</ul>
+
+<h4>Cuối game</h4>
+<ul>
+<li><strong>Giáp</strong>: Hierodule / Angelic / Black Masquerade.</li>
+<li><strong>Găng</strong>: Lamha Na Draoithe. <strong>Đai</strong>: Lunar Eclipse.</li>
+<li><strong>Khiên/tay phụ</strong>: The Collector / Auriel's Focus / Sigil of Absolution.</li>
+<li><strong>Vũ khí</strong>: Aeterna hoặc scepter (quyền trượng) Angelic.</li>
+<li><strong>Dây chuyền</strong>: đồ chế +5 hoặc Vizjerei's Necklace.</li>
+<li>Lỗ khảm: Zann Esu's stones; Arkenstone.</li>
+<li>Charm: Sleep (Yshari Sanctum); Wormhole (cộng Vitality bằng cycle).</li>
+<li>Relic (thánh tích): Vessel of Retribution, Vessel of Judgement, Retaliate, Raven Familiar, Orb of Annihilation, Titan's Fortitude (+150% phòng thủ), Void Archon; relic +2 kháng tối đa: Harvest, Hive; Flash, Lightning Arena; Phoenix Wave, Bloodstorm. (Theo MedianDB: tối đa 3 relic hoạt động, không trùng, có tác dụng từ túi đồ.)</li>
+</ul>
+
+<h4>Lính đánh thuê</h4>
+<ul>
+<li>Act 1 Rogue (Ranger — cung thủ).</li>
+<li>Đồ: Herald of Skartara (Reflex Bow), Werecat, Umbaru's Jinx, Visegrip, Death Spur, Wormtongue, Athulua's Oracle.</li>
+<li>Mục tiêu: 86 hồi đòn nhanh (FHR — faster hit recovery), kháng đạt trần, 215 (hoặc 120) tốc độ đánh.</li>
+</ul>
+
+<h4>Mystic Orb và lỗ khảm</h4>
+<ul>
+<li>Mọi món: kháng toàn phần cho tới trần trước.</li>
+<li>Giáp: sát thương phép vật lý/phép thuật → tập trung phép → tìm đồ hiếm (MF).</li>
+<li>Trang sức: pmsd → kháng → PDR (Physical Damage Reduction — giảm sát thương vật lý) → MF.</li>
+<li>Vũ khí: pmsd → máu sau mỗi lần giết (life after kill) → MF.</li>
+<li>Lỗ khảm: ngọc kháng cho tới trần; Diamond trên vũ khí; rune Tal cho sát thương phép vật lý/phép thuật.</li>
+<li>MF có lợi ích giảm dần; tác giả nhắm khoảng 320% MF.</li>
+</ul>
+
+<h4>Breakpoint (mốc tốc độ)</h4>
+<ul>
+<li>Paladin, hồi đòn (FHR): 7 / 15 / 27 / 48 / 86 / 200.</li>
+<li>Paladin, tốc độ đỡ đòn (block): 6 / 13 / 22 / 32 / 52 / 86 / 174 / 600.</li>
+<li>Paladin, tốc độ niệm (cast): 9 / 22 / 44 / 80 / 163.</li>
+<li>Lính Act 1 cầm cung, tốc độ đánh (FPA): 5 / 11 / 22 / 34 / 50 / 78 / 120 / 215; hồi đòn: 6 / 13 / 20 / 32 / 52 / 86 / 174 / 600.</li>
+</ul>
+
+<h4>Kháng và phạt kháng</h4>
+<ul>
+<li>Phạt kháng: Nightmare −30%, Hell −40%, Mythal (Quov Tsin, một druid ở Scosglen) −20%, Lab T9/T10 −100%, lời nguyền ở lab −30% nếu mana lớn hơn máu.</li>
+<li>Kháng vật lý trần 50% (đắp lên 60% cho lab nếu máu lớn hơn mana, vì lời nguyền −10%).</li>
+<li>Kháng tối đa: trần mềm 75%, trần cứng 90%. Tổng kháng cần để đạt 75/90: Nightmare 105/120, Hell 145/160.</li>
+</ul>
+
+<h4>Trophy quan trọng nhất</h4>
+<p>Trophy (chiến tích) là bản nâng cấp của charm uber, cho thêm một thưởng riêng:</p>
+<ul>
+<li>Judgement Day: 5% mọi chỉ số.</li>
+<li>Tran Athulua: 5% kháng vật lý.</li>
+<li>Quov Tsin: +10% sát thương phép.</li>
+<li>Archbishop Lazarus: +1% kháng nguyên tố tối đa.</li>
+<li>Triune: 30% MF.</li>
+<li>Ghosts of Old Bremmtown: +10% kinh nghiệm.</li>
+<li>The Void: +2 mọi kỹ năng.</li>
+<li>Eve of Destruction: +10% kháng nguyên tố.</li>
+<li>Cũng nên làm: Bone Chimes, Umbaru Treasure, Dulra Aegis (Scosglen: farm druid lấy 6 thiết kế tenet và thiết kế charm; miniboss Eye 11 con mắt → cuộn giấy → cổng tới Sescheron's Destroyer).</li>
+</ul>
+
+<h4>Nơi lên cấp</h4>
+<ul>
+<li>1–105: campaign Normal / Nightmare / Hell tới Ancients.</li>
+<li>105–110: Sunless Sea. 110–115: Cows (bò). 115–120: Kurast 3000 hoặc Tran Athulua.</li>
+<li>120–125/130: Duncraig. 125/130–140: Fauztinville hoặc Scosglen, khu Angelic, Heroic Duncraig.</li>
+<li>140–150: Labs.</li>
+</ul>
+<p>Labs là Dimensional Labyrinth, bậc T1–T10. Có bốn loại chìa Dimensional Key: Onslaught (vũ khí vật lý), Arcana (phép), Mandate (gọi quân), Primordia (nguyên tố bẩm sinh). Star chart (bản đồ sao) và dream fragment (mảnh giấc mơ) rơi từ Corrupted Assassin, Abyssal Shrine, Navigator, Unstable Anomaly, Corrupted Amazon/Barbarian/Necromancer, Gharbad the Weak, Phoboss. Boss: Phoboss, Deimoss.</p>
+
+<h4>Điểm mạnh, điểm yếu, hợp với ai</h4>
+<ul>
+<li>Mạnh: farm nhanh, trâu, sát thương boss tốt, Arbiter cho phòng thủ lớn.</li>
+<li>Yếu: Absolution cần ngắm và chọn góc đứng; dọn lab chỉ vừa phải; Sentence đánh ngẫu nhiên nên khi cần chính xác phải dựa vào Absolution.</li>
+<li>Hợp với: người mới muốn một nhân vật chơi được cả farm lẫn boss mà không cần phối nhiều nút.</li>
+</ul>
+
+<h3>Các hướng build khác</h3>
+<p>Tên và phiên bản các hướng dẫn trong Guide Center của diễn đàn — <em>chưa đọc nội dung, chưa kiểm tra</em>. Bản cũ hơn 2.14 có thể sai về Nephalem, Resurrect và Solar Flare (đều đổi ở 2.14.0).</p>
+<ul>
+<li>«[2.14] Crushing Faith - Physical 2H Holy Melee Paladin Guide» (Paladin thánh cận chiến vật lý, vũ khí hai tay)</li>
+<li>«[2.10] Unholy Caster Paladin (Warlock)» (Paladin tà dùng phép, cây Warlock)</li>
+<li>«[2.7] King of Orbs (Unholy Melee Paladin) [SSF]» (Paladin tà cận chiến, tự tìm đồ)</li>
+<li>«[2.7] Summon Paladin Guide» (Paladin gọi quân)</li>
+<li>«[2.4] Incarnation Paladin (Holy Caster) SSF-viable» (Paladin thánh dùng phép cây Incarnation, chơi được khi tự tìm đồ)</li>
+</ul>
+
+<h3>Mẹo và cạm bẫy</h3>
+<ul>
+<li><strong>Chọn phe sớm.</strong> Điểm vào Nephalem vô hiệu kỹ năng thánh và tà (và ngược lại); tuyệt kỹ cũng khoá theo phe.</li>
+<li><strong>Các cặp loại trừ</strong>: Sanctity / Consecration, Grim Presence / Tainted Blood, Rite of the Restless / Rite of Thorns.</li>
+<li><strong>Reverence</strong> cho hiệu ứng Ward of Fate và Veneration of Justice nhưng cấm tự niệm chúng — đừng cộng điểm vào hai buff đó rồi lại lấy Reverence mà không tính trước.</li>
+<li><strong>Khoá cận chiến</strong>: Lionheart, Grim Presence, Possession khoá bạn vào cận chiến/gọi quân/buff.</li>
+<li><strong>Hướng dẫn Neutraldin (Paladin trung lập) cũ</strong> (trước 2.14) dùng Resurrect làm tuyệt kỹ và tăng Absolution nhờ revenant — cả hai đã bị bỏ.</li>
+<li><strong>Kháng ở Hell</strong>: cần tổng 145% để chạm trần mềm 75%. Hướng dẫn «XSF Spearzon» cũng nhấn mạnh kháng tối đa (max resist) là chỉ số phòng thủ quan trọng nhất.</li>
+<li>Lính đánh thuê đứng im không đánh: theo docs là lỗi đã biết, mở town portal (cổng về thị trấn) để gỡ.</li>
+</ul>

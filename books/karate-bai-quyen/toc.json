@@ -1,0 +1,56 @@
+{
+  "chapters": [
+    {
+      "title": "Lời Nói Đầu",
+      "file": "001.html"
+    },
+    {
+      "title": "Heian Shodan",
+      "file": "002.html"
+    },
+    {
+      "title": "Heian Nidan",
+      "file": "003.html"
+    },
+    {
+      "title": "Heian Sandan",
+      "file": "004.html"
+    },
+    {
+      "title": "Heian Yondan",
+      "file": "005.html"
+    },
+    {
+      "title": "Heian Godan",
+      "file": "006.html"
+    },
+    {
+      "title": "Tekki Shodan",
+      "file": "007.html"
+    },
+    {
+      "title": "Bassai Dai",
+      "file": "008.html"
+    },
+    {
+      "title": "Kanku Dai",
+      "file": "009.html"
+    },
+    {
+      "title": "Empi",
+      "file": "010.html"
+    },
+    {
+      "title": "Jion",
+      "file": "011.html"
+    },
+    {
+      "title": "Jitte",
+      "file": "012.html"
+    },
+    {
+      "title": "Phụ Lục",
+      "file": "013.html"
+    }
+  ]
+}

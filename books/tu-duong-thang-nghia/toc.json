@@ -1,0 +1,32 @@
+{
+  "chapters": [
+    {
+      "title": "Chương 1: Con Người Thắng Nhân Tam Lập",
+      "file": "001.html"
+    },
+    {
+      "title": "Chương 2: Thư Đạo Dưỡng Sinh (TĐDS)",
+      "file": "002.html"
+    },
+    {
+      "title": "Chương 3: Thư Đạo Thái Cực (TĐTC) — Dẫn nhập, tri ân, định nghĩa, lợi ích",
+      "file": "003.html"
+    },
+    {
+      "title": "Chương 3 — Luận về Lưỡng Quan",
+      "file": "004.html"
+    },
+    {
+      "title": "Chương 3 — Luận về Tứ Bản",
+      "file": "005.html"
+    },
+    {
+      "title": "Chương 3 — Bảy nguyên lý · Ba oai nghi",
+      "file": "006.html"
+    },
+    {
+      "title": "Chương 3 — Thực hành TĐTC · Kết luận",
+      "file": "007.html"
+    }
+  ]
+}

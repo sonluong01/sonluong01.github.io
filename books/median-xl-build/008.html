@@ -1,0 +1,195 @@
+<h2>Barbarian</h2>
+
+<p>Barbarian ở Median XL Σ 2.14 không chỉ là "Whirlwind và đập": có cây thế đánh và sói (Nomad), động đất (Earthshaker), xoay lốc (Windcarver), đánh nguyên tố (Elementalist), ném rìu và tháp (Warmonger), cùng linh hồn tổ tiên (Shaman). Chương này đi qua sáu cây, rồi đi sâu vào <strong>XSF Elemental Barbarian</strong> (Barbarian cận chiến nguyên tố, chơi tự tìm đồ) — build có hướng dẫn cập nhật cho 2.14.</p>
+
+<p>Chữ viết tắt và thuật ngữ trong chương:</p>
+<ul>
+<li><strong>TU</strong> (Tiered Unique — đồ unique có 4 bậc, nâng bậc bằng Arcane Crystal), <strong>SU</strong> (Sacred Unique — unique bản sacred).</li>
+<li><strong>MO</strong> (Mystic Orb — viên cộng chỉ số vĩnh viễn vào đồ), <strong>MF</strong> (Magic Find — tăng tỉ lệ rơi đồ hiếm), <strong>IAS</strong> (Increased Attack Speed — tốc độ đánh), <strong>FHR</strong> (Faster Hit Recovery — hồi choáng khi bị đánh).</li>
+<li><strong>IED</strong> (bỏ qua phòng thủ của địch), <strong>LL</strong> (life leech — hút máu theo sát thương), <strong>LoMA</strong> (Life on Melee Attack — hồi máu mỗi đòn cận chiến), <strong>AR</strong> (attack rating — độ chính xác), <strong>ED</strong> (enhanced damage — sát thương tăng thêm theo %).</li>
+<li><strong>XSF</strong> (chế độ tự tìm đồ — self-found).</li>
+<li>Loại kỹ năng: <em>chủ động</em> (bấm để dùng), <em>nội tại</em> (passive — luôn có tác dụng), <em>buff</em> (tăng cường có thời hạn), <em>nâng cấp</em> (upgrade — cải thiện một kỹ năng khác), <em>thế đánh</em> (stance), <em>triệu hồi</em> (summon).</li>
+</ul>
+
+<h3>Tổng quan nhân vật</h3>
+
+<p>Theo dữ liệu game trong bộ lập kế hoạch MedianDB: Barbarian khởi đầu với 80 máu / 5 mana, Str 30 / Dex 20 / Ene 5 / Vit 30. Mỗi cấp +30 máu và +5 mana; mỗi điểm Vitality 2.75 máu, mỗi điểm Energy chỉ 1.5 mana. Khác các nhân vật khác, Barbarian không được cộng thêm tỉ lệ đỡ đòn khi cầm khiên (0%). Ghi chép không có danh sách đồ riêng của Barbarian, ngoài một chi tiết ở 2.14.0: rìu ném giờ có thể có tới +4 cấp kỹ năng Barbarian.</p>
+
+<h3>Sáu cây kỹ năng</h3>
+
+<p>Số trong ngoặc là cấp nhân vật tối thiểu.</p>
+
+<h4>Nomad (Du mục) — thế đánh, sói và chỉ số</h4>
+<ul>
+<li>Nhánh chỉ số: <strong>Ancient Blood</strong> (Huyết cổ; 5, nội tại) tăng máu và độ chính xác; <strong>Mountain King</strong> (Vua núi; 20, nội tại) tăng Str, Dex, Vit và Energy.</li>
+<li>Nhánh thế đánh (học theo chuỗi): <strong>Lion Stance</strong> (Thế sư tử; 1 — tăng cả sát thương gây ra lẫn sát thương nhận vào) → <strong>Snake Stance</strong> (Thế rắn; 10 — tẩm độc vào vũ khí) → <strong>Bear Stance</strong> (Thế gấu; 15 — tăng mạnh sức chống chịu; từ 2.14 còn cho kháng vật lý cho quân triệu hồi) → <strong>Eagle Stance</strong> (Thế đại bàng; 20 — hồi phục thân thể và tập trung sức mạnh nguyên tố) → <strong>Wolf Stance</strong> (Thế sói; 25 — tăng tốc đánh, hồi choáng và tốc chạy).</li>
+<li>Nhánh sói: <strong>Wolf Companion</strong> (Sói đồng hành; 1) → <strong>Hunter's Mark</strong> (Dấu thợ săn; 10, nâng cấp — sói làm lộ điểm yếu phòng thủ của địch) → <strong>Wolven Guide</strong> (Sói dẫn đường; 25, nâng cấp — đứng gần sói thì mạnh hơn) → <strong>Primordial Hunt</strong> (Cuộc săn nguyên thủy; 30, nâng cấp — sói giảm phòng thủ nguyên tố thay vì vật lý).</li>
+</ul>
+
+<h4>Earthshaker (Rung chuyển đất) — động đất</h4>
+<ul>
+<li><strong>Earthquake</strong> (Động đất; 1): chấn động rồi dư chấn.</li>
+<li><strong>Thunder Slam</strong> (Sấm nện; 10): tiếng sấm gây choáng. Từ 2.14 không dùng được khi tay không. <strong>Upheaval</strong> (Địa chấn; 15, nâng cấp) thêm sát thương vật lý cho nó.</li>
+<li><strong>Leap</strong> (Nhảy vọt; 15): nhảy qua đầu địch.</li>
+<li><strong>Heart of Stone</strong> (Tim đá; 20, nội tại): khuếch đại sức mạnh vật lý và <em>triệt tiêu sức mạnh nguyên tố</em>.</li>
+<li><strong>Shower of Rocks</strong> (Mưa đá tảng; 25): đá đổ xuống gây sát thương và làm yếu địch. Nâng cấp: <strong>Aftermath</strong> (Hậu chấn; 50); <strong>Tectonics</strong> (Kiến tạo; 110) cho Earthquake đủ mạnh tự kích hoạt Shower of Rocks.</li>
+</ul>
+
+<h4>Windcarver (Tạc gió) — Whirlwind</h4>
+<ul>
+<li><strong>Whirlwind</strong> (Lốc xoáy; 1): xoay tròn trong vũ điệu tử thần. Mọi kỹ năng còn lại trong cây đều là nâng cấp cho nó:</li>
+<li><strong>Precision</strong> (Chính xác; 10) tăng độ chính xác; <strong>Savagery</strong> (Hung bạo; 20) thêm đòn chí mạng gấp đôi (Deadly Strike); <strong>Stoneskin</strong> (Da đá; 30) tăng phòng thủ khi xoay; <strong>Lifestealer</strong> (Kẻ hút máu; 40) hồi máu khi xoay trúng.</li>
+<li><strong>Gale Force</strong> (Sức gió giật; 50): đòn xoay lan sang địch gần. Theo dữ liệu charm, Gale Force được mở bằng Sunstone of the Twin Seas (charm cấp 50).</li>
+<li><strong>Executioner</strong> (Đao phủ; 60): Whirlwind mạnh hơn khi cầm vũ khí hai tay.</li>
+</ul>
+
+<h4>Elementalist (Nguyên tố sư) — cận chiến nguyên tố</h4>
+<ul>
+<li><strong>Conflux</strong> (Hợp lưu; 1, buff): hy sinh sức mạnh vật lý để lấy sức mạnh nguyên tố.</li>
+<li><strong>Iron Spiral</strong> (Xoắn ốc sắt; 3): lốc lưỡi dao sét xé địch. <strong>Galvanism</strong> (Điện hóa; 93, nâng cấp) cường hóa Iron Spiral và Thunderstorm.</li>
+<li><strong>Elemental Overload</strong> (Quá tải nguyên tố; 15, nội tại): cho hấp thụ sát thương nguyên tố sau khi dùng một kỹ năng đặc trưng.</li>
+<li><strong>Thunderstorm</strong> (Giông sét; 15): điện giật vùng rộng quanh bạn.</li>
+<li><strong>Deep Freeze</strong> (Đóng băng sâu; 25): vụ nổ băng cô đặc.</li>
+<li><strong>Purifying Flame</strong> (Lửa thanh tẩy; 30, buff): thanh tẩy và hồi phục.</li>
+<li><strong>Primordial Strike</strong> (Đòn nguyên thủy; 40): giải phóng sức mạnh nguyên tố — chiêu chính của Elemental Barb.</li>
+</ul>
+
+<h4>Warmonger (Kẻ hiếu chiến) — ném rìu, tháp và nội tại chung</h4>
+<ul>
+<li><strong>Stampede</strong> (Giẫm đạp; 1): ném loạt rìu. Ở 2.14 mỗi rìu nổ thành 6 gai (trước là 7).</li>
+<li><strong>Snake Bite</strong> (Rắn cắn; 12): rìu ném gây choáng và độc. Ở 2.14 luôn gây sát thương tối đa (trung bình khoảng +24%), và cứ mỗi 1% xuyên kháng độc (Poison Pierce) trên 199 thì +1% hệ số sát thương.</li>
+<li><strong>Overkill</strong> (Giết quá tay; 12): mưa rìu lớn trên vùng hẹp.</li>
+<li><strong>Bloodthirst</strong> (Khát huyết; 40, nội tại): thêm bonus từ hút máu (Life Steal) tùy thế đánh. Ở 2.14 phần chuyển đổi xuyên kháng của Eagle Stance giảm xuống 100% (trước 150%).</li>
+<li>Sau Bloodthirst: <strong>Mighty Vigor</strong> (Sinh lực hùng mạnh; 50 — Strength tăng hiệu quả Bloodthirst), <strong>Unyielding</strong> (Không khuất phục; 45 — kháng vật lý sau khi bị đánh), <strong>Warder</strong> (Người canh giữ; 90 — giảm sát thương trong chốc lát sau khi đỡ đòn), <strong>Pillage</strong> (Cướp bóc; 100 — thêm đồ rơi), <strong>Aptitude</strong> (Năng khiếu; 120 — thế đánh mạnh dần theo kinh nghiệm).</li>
+<li><strong>Fortress</strong> (Pháo đài; 25): gọi vòng tháp ném rìu quanh bạn; <strong>Citadel</strong> (Thành trì; 30, nâng cấp) tăng tỉ lệ đỡ đòn tối đa.</li>
+</ul>
+
+<h4>Shaman (Pháp sư bộ lạc) — linh hồn tổ tiên</h4>
+<ul>
+<li><strong>Guardian Spirit</strong> (Hồn hộ vệ; 1 — đánh địch bằng kỹ năng rìu) → <strong>Defender Spirit</strong> (Hồn phòng vệ; 6 — cận chiến và chịu đòn thay bạn) → <strong>Protector Spirit</strong> (Hồn bảo hộ; 12 — cận chiến và buff cả nhóm).</li>
+<li><strong>Shamanic Trance</strong> (Nhập đồng; 20, nội tại): tăng sức chiến đấu của các linh hồn.</li>
+<li><strong>Spirit Reave</strong> (Đoạt hồn; 20): đòn cận chiến sát thương phép theo thời gian; ở 2.14 tổng số đòn trúng tăng khoảng 15%. <strong>Ancestral Endurance</strong> (Sức bền tổ tiên; 30) và <strong>Spirit Bond</strong> (Liên kết hồn; 70) là nâng cấp của nó.</li>
+<li><strong>Spirit Walk</strong> (Hồn du; 25): dịch chuyển bạn và quân triệu hồi tới mục tiêu, hồi máu cho bạn.</li>
+</ul>
+
+<h3>Mastery, Reward và Innate</h3>
+<ul>
+<li><strong>Immortal</strong> (Bất tử; 90, nội tại): né đòn và hồi phục nhanh hơn. Đây là kỹ năng Ennead của Barbarian, mở bằng charm riêng của nhân vật là Worldstone Orb.</li>
+<li><strong>Thundergod</strong> (Thần sấm; 115, buff): đòn đánh làm choáng mục tiêu và bạn phát sóng choáng. Mở bằng The Black Road.</li>
+<li>Ba kỹ năng Ultimate (tối thượng) — chọn một thì khóa hai cái kia: <strong>Nephalem Spirit</strong> (Hồn Nephalem: sức mạnh nguyên tố tổ tiên cho vũ khí), <strong>Runemaster</strong> (Bậc thầy rune: thêm tổng phòng thủ cho mỗi rune đang đeo), <strong>Gladiator's Dominance</strong> (Uy thế đấu sĩ: tăng cả công lẫn thủ).</li>
+<li><strong>Innate: Titan's Fortitude</strong> (Kiên cường Titan, buff) — tiếng hét biến bạn thành đá trong chốc lát.</li>
+</ul>
+<p>Mastery dùng chung (chi tiết ở chương Amazon). Ba kỹ năng Elemental Barb dùng: <strong>Melee Devotion</strong> (Tận hiến cận chiến — giảm sát thương cho lối đánh cận chiến, Grit có từ Strength nhân đôi), <strong>Tenacity</strong> (Bền bỉ — tăng kháng vật lý; cấp 100, mở bằng charm Optical Detector), <strong>Endurance</strong> (Sức bền — tăng máu tối đa; cấp 115, mở bằng charm Legacy of Blood). Charm Dragon Claw cho Barbarian +30% sát thương vật lý của vũ khí.</p>
+
+<h3>Build chi tiết: XSF Elemental Barbarian</h3>
+
+<p>Theo hướng dẫn «[2.14] XSF Elemental Barbarian» của Kerchaak trên diễn đàn Median XL (đã cập nhật cho bản 2.14, <code>forum.median-xl.com/viewtopic.php?f=40&amp;t=71070</code>). Phần tiến trình và danh sách uber của hướng dẫn nằm trong khung ẩn (spoiler), không được ghi lại.</p>
+
+<h4>Ý tưởng và lối chơi</h4>
+<ul>
+<li>Chiêu chính: <strong>Primordial Strike</strong> (Đòn nguyên thủy — đòn cận chiến giải phóng sức mạnh nguyên tố). Theo tác giả, nó dọn khoảng 90% nội dung game ở chế độ XSF.</li>
+<li>Cận chiến, lúc đầu cầm vũ khí một tay và khiên. Chiêu bắn theo một hướng nên hơi "cứng tay".</li>
+<li>Có thể xoay bằng <strong>Whirlwind</strong> (Lốc xoáy) để di chuyển và đánh.</li>
+</ul>
+
+<h4>Chỉ số</h4>
+<ul>
+<li><strong>Bản STR:</strong> dồn hết vào Strength.</li>
+<li><strong>Bản DEX:</strong> Strength đủ mặc đồ, còn lại Dexterity.</li>
+<li>Khi kẹt ở một boss hay vùng khó cụ thể, chuyển bớt sang Vitality.</li>
+</ul>
+
+<h4>Cộng điểm kỹ năng</h4>
+<p>Từ đầu game:</p>
+<ul>
+<li><strong>Nomad:</strong> Mountain King (nội tại tăng 4 chỉ số) tối đa; Eagle Stance (thế đánh hồi phục và tập trung nguyên tố) 8 điểm; Ancient Blood (nội tại tăng máu và độ chính xác) 1 điểm, sau đó dồn điểm thừa vào đây.</li>
+<li><strong>Elementalist:</strong> Conflux (buff đổi sức vật lý lấy nguyên tố) 1 điểm rồi tối đa; Deep Freeze (vụ nổ băng) tối đa; Primordial Strike (chiêu chính) tối đa.</li>
+</ul>
+<p>Từ cấp 90 tới 150:</p>
+<ul>
+<li><strong>Windcarver:</strong> Whirlwind (xoay) 1, Gale Force (đòn xoay lan sang địch gần) 1, Executioner (mạnh hơn với vũ khí hai tay) 1.</li>
+<li><strong>Warmonger:</strong> Mighty Vigor (Strength tăng Bloodthirst) tối đa, Aptitude (thế đánh mạnh dần theo kinh nghiệm) tối đa, cộng 1 điểm mà ghi chép ghi là "Bloodlust". Cây Warmonger 2.14 không có kỹ năng nào tên Bloodlust; Bloodthirst (nội tại hút máu theo thế đánh) mới là tiền đề của Mighty Vigor và Aptitude, nên nhiều khả năng ý tác giả là Bloodthirst.</li>
+<li><strong>Reward:</strong> Immortal (né đòn, hồi phục) 15; Nephalem Spirit (sức mạnh nguyên tố cho vũ khí) 0–tối đa; Runemaster (phòng thủ theo số rune) 0–12. Hai kỹ năng sau là Ultimate nên chỉ chọn được một.</li>
+<li><strong>Mastery:</strong> Melee Devotion (giảm sát thương cho cận chiến) 1, Tenacity (kháng vật lý) 5, Endurance (máu tối đa) 10.</li>
+</ul>
+<p>Các tiền đề phải có theo dữ liệu cây, để bạn không bị bất ngờ:</p>
+<ul>
+<li>Mountain King cần Ancient Blood, Ancient Blood cần Wolf Companion.</li>
+<li>Eagle Stance cần chuỗi Lion → Snake → Bear Stance.</li>
+<li>Primordial Strike cần 1 điểm Thunderstorm; Thunderstorm và Deep Freeze cần Elemental Overload; Elemental Overload cần Iron Spiral.</li>
+<li>Gale Force và Executioner cần Whirlwind (và Sunstone of the Twin Seas để mở Gale Force).</li>
+<li>Bloodthirst cần Snake Bite / Overkill (sau Stampede).</li>
+</ul>
+<p>Cấp gốc tối đa theo dữ liệu: Mountain King 20, Conflux 25, Deep Freeze 5, Primordial Strike 5, Mighty Vigor 5, Aptitude 1.</p>
+
+<h4>Mốc tốc độ (breakpoint)</h4>
+<ul>
+<li>Hồi choáng (FHR): 48 / 86 / 200.</li>
+<li>Tốc độ đánh với Ono hai tay: 75% IAS trên vũ khí.</li>
+</ul>
+
+<h4>Đồ cấp 1–110</h4>
+<ul>
+<li><strong>Vũ khí:</strong> Cheetah (runeword) → Sterrenvogel.</li>
+<li><strong>Khiên:</strong> Stone → The Breaking Wheel.</li>
+<li><strong>Vũ khí đổi tay:</strong> Pax Mystica (runeword) → 2 rìu ném tự chế tạo có +6 mọi kỹ năng.</li>
+<li><strong>Mũ:</strong> Honor (runeword) → Thunderdome.</li>
+<li><strong>Áo:</strong> Akara's Robe → Steel Golem.</li>
+<li><strong>Găng:</strong> Enlightenment (runeword) → Honorific. MO cho găng theo thứ tự Str → kháng → MF/% phòng thủ → ED.</li>
+<li><strong>Thắt lưng:</strong> Rainbow (runeword) → Wormtongue.</li>
+<li><strong>Giày:</strong> Epicenter (runeword) → Honorific hoặc Lionpaw.</li>
+<li><strong>Trang sức:</strong> tìm dòng giảm % kháng sét của địch và % sát thương nguyên tố bẩm sinh (innate elemental damage).</li>
+</ul>
+
+<h4>Đồ cấp 110–135 (bản STR)</h4>
+<ul>
+<li><strong>Vũ khí:</strong> Honorific Sacred Ono (IED, IAS, LL, LoMA, AR%) → runeword "Dawn" trên Sacred Ono.</li>
+<li><strong>Mũ:</strong> Wolf's Fang. <strong>Áo:</strong> Bear's Warding. <strong>Găng:</strong> The Coming Storm.</li>
+<li><strong>Thắt lưng:</strong> Lysra / Snake's Battle Chant.</li>
+<li><strong>Giày:</strong> Nephilim → Steppe Sleeper → Angelic.</li>
+<li><strong>Trang sức:</strong> Athulua's Oracle, Assur's Bane.</li>
+</ul>
+<p>Ghi chép giai đoạn này không liệt kê khiên, và mốc tốc độ đánh được ghi cho Ono hai tay. Executioner (Whirlwind mạnh hơn với vũ khí hai tay) cũng nằm trong kế hoạch. Có vẻ build chuyển sang vũ khí hai tay ở giai đoạn này, nhưng nguồn không nói rõ.</p>
+
+<h4>Đồ bản DEX</h4>
+<ul>
+<li>"Dawn" trên Sacred Crystal Sword, khiên Svalinn.</li>
+<li>Nasrudin, Bilefroth Skin, Stareye's Claws, Doomcloud Spine, Fangskin Scales.</li>
+<li>Adrenaline Rush / Bad Mood / Quov Tsin's Talisman.</li>
+</ul>
+
+<h4>Lính đánh thuê</h4>
+<p>Tác giả trỏ sang hướng dẫn «The Hireling Handbook - A guide to Mercenaries» (Sổ tay lính đánh thuê; <code>forum.median-xl.com</code>, t=58753), không chọn lính cụ thể. Theo docs, lính Act 5 (Barbarians) có Mountain King (+20% Str và Dex), Melee Devotion (giảm 20% sát thương) và kỹ năng Screaming Eagle (làm yếu địch, tăng sát thương nguyên tố cho nhóm). Đó chỉ là thông tin về loại lính, không phải lựa chọn của tác giả; so sánh đầy đủ xem ở chương Lính đánh thuê.</p>
+
+<h4>Lộ trình chung</h4>
+<p>Các bước đầu game (runeword sớm, cứu Cain lấy Akara's Robe, làm TU bằng AC, Sunstone trước Baal, thứ tự uber 105–130) dùng chung cho mọi nhân vật — xem chương 5 "Lộ trình từ cấp 1 đến endgame" (có danh sách uber và rift chính thức), và phần "Lộ trình chung theo hướng dẫn" ở chương Amazon. Các runeword sớm trong danh sách đồ của build này (Enlightenment, Rainbow, Epicenter, Honor, Pax Mystica, Cheetah) đều thuộc nhóm runeword yêu cầu cấp 20 trở xuống.</p>
+
+<h4>Điểm mạnh, điểm yếu, hợp với ai</h4>
+<ul>
+<li><strong>Mạnh:</strong> một chiêu chính dọn khoảng 90% nội dung ở XSF; đồ lên cấp dễ kiếm (runeword sớm, Honorific).</li>
+<li><strong>Yếu:</strong> Primordial Strike đánh theo một hướng nên điều khiển hơi vụng.</li>
+<li>Nhận xét từ bản vá 2.14.0 (không phải của tác giả): ở nội dung cuối (Heroic Rifts 133+, Sescheron's Destroyer, Samael, Deimoss, Heart of Darkness), quái không còn dùng % hấp thụ nguyên tố kiểu người chơi, và sát thương nguyên tố khi xuyên kháng tối đa tới 2.5 lần vật lý. Đây là tin tốt cho build nguyên tố.</li>
+<li><strong>Hợp với:</strong> người chơi XSF thích cận chiến nhưng muốn sát thương nguyên tố, và chấp nhận lối đánh theo hướng.</li>
+</ul>
+
+<h3>Các hướng build khác</h3>
+<p>Có trong Guide Center của diễn đàn Median XL. Mình chỉ liệt kê tên và phiên bản, <em>chưa đọc nội dung</em>. Bản cũ có thể sai ở các kỹ năng đã đổi ở 2.14.0 (Stampede, Snake Bite, Bloodthirst, Spirit Reave, Thunder Slam, Bear Stance).</p>
+<ul>
+<li>[2.14] Fortalice - Fortress Barb Mini Guide (hướng dẫn ngắn Barbarian dùng tháp Fortress)</li>
+<li>[2.13] Physical Throw Barb - A True Warmonger's Guide (Barbarian ném rìu vật lý)</li>
+<li>[2.4] Poison Whirlwind Barb (Barbarian xoay lốc hệ độc)</li>
+<li>[2.4] The Elder Shaman - Summon Barbarian (Barbarian triệu hồi linh hồn)</li>
+<li>[2.0] SSF WW Barb (Barbarian Whirlwind, chế độ SSF)</li>
+<li>[2.0] DatDudeJay's Warcry Barbarian (Barbarian dùng tiếng hét chiến)</li>
+</ul>
+
+<h3>Mẹo và lỗi hay gặp</h3>
+<ul>
+<li><strong>Đừng lấy Heart of Stone cho build nguyên tố.</strong> Mô tả của nó là triệt tiêu sức mạnh nguyên tố, đi ngược hẳn với Conflux và Primordial Strike.</li>
+<li><strong>Gale Force cần Sunstone of the Twin Seas.</strong> Đánh uber Sunstone (cấp 50) trước khi tính tới Gale Force/Executioner.</li>
+<li><strong>Thunder Slam không dùng được khi tay không</strong> từ 2.14.</li>
+<li><strong>Melee Devotion</strong> vô hiệu hầu hết kỹ năng không cận chiến và triệu hồi. Hợp với Elemental Barb, nhưng phá build Shaman hay ném rìu.</li>
+<li><strong>Snake Bite</strong> chỉ thực sự bứt lên khi xuyên kháng độc vượt 199 — đó là mốc cuối game, không phải lúc lên cấp.</li>
+<li><strong>Không có bonus đỡ đòn từ nhân vật</strong>: Barbarian cầm khiên được cộng 0%, nên tỉ lệ đỡ đòn phải đến từ khiên, đồ và Citadel.</li>
+<li><strong>Ultimate khóa lẫn nhau</strong>: Nephalem Spirit, Runemaster, Gladiator's Dominance — chọn một.</li>
+</ul>

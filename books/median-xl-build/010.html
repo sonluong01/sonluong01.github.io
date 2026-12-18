@@ -1,0 +1,237 @@
+<h2>Necromancer</h2>
+
+<p>Necromancer trong Median XL Σ 2.14 là lớp có nhiều hướng chơi nhất: gọi quân (summoner), cận chiến bằng lưỡi hái hay dao găm, bắn nỏ, phép độc và cắm cột totem. Chương này đi qua sáu cây kỹ năng, những gì bản 2.14 thay đổi cho Necromancer, rồi trình bày chi tiết một build gọi quân rất dễ chơi cho người mới: Pokemancer.</p>
+<p>Tên kỹ năng, vật phẩm, nhiệm vụ được giữ nguyên tiếng Anh để bạn tìm đúng trong game; phần trong ngoặc là giải thích tiếng Việt.</p>
+
+<h3>Thông số cơ bản và vật phẩm riêng</h3>
+<ul>
+<li>Chỉ số khởi đầu: Sức mạnh (Strength) 15, Nhanh nhẹn (Dexterity) 25, Thể lực (Vitality) 20, Năng lượng (Energy) 25.</li>
+<li>Mỗi điểm Vitality cho 1.5 máu (life), mỗi điểm Energy cho 3 mana. Mỗi cấp được thêm 10 mana. Về máu mỗi cấp, trang lớp nhân vật của docs ghi +25, còn dữ liệu game_meta trong MedianDB ghi 28.75; nguồn không nói rõ con số nào đúng với bản đang chạy.</li>
+<li>Vật phẩm riêng của lớp: Wand (đũa phép) và Necromancer Dagger (dao găm), dùng một tay; Necromancer Crossbow (nỏ), Necromancer Staff (gậy), Necromancer Scythe (lưỡi hái), dùng hai tay — lưỡi hái có hiệu ứng Mega Impact khi đánh trúng; Shrunken Head (đầu teo, đóng vai khiên).</li>
+<li>Cầm gậy (staff) được cộng 25% tốc độ niệm phép cơ bản.</li>
+<li>Kỹ năng bẩm sinh (innate — kỹ năng miễn phí, không cần cộng điểm, không tăng theo cấp): <strong>Bend the Shadows</strong> (Bẻ Cong Bóng Tối — dịch chuyển). Đưa bạn <em>và cả đội quân</em> tới một điểm gần đó, tầm 28, hồi chiêu 55 frame. Với summoner, đây là cách kéo cả bầy minion theo mình qua chướng ngại.</li>
+</ul>
+
+<h3>Sáu cây kỹ năng</h3>
+<p>Mỗi lớp có sáu cây riêng, cộng cây Mastery (tinh thông) dùng chung cho mọi lớp, cây Reward (phần thưởng — các kỹ năng "ultimate", tức tuyệt kỹ, mở ở cuối game) và một kỹ năng innate. Số trong ngoặc là cấp nhân vật (clvl) cần để học.</p>
+
+<h4>Deathspeaker — hỗ trợ chung</h4>
+<ul>
+<li><strong>Embalming</strong> (Ướp Xác — bị động, 1, tối đa 20): nghi lễ nhập môn củng cố bạn và minion. Gần như build nào cũng lấy vì nó mở đường cho cả cây.</li>
+<li><strong>Sacrifices</strong> (Hiến Tế — 10): gọi ra xác chết để dùng; hồi chiêu giảm 0.8 giây mỗi cấp gốc.</li>
+<li><strong>Death Ward</strong> (Hộ Mệnh Tử Thần — bị động, 15, tối đa 25): tăng phòng thủ.</li>
+<li><strong>Famine</strong> (Nạn Đói — bị động, 20): tăng sát thương và hồi máu khi đánh trúng.</li>
+<li><strong>Bane</strong> (Tai Ương — lời nguyền, 30): kẻ địch đứng gần minion bị nguyền sẽ yếu hơn trước sát thương vật lý.</li>
+<li><strong>Death Pact</strong> (Khế Ước Tử Thần — bị động, 37): mô tả trong game là "sự tận hiến quyết định sức chiến đấu của bạn"; cần Death Ward.</li>
+</ul>
+
+<h4>Summon — gọi quân</h4>
+<ul>
+<li><strong>Blood Skeleton</strong> (Xương Máu — gọi chiến binh xương, 1, tối đa 20): xương cận chiến, đánh lan. Từ 2.14.0 cấp 1 đã gọi được 2 con, và ở cấp gốc 20 cho 67% giảm sát thương toàn cục.</li>
+<li><strong>Night Hawks</strong> (Chim Ưng Đêm — gọi chim, 6, tối đa 20): chim tự tìm mục tiêu, đánh nhiều hit. Cấp 1 gọi 5 con, thêm 1 con mỗi 2 cấp gốc.</li>
+<li><strong>Abyss Knight</strong> (Hiệp Sĩ Vực Thẳm — gọi hiệp sĩ, 12, tối đa 25): hiệp sĩ tử thần bắn vụ nổ hư không (void blast) từ xa, thêm 1 con mỗi 6 cấp gốc; minion thừa hưởng các hiệu ứng "khi giết" (on-kill) và "khi tung đòn kết liễu" (on-deathblow) của bạn.</li>
+<li><strong>Iron Golem</strong> (Người Sắt — gọi golem, 20): tiêu thụ một món đồ kim loại nằm trên đất và thừa hưởng toàn bộ thuộc tính của món đó; dùng chiêu Spike Rush (lao gai). Bắt buộc phải có đồ kim loại dưới đất mới gọi được.</li>
+<li><strong>Resurgence</strong> (Hồi Sinh Mạnh Mẽ — bị động, 25, tối đa 10): đội quân mạnh hơn.</li>
+<li><strong>Grim Vision</strong> (Ảo Ảnh Tăm Tối — nâng cấp, 30, tối đa 10): xương phát aura tấn công cho đồng minh.</li>
+<li><strong>Violent Immolation</strong> (Tự Thiêu Cuồng Bạo — nâng cấp cho chim, 40, tối đa 1): +33% Đòn Chí Mạng (Deadly Strike — tỉ lệ nhân đôi sát thương vật lý) cho chim, nhưng tăng 33% mana gốc của Night Hawks.</li>
+<li><strong>From the Abyss</strong> (Từ Vực Thẳm — nâng cấp cho hiệp sĩ, 50): hiệp sĩ nổ Chaos Nova khi chết; giảm 67% hồi chiêu Abyss Knight nhưng giảm 75% máu của hiệp sĩ.</li>
+<li><strong>Metal Solace</strong> (Kim Loại Tự Lành — nâng cấp cho golem, 60): golem tự hồi máu.</li>
+</ul>
+
+<h4>Melee — cận chiến</h4>
+<ul>
+<li><strong>Parasite</strong> (Ký Sinh — đòn đánh, 1): tia ma thuật nảy giữa nhiều mục tiêu, cần lưỡi hái hoặc dao găm. <strong>Reaper</strong> (Thần Chết — nâng cấp, 25, cần 5 điểm Parasite) làm tia nổ.</li>
+<li><strong>Carnage</strong> (Tàn Sát — đòn đánh, 5): sóng lửa qua vũ khí, cần lưỡi hái/dao găm và mục tiêu cận chiến. <strong>Onslaught</strong> (Tấn Công Dồn Dập — nâng cấp, 10) giảm hồi chiêu Carnage.</li>
+<li><strong>Angel of Death</strong> (Thiên Thần Chết — đòn dịch chuyển, 15): từ 2.14.0 là warp strike (dịch chuyển tới rồi đánh), dùng được với mọi vũ khí cận chiến, tạo vòng độc lan chậm. <strong>Blight Descent</strong> (Giáng Độc — nâng cấp, 35) cho thêm sát thương độc sau khi nhảy.</li>
+<li><strong>Deathlord</strong> (Chúa Tể Tử Thần — buff, 20): có "khoá cận chiến" (melee lock) — khi đã lấy, bạn chỉ dùng được kỹ năng cận chiến, gọi quân đặc biệt và buff/debuff.</li>
+<li><strong>Demonic Commune</strong> (Giao Ước Quỷ — nâng cấp, 30): tăng tốc độ di chuyển. <strong>Ominous Vigor</strong> (Sinh Lực Điềm Gở — bị động, 40, cần 30 điểm trong cây Melee): tăng tỉ lệ đỡ đòn (block), Strength và Dexterity.</li>
+</ul>
+
+<h4>Crossbow — nỏ (bắt buộc cầm nỏ)</h4>
+<ul>
+<li><strong>Widowmaker</strong> (Kẻ Tạo Quả Phụ — loạt tên tự tìm mục tiêu, 1) và <strong>Catapult Shot</strong> (Phát Bắn Máy Bắn Đá — rải bình thuốc nổ, 1) loại trừ nhau: học cái này là khoá cái kia.</li>
+<li><strong>Deathly Effigy</strong> (Hình Nộm Chết Chóc — bẫy, 10): hình nộm bắn vòng tên và xé xác chết xung quanh, thừa hưởng sát thương vật lý, độ chính xác (AR), Strength và Deadly Strike của bạn. <strong>Brutal Effigy</strong> (Hình Nộm Tàn Bạo — nâng cấp, 20) thêm aura khi bạn đứng gần.</li>
+<li><strong>Flameburst Shot</strong> (Phát Bắn Bùng Lửa — 10, phun lửa tầm ngắn), <strong>Alchemical Preparation</strong> (Điều Chế Giả Kim — bị động, 20, thêm đạn cho Flameburst và Catapult), <strong>Debilitating Concoction</strong> (Hỗn Hợp Suy Nhược — 30, ném chất lỏng cản trở kẻ địch).</li>
+<li><strong>Voodoo Practice</strong> (Tu Luyện Voodoo — bị động, 30): AR theo Strength. <strong>Life From Death</strong> (Sự Sống Từ Cái Chết — bị động, 50): tăng sức bền.</li>
+</ul>
+
+<h4>Malice — độc và phép</h4>
+<ul>
+<li><strong>Death Ripple</strong> (Gợn Sóng Tử Thần — ngọn giáo ma nổ khi trúng, 1) và <strong>Torment</strong> (Dày Vò — bắn hồn độc, 1) loại trừ nhau (ràng buộc này chỉ thấy trong dữ liệu, docs không ghi).</li>
+<li><strong>Pestilence</strong> (Ôn Dịch — bão độc, 5): dùng được cả khi đang bị khoá cận chiến.</li>
+<li><strong>Dream Eater</strong> (Kẻ Ăn Giấc Mơ — 10, mục tiêu bị nỗi kinh hoàng nuốt chửng), <strong>Terror</strong> (Khiếp Sợ — nâng cấp, 20), <strong>Occult Path</strong> (Đường Huyền Bí — bị động, 30, cần 20 điểm trong Malice), <strong>Nightwalker</strong> (Kẻ Đi Đêm — bị động, 50).</li>
+<li><strong>Gift of Blood</strong> (Món Quà Máu — bị động, 50): có khoá cận chiến. <strong>Relentless</strong> (Không Ngơi Nghỉ — nâng cấp, 115): nhân đôi số hồn của Torment nhưng giảm một nửa thưởng sát thương của Nightwalker.</li>
+</ul>
+
+<h4>Totem — cột tô-tem</h4>
+<ul>
+<li><strong>Apprenticeship</strong> (Học Việc — bị động, 1): tiền đề của cả ba totem; totem thừa hưởng toàn bộ chỉ số phép của bạn.</li>
+<li><strong>Fireheart Totem</strong> (Totem Tim Lửa — 1, bắn cầu lửa), <strong>Stormeye Totem</strong> (Totem Mắt Bão — 10, phóng sét), <strong>Frostclaw Totem</strong> (Totem Vuốt Băng — 15, nổ băng).</li>
+<li><strong>Dark Gathering</strong> (Tụ Hội Bóng Tối — nâng cấp, 15): thêm 1 totem mỗi 5 cấp gốc. <strong>Dirge</strong> (Khúc Ai Ca — nâng cấp, 30): totem bị giết thì tung phép gấp đôi sát thương.</li>
+<li><strong>Soulbond</strong> (Liên Kết Linh Hồn — bị động, 40, mạnh lên khi đủ ba hệ đứng gần nhau) và <strong>Soulchain</strong> (Xích Linh Hồn — bị động, 40, bỏ hai hệ để dồn sức cho một hệ) loại trừ nhau. Soulchain chỉ học được nếu bạn chỉ chọn một hệ totem.</li>
+</ul>
+
+<h4>Reward, Mastery và "chuyên môn"</h4>
+<ul>
+<li>Các kỹ năng Reward ở clvl 90: <strong>Veil King</strong> (Vua Màn Che — triệu hồi chúa tể xương; tuyệt kỹ của chuyên môn Summoner; <em>quay sang thù địch khi bị giết</em>), <strong>Rathma's Chosen</strong> (Kẻ Được Rathma Chọn — gọi hiện thân của Rathma, tăng sức chiến đấu; chuyên môn Melee/Crossbow), <strong>Jinn</strong> (Quỷ Lửa — gọi quỷ lửa có aura; chuyên môn Totem), và <strong>Talon's Hold</strong> (Móng Vuốt Giữ Chặt — bị động, làm chậm mục tiêu và hồi sinh chúng thành quân của bạn). Chọn một tuyệt kỹ sẽ khoá các tuyệt kỹ khác.</li>
+<li>Talon's Hold là kỹ năng Ennead của Necromancer: mở bằng charm lớp Soulstone Shard (yêu cầu cấp 90). Dữ liệu cây ghi nó hồi sinh mục tiêu thành Skeleton Warrior (chiến binh xương), còn trang thử thách của docs ghi thành Rathma Priests (tư tế Rathma).</li>
+<li><strong>Land of the Dead</strong> (Vùng Đất Người Chết — buff hồi máu) là kỹ năng của The Black Road (yêu cầu 115). Hiệu ứng tuỳ build: có điểm Torment thì là dịch bệnh; không có điểm Malice thì định kỳ gọi thêm Night Hawks; có điểm Death Ripple thì chuyển hoá kẻ địch yếu. Dữ liệu cây ghi clvl 1, còn wiki/docs ghi 115 — tin 115.</li>
+<li>Mastery dùng chung cho mọi lớp: Meditation (Thiền — mana tối đa và hồi mana), Purity (Thanh Khiết — chống độc và lời nguyền), Melee Devotion (Tận Hiến Cận Chiến — lớp giảm sát thương chỉ dành cho cận chiến), Freedom (Tự Do — tốc độ phòng thủ, giảm thời gian bị làm lạnh) ở cấp 1; Tenacity (Bền Bỉ — kháng vật lý, 100); Endurance (Chịu Đựng — máu tối đa) và Continuity (Liên Tục — kéo dài buff/debuff) ở 115; Specialization (Chuyên Sâu — nâng trần cấp kỹ năng chủ động) và Chemistry (Hoá Học — tăng hiệu quả bình thuốc) ở 125.</li>
+</ul>
+
+<h3>Những gì bản 2.14 thay đổi cho Necromancer</h3>
+<p>Theo ghi chú vá lỗi 2.14.0 (2026-09-04), đây là bản duy nhất trong dòng 2.14.x có thay đổi cân bằng cho Necromancer; 2.14.1 tới 2.14.6 chỉ sửa lỗi chung.</p>
+<h4>Cơ chế gọi quân được làm lại</h4>
+<ul>
+<li>Một lần niệm gọi ra <em>toàn bộ</em> số minion tối đa của kỹ năng — không còn bấm nhiều lần để đủ quân.</li>
+<li>Hồi chiêu động: 1.2 giây cho mỗi minion thường, 20 giây cho mỗi minion mạnh (ví dụ Veil King), 0.4 giây cho mỗi minion tạm thời (ví dụ Night Hawks). Mỗi loại summon có hồi chiêu riêng.</li>
+<li>Mana động: 6% / 25% / 2% mana tối đa cho mỗi minion tương ứng, trần 50%. Trong thị trấn chỉ tốn 1 mana.</li>
+<li>Minion được 25% né sát thương nhưng mất 20% máu gốc. Veil King (cùng Bear Companion, Fire Elementals, Harvesters) không thuộc diện này.</li>
+<li>Kháng nguyên tố của minion giờ chỉ đến từ chỉ số kháng dành cho minion: tối đa 105%, trừ 30% ở Hell, nên trần là 75%. Trước đây trần thực tế ở Hell là 50%. Kháng phép thuật (magic) của minion bị phạt −30% ở Nightmare, −60% ở Hell.</li>
+<li>Affix mới: kháng vật lý cho minion (Summon Physical Resist), tối đa 50%. Rune Loz giờ cho chỉ số này.</li>
+<li>Những thứ <em>không</em> theo luật mới: totem, Iron Golem, Resurrect, Summon Edyrems, Summon Familiars.</li>
+<li>Hệ quả: tốc độ niệm (cast speed) gần như vô dụng với summoner. Thứ cần là tốc độ hồi mana (Mana Regeneration) và chỉ số mới chi phí mana của kỹ năng (Mana Cost of Skills).</li>
+<li>2.14.1 sửa lỗi trần kháng nguyên tố của minion không được nâng. 2.14.6: trụ "Sinew Reconstruction" (Tái Tạo Gân Cơ) của Deimoss không còn buff minion của người chơi.</li>
+</ul>
+<h4>Từng kỹ năng</h4>
+<ul>
+<li>Blood Skeleton, Night Hawks: cấp tối đa giờ là 20; số quân mỗi lần gọi tăng (xem trên). Night Hawks được tăng mạnh số hit mỗi lần niệm.</li>
+<li>Abyss Knight: 5% tỉ lệ tung From the Abyss khi giết giờ có sẵn, không cần nâng cấp. Chaos Nova đổi tên thành From the Abyss.</li>
+<li>Violent Immolation: bỏ thưởng số chim mỗi lần niệm, tối đa 1 cấp.</li>
+<li>Land of the Dead: không còn tăng số chim tối đa; thay vào đó định kỳ gọi thêm 1 + (1 mỗi 5 cấp gốc) Night Hawks, và số chim này không ghi đè chim bạn tự gọi.</li>
+<li>Veil King: sửa lỗi khiến nó không bao giờ dùng đòn Plague Grasp (Nắm Tay Dịch Hạch).</li>
+<li>Torment: ít hơn 16% đạn, vùng tự tìm mục tiêu nhỏ hơn 50%, hồn ma không biến mất khi trúng.</li>
+<li>Relentless: 15 máu mỗi đòn cận chiến (Life on Melee Attack) mỗi cấp gốc (trước 25). Gift of Blood: 1% né mỗi 4 cấp gốc trong cây Malice (trước 3).</li>
+</ul>
+<h4>Vật phẩm và mana</h4>
+<ul>
+<li>Hồi mana khi đánh trúng (Mana on Striking) và hút mana (Mana Leech) bị xoá khỏi đồ; thay bằng Mana Cost of Skills (không áp lên mana gốc của kỹ năng). Nhiều Sacred Unique và runeword được thêm −20% tới −40%.</li>
+<li>Vũ khí vật lý của Necromancer (Raptor Scythe, Bone Splitter, Spirit Edge) giờ ăn theo cả Strength lẫn Dexterity.</li>
+<li>Sacred Hexblades (dao găm) đổi 52% Dexterity thành sát thương lửa (trước 48%).</li>
+<li>Soulmender (tên cũ Soulsplitter): Veil King không tự hồi sinh khi chết; +4 kỹ năng Necromancer.</li>
+<li>The Defiler (dao găm Necromancer) có oSkill (kỹ năng đến từ đồ) mới là Void Tendrils (Xúc Tu Hư Không). Bonehexer's Puzzlebox cho Necromancer +3% kháng độc tối đa.</li>
+</ul>
+
+<h3>Build chính: Pokemancer (summoner thuần)</h3>
+<p>Theo hướng dẫn «[2.14] Pokemancer» của Zartok trên diễn đàn Median XL (Guide Center, bản 2.14). Đây là summoner thuần: bạn gần như không tự đánh, chỉ gọi quân, buff và đứng ở vị trí an toàn.</p>
+
+<h4>Lối chơi</h4>
+<ul>
+<li>Dễ chơi ở chế độ SSF (solo self-found — tự tìm đồ, không giao dịch), nhịp chơi thư thả, rất trâu trong suốt phần cốt truyện (campaign), dọn quái đầu game mạnh.</li>
+<li>Nhược điểm: lối chơi thụ động, phụ thuộc vào AI của minion.</li>
+<li>Hướng dẫn tóm các thay đổi 2.14 có lợi cho summoner: Veil King dùng Plague Grasp; minion đạt 75% kháng nguyên tố ở Hell; kháng vật lý cho minion mới (tới 50%); một lần niệm dựng lại cả nhóm; mỗi loại summon hồi chiêu riêng; phần lớn summon thường có 25% né sát thương; Night Hawks được tăng sức trước các boss chống minion.</li>
+<li>Vòng lặp cơ bản: gọi Blood Skeleton (chiến binh xương), Abyss Knight (hiệp sĩ bắn xa), Night Hawks (chim), về sau thêm Veil King (chúa tể xương); dựng Iron Golem (golem) từ một món đồ kim loại; giữ quân sống. Khi cần di chuyển cả đội, dùng Bend the Shadows (dịch chuyển cả đoàn).</li>
+</ul>
+
+<h4>Lính đánh thuê (merc)</h4>
+<ul>
+<li>Trong campaign: Act 1 Priestess (Nữ Tư Tế) hoặc Ranger (Cung Thủ).</li>
+<li>Từ các thử thách mức trung bình trở đi: Act 3 Necrolyte (Pháp Sư Băng), mang đồ có oskill Hailstorm (Mưa Đá) để cộng thêm 3 cấp vào Hailstorm của nó. (2.14.0 có sửa lỗi Frigid Nova của Necrolyte không hoạt động.)</li>
+<li>Theo docs, Necrolyte thuộc nhóm Iron Wolves Act 3, dùng Frigid Sphere (cầu băng), Miasma (12, màn sương độc), Hailstorm (24, mưa đá), Force Blast (90, sóng âm làm yếu địch); Iron Wolves có Unearthly Power (+250 tập trung phép — spell focus) và Warp Armor (+300% phòng thủ).</li>
+<li>Hướng dẫn chỉ sang chủ đề «The Hireling Handbook» (Sổ tay lính đánh thuê) trên diễn đàn cho chi tiết.</li>
+</ul>
+
+<h4>Phân điểm chỉ số</h4>
+<ul>
+<li>Đầu game: Strength 65, Dexterity 0, Energy 60, còn lại dồn Vitality.</li>
+<li>Giữa game: Strength 438, Energy từ 250 trở lên (giảm dần về sau), còn lại Vitality.</li>
+<li>Cuối game: Strength/Dexterity vừa đủ mặc đồ, còn lại Vitality, Energy 0.</li>
+</ul>
+<p>Energy giữa game là để có mana gọi quân: với luật 2.14, mỗi lần gọi tốn phần trăm mana tối đa, trần 50%.</p>
+
+<h4>Thứ tự cộng điểm kỹ năng</h4>
+<ol>
+<li>Blood Skeleton (chiến binh xương) lên 9.</li>
+<li>Embalming (bị động củng cố bạn và minion) 1.</li>
+<li>Night Hawks (chim) 1.</li>
+<li>Abyss Knight (hiệp sĩ bắn xa) lên 6.</li>
+<li>Sacrifices (gọi xác) 1 → Death Ward (tăng phòng thủ) 1 → Iron Golem (golem) 1.</li>
+<li>Max Abyss Knight (25).</li>
+<li>Max Blood Skeleton.</li>
+<li>Max Embalming (20).</li>
+<li>Max Grim Vision (aura tấn công từ xương, 10).</li>
+<li>Max Resurgence (quân mạnh hơn, 10).</li>
+<li>Talon's Hold (làm chậm, hồi sinh mục tiêu thành quân) 1.</li>
+<li>Max Veil King (chúa tể xương, 15).</li>
+<li>Max Death Ward (25).</li>
+</ol>
+<p>Các mốc chen giữa theo cấp nhân vật: cấp 26 Resurgence 1; cấp 30 Grim Vision 1; cấp 37 Bane (lời nguyền giảm kháng vật lý quanh minion) 1 rồi Death Pact (bị động sức chiến đấu) 1; cấp 60 Metal Solace (golem tự hồi máu) 1.</p>
+<p>Bảng cuối cùng: mỗi thứ 1 điểm cho Death Pact, Bane, Iron Golem, Metal Solace, Meditation (Mastery — mana và hồi mana), Talon's Hold, Night Hawks, Sacrifices; max Embalming 20, Blood Skeleton, Grim Vision 10, Abyss Knight 25, Resurgence 10, Veil King 15, Death Ward 25.</p>
+<blockquote>Lệch số liệu: hướng dẫn ghi tối đa Blood Skeleton ở 25, nhưng ghi chú vá lỗi 2.14.0 và dữ liệu cây 2.14 đều ghi cấp gốc tối đa của Blood Skeleton là 20. Theo thứ tự ưu tiên nguồn, coi trần là 20; số điểm dư, nguồn không nói nên đặt vào đâu. Talon's Hold và Veil King là kỹ năng Reward cấp 90 — Talon's Hold mở qua charm Soulstone Shard.</blockquote>
+
+<h4>Trang bị: lên cấp</h4>
+<ul>
+<li><strong>Vũ khí</strong>: Koan → Lord of Thorns hoặc Blackheart.</li>
+<li><strong>Vũ khí phụ (swap)</strong>: Pax Mystica (runeword dùng rune Tir trên gậy, cho dịch chuyển có hồi chiêu).</li>
+<li><strong>Khiên</strong>: đồ rare +2 kỹ năng Necromancer → Graven Image hoặc Shadowchild.</li>
+<li><strong>Mũ</strong>: Umbaru's Jinx.</li>
+<li><strong>Giáp</strong>: Fauztin's Visage.</li>
+<li><strong>Găng</strong>: Kali → Aiwass.</li>
+<li><strong>Giày</strong>: Epicenter → Outlaw.</li>
+<li><strong>Đai</strong>: Rainbow → Honorific (đồ Honorific: đồ magic/rare ghép với Mark of Infusion, mất hết thuộc tính nhưng có số lỗ khảm tối đa và nhận gấp đôi lợi ích từ Mystic Orb).</li>
+<li><strong>Nhẫn/dây chuyền</strong>: tìm +kỹ năng, chỉ số minion, kháng toàn phần.</li>
+</ul>
+
+<h4>Mystic Orb và lỗ khảm cho minion</h4>
+<p>Mystic Orb (MO — viên cường hoá mua ở vendor, ghép vào đồ bằng Horadric Cube để cộng một chỉ số, mỗi viên tăng yêu cầu cấp của món đồ).</p>
+<ul>
+<li>Thứ tự MO: kháng toàn phần → Strength → tìm đồ hiếm (MF — magic find) → kháng cho minion → sát thương minion.</li>
+<li>Một loại MO đắp được tối đa 5 viên trên mỗi món đồ: 5 × 4% máu minion và 5 × 2% sát thương minion.</li>
+<li>Lỗ khảm (socket): Perfect Bloodstone hoặc rune Dol: +10% máu minion. Perfect Onyx hoặc rune Hel: +5% sát thương minion. Rune Io: +50% độ chính xác (AR) cho minion.</li>
+</ul>
+<blockquote>Mỗi viên Mystic Orb nâng yêu cầu cấp của món đồ thêm 4. Đừng đắp tới mức món đồ đòi cấp cao hơn cấp nhân vật của bạn — bạn sẽ không mặc được nó.</blockquote>
+
+<h4>Trang bị: giữa game và cuối game</h4>
+<p>Giữa và cuối game có hai lối:</p>
+<ul>
+<li><strong>Shrine craft</strong> (chế đồ bằng điện thờ): Tainted (sát thương và độ chính xác cho minion) hoặc Magical (máu và kháng cho minion), lên các món wand, khiên, giáp Necromancer đồ chế.</li>
+<li><strong>Bộ Satanic Mantra</strong> (bộ đồ summoner): Archangel Dark Angel (vũ khí), Through Death's Veil, Lend Me Thy Light, Till We Have Heaven In Sight.</li>
+</ul>
+<p>Cuối game, hướng dẫn đưa ra hai cấu hình:</p>
+<ul>
+<li><strong>Cuối game A — Veil King cường hoá</strong>: Shadowfiend hoặc King's Desire; Gloom / Grim Silhouette / Back To The Abyss; Rathma's Blessing; Hratli's Craft / Goetia Plate / Thelema; Aiwass; Overseer's Slippers; Felblood; 2 × Der Nebelring.</li>
+<li><strong>Cuối game B — hai Veil King cộng chim</strong>: bộ Lazarus (Votive Lamp, Surplice Cap, Chasuble, Lamen) + Sinwar, vũ khí phụ Shamanka.</li>
+</ul>
+<p>Hướng dẫn không ghi rõ món nào vào ô nào trong cấu hình A; bạn tự đối chiếu loại đồ trong game hoặc trên MedianDB.</p>
+
+<h4>Uber và thử thách theo cấp, cho summoner</h4>
+<p>Hướng dẫn liệt kê tên dungeon/uber (nhiệm vụ boss cuối game) và độ khó cho summoner theo cấp (chữ "khó" là nhận xét của tác giả):</p>
+<ul>
+<li><strong>105</strong>: Horror Under Tristram, Infernal Machine, Invasion I, Death Projector, rift (khu farm) Island of the Sunless Sea.</li>
+<li><strong>110</strong>: Assault on Mount Arreat, Binding of Baal, Horazon's Sanctum, Lord Aldric Jitan, Akarat, Inquisitor of the Triune (khó); rift Torajan Jungles và Secret Cow Level.</li>
+<li><strong>115</strong>: Rathma Square, The Black Road, Legacy of Blood (Bartuc), Bull Prince Rodeo, Heart of Sin, Veiled Prophet, Invasion II; rift K3K (đồ set + Hammer of the Taan Judges), High Heavens (Zakarum's Ear), Tran Athulua (3 mảnh → charm).</li>
+<li><strong>120</strong>: Judgment Day, Twin Seas, Quov Tsin, Banisher of Light (Kabraxis); rift Duncraig (5 Sigil + Ring of the Five → Assur's Bane; dùng Purify hai lần lên boss).</li>
+<li><strong>125</strong>: Fauztinville.</li>
+<li><strong>135</strong>: Dimensional Labyrinth (Mê Cung Không Gian).</li>
+</ul>
+<p>Phần thưởng và bản đồ từng nơi: tác giả chỉ sang <code>tsw.vn.cz/quests</code>.</p>
+
+<h4>Điểm mạnh, điểm yếu, hợp với ai</h4>
+<ul>
+<li>Mạnh: dễ chơi tự tìm đồ, an toàn trong campaign, dọn quái sớm tốt, cơ chế 2.14 giúp quân bền hơn (75% kháng nguyên tố ở Hell, kháng vật lý mới, né 25%).</li>
+<li>Yếu: thụ động; sát thương phụ thuộc vào việc minion có đánh đúng chỗ không. Chính hướng dẫn ghi rằng Night Hawks được tăng sức để bù cho các boss chống minion.</li>
+<li>Hợp với: người mới vào Median XL, người chơi SSF muốn một nhân vật trâu, ít phải ngắm bắn.</li>
+</ul>
+
+<h3>Các hướng build khác</h3>
+<p>Các hướng dẫn dưới đây có trong Guide Center của diễn đàn. Sách chỉ ghi tên và phiên bản — <em>chưa đọc nội dung, chưa kiểm tra</em>. Bản nào cũ hơn 2.14 có thể đã lỗi thời, nhất là về cơ chế gọi quân, Torment và Angel of Death vừa đổi ở 2.14.0.</p>
+<ul>
+<li>«[2.12] Samael, Herald of The End» (đánh Samael, Sứ Giả Tận Thế)</li>
+<li>«[2.9] 2h Melee Necro» (Necro cận chiến vũ khí hai tay)</li>
+<li>«[2.9] Malice Necromancer» (Necro cây Malice)</li>
+<li>«[2.2] Totemancer (Necromancer Totem)» (Necro totem)</li>
+<li>«[2.0] SSF Xbow Necromancer Miniguide» (hướng dẫn ngắn Necro nỏ, tự tìm đồ)</li>
+</ul>
+
+<h3>Mẹo và cạm bẫy</h3>
+<ul>
+<li><strong>Veil King quay sang đánh bạn khi bị giết.</strong> Đừng để nó chết ở giữa trận khó; nếu có Soulmender thì Veil King không tự hồi sinh khi chết.</li>
+<li><strong>Gọi quân trong thị trấn</strong>: chỉ tốn 1 mana, vào bản đồ là có ngay cả đội.</li>
+<li><strong>Đừng chạy theo tốc độ niệm</strong> cho summoner ở 2.14; ưu tiên hồi mana và giảm chi phí mana của kỹ năng.</li>
+<li><strong>Iron Golem</strong> cần một món đồ kim loại nằm dưới đất và thừa hưởng thuộc tính của món đó — mang theo một món phù hợp để thả ra. Golem và totem không theo luật gọi quân mới.</li>
+<li><strong>Các cặp loại trừ</strong> phải chọn trước khi cộng điểm: Death Ripple / Torment, Widowmaker / Catapult Shot, Soulbond / Soulchain. Học một bên là khoá bên kia.</li>
+<li><strong>Khoá cận chiến</strong>: Deathlord và Gift of Blood khoá bạn vào kỹ năng cận chiến, gọi quân đặc biệt và buff/debuff. Đừng lấy chúng cho build phép.</li>
+<li><strong>Mystic Orb nâng yêu cầu cấp</strong> (+4 mỗi viên). Kiểm tra trước khi đắp.</li>
+<li><strong>Hướng dẫn cũ</strong>: hướng dẫn summoner trước 2.14 sai về cách gọi quân (một lần ra cả đội, hồi chiêu, mana). Hướng dẫn dựa vào hút mana hay hồi mana khi đánh trúng cũng đã hết hiệu lực.</li>
+<li>Cây Reward: chọn một tuyệt kỹ là khoá các tuyệt kỹ còn lại; summoner lấy Veil King.</li>
+</ul>

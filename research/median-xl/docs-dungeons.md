@@ -1,0 +1,43 @@
+# Uber dungeons — docs.median-xl.com/doc/quests/dungeons (official, Σ 2.14; read 2026-12-18)
+Format: NAME | required level | difficulty | location | reward (all on Hell difficulty)
+- HORROR UNDER TRISTRAM | 100 | Very easy | Butcher's Lair (A1 Tristram) | The Butcher — The Butcher's Tooth (+10 all attributes, 20% MF, +1 light radius). Heroic version (difficulty lvl 125): transmute charm with an Urt rune → two entrance scrolls; reward upgrades Paragon's Hammer.
+- INVASION | 100 | Very easy | The Storm Oasis (A2 Harem L1) | Lesser Riftwalker — Riftwalker's Eye
+- DEATH PROJECTOR | 100 | Very easy | The Proving Grounds (Swampy Pit – Flayer Jungle) | Laser Focus Crystal
+- INFERNAL MACHINE | 105 | Very easy | Infernal Cave (A1 The Pit) | Optical Detector
+- THE BINDING OF BAAL | 115 | Easy | A2 Tal Rasha's Tomb | Tal Rasha — Scroll of Kings
+- HORAZON'S SANCTUM | 100 | Easy | Dimensional Sanctum (A3 Caldeum) | Creature of Flame — Horazon's Focus
+- AKARAT | 110 | Easy | Torajan Jungles | Visions of Akarat
+- ASSAULT ON MOUNT ARREAT | 100 | Easy | Arreat Summit (A5) | Bul-Kathos — Sacred Worldstone Key
+- LORD ALDRIC JITAN | 110 | Easy | Torajan Jungles | Moon of the Spider
+- INQUISITOR OF THE TRIUNE | 110 | Easy | A3 The Chamber of Offering (Torajan Jungles) | Signet of Skill (once per character: +2 skill points)
+- BULL PRINCE RODEO | 115 | Moderate | Corral of Corruption (Secret Cow Level) | Fool's Gold
+- RATHMA SQUARE | 115 | Moderate | A3 Caldeum | Primus drops Spirit Trance Herb
+- BLACK ROAD | 115 | Moderate | Church of Dien-Ap-Sten (A1 Bramwell – Rogue Encampment) | Buyard Cholik — The Black Road charm (unlocks your Black Road skill)
+- LEGACY OF BLOOD | 115 | Moderate | Chamber of Blood (Torajan Jungles) | Bartuc — Legacy of Blood
+- THE VEILED PROPHET | 115 | Moderate | Cathedral of Vanity (Library of Fate) | The Prophet — Idol of Vanity
+- HEART OF SIN | 115 | Moderate | Realm of Sin (A4 Chaos Sanctuary) | Azmodan — Azmodan's Heart
+- INVASION II | 115 | Moderate | The Storm Cave (A4 Chaos Sanctuary – Realm of Sin) | Greater Riftwalker — Greater Riftwalker Essence; upgrades Riftwalker's Eye
+- JUDGEMENT DAY | 120 | Hard | — | Imperius or Malthael — Crystalline Flame Medallion
+- TWIN SEAS | 120 | Hard | Island of Skartara (Tran Athulua) | Athulua — Weather Control; 20% chance Deity's Bow
+- QUOV TSIN | 120 | Hard | Vizjerei Temple (Caldeum) | Silver Seal of Ureh
+- KINGDOM OF SHADOW | 120 | Hard | Ruins of Ureh (Vizjerei Temple – Caldeum) | Juris Khan — Eternal Bone Pile
+- BANISHER OF LIGHT | 120 | Hard | The Path to Enlightenment (Bramwell → Church of Dien-Ap-Sten) | Kabraxis — Soul of Kabraxis
+- LEGION OF THE DAMNED | 120 | Hard | portal opened with a Call of the Damned scroll (Hell) | all waves + Manoruk — Bone Chimes
+- TORAJA | 120 | Hard | A3 Torajan Cemetery | Lilith — Lylia's Curse
+- THE MIRROR TEMPLE | 120 | Hard | A2 Island of Skartara (Tran Athulua) | Nemesis — Mirror of Shadows + boxes with Set items of the active season
+- EVE OF DESTRUCTION | 125 | Very hard | A5 Worldstone Chamber | Baal — Spirit of Creation charm; first kill also gives a Relic
+- LORD OF LIES | 125 | Very hard | Realm of Lies (A4 Chaos Sanctuary) | Belial — The Book of Lies
+- GHOSTS OF OLD BREMMTOWN | 125 | Very hard | A5 Bremmtown (portal on a path at the right edge of Fauztinville) | Dark Star Dragon — Dragon Claw
+- YSHARI SANCTUM | 125 | Very hard | — | Valthek — The Ancient Repositories
+- XAZAX | 125 | Very hard | Wretched Sands (Island of Skartara) | Xazax's Illusion + a Book of Cain
+- ASTROGHA | 125 | Very hard | Web of Deceit (Torajan Jungles) | Astrogha's Venom Stinger
+- NYMYR'S LIGHT | 125 | Very hard | Kingdom of Shadow (Ruins of Ureh) | Atanna Khan — The Sleep
+- SPIRIT WORLD | 125 | Very hard | Mbwiru Eikura (A3 Teganze) | Spirit of Giyua — Ghost Trance (cube with Umbaru Treasure for a bonus)
+- INVASION III | 130 | Extreme | The Storm Pit (A4 Chaos Sanctuary – Realm of Lies) | Ascendant Riftwalker — Depleted Riftstone (access to the Dimensional Labyrinth rift)
+- THE VOID | 130 | Extreme | — | Inarius — Books of Kalan
+- NEPHALEM'S SACRIFICE | 130 | Extreme | after the Edyrem's Path (Crystal Arch) | Uldyssian the Tainted — Neutrality Pact
+- ARCHBISHOP LAZARUS | 130 | Extreme | Genesis (Viz-jun) | The Glorious Book of Median
+- HERALD OF THE END | 135 | Impossible | Edge of Nothingness (no Town Portal in the corridor) | Samael
+- DEIMOSS | 135 | Impossible | Dimensional Plane (A5 Dimensional Labyrinth 10) | —
+- NITHOGUR | 145 | Impossible | Heart of Darkness (A5) | Essence of Time; chance of a Time-Lost Relic; 25% Blood of Creation (consumes a relic slot)
+Note: level listed is the docs' "Required level"; guides sometimes group ubers differently by recommended character level.

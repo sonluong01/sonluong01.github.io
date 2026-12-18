@@ -1,0 +1,473 @@
+{
+  "_source": "scratchpad/dl2/khi-cong-kinh-lac/src.pdf: 222-page scan (ABBYY FineReader text layer, ~2% wrong words). Re-OCR'd the 300 dpi page renders with macOS Vision (vi-VT, kc-viet-1/ocr/vocr.js), fused word-by-word with the ABBYY layer (kcl_vote.py: valid syllable > bigram support from agreed text > Vision), then rebuilt paragraphs and cut figures from the page images (kcl_layout.py: ink not covered by body text, labels and \"Hình\" captions stay in the picture; step headings bold) and fed as .docx. Cover = page 1 render. Pages 1-2 (cover/title), 219-222 (Mục lục, colophon, back cover) not included.",
+  "_generated": "kc-viet-1/gen_kcl.py",
+  "_chapters": "Chương 1 and 2 as printed; Chương 3 (14 kinh lạc) split one meridian per chapter, as in the book's Mục lục. Chapter-1/2 title graphics (XUẤT PHÁT, 14 KINH LẠC) and a page-number ornament dropped from the figures.",
+  "_replace": "OCR fixes only where the word cannot be right in context (checked against the page image when unsure); split paragraphs the layout pass glued (</p><p> inside a block). Right edge of print p.39 is cut off in the scan: \"ngư[ời]\", \"từ [từ]\" restored.",
+  "source": "khi-cong-kinh-lac.docx",
+  "output": "../../../../books/khi-cong-kinh-lac",
+  "work": "../work",
+  "title": "Khí Công Kinh Lạc",
+  "byline": "Lý Định — Lê Thành dịch",
+  "cover": 0,
+  "chapters": {
+    "5": "Chương 1: Những khái niệm tổng quát về Khí Công Kinh Lạc",
+    "61": "Chương 2: Xuất phát",
+    "120": "Chương 3: 14 Kinh Lạc — Thủ Thái Âm Phế Kinh",
+    "197": "Thủ Dương Minh Đại Tràng Kinh",
+    "291": "Túc Dương Minh Vị Kinh",
+    "369": "Túc Thái Âm Tỳ Kinh",
+    "428": "Thủ Thiếu Âm Tâm Kinh",
+    "482": "Thủ Thái Dương Tiểu Tràng Kinh",
+    "560": "Túc Thái Dương Bàng Quang Kinh",
+    "624": "Kinh Túc Thiếu Âm Thận",
+    "694": "Kinh Thủ Khuyết Âm Tâm Bào Lạc",
+    "749": "Kinh Thủ Thiếu Dương Tam Tiêu",
+    "821": "Túc Thiếu Dương Đởm Kinh",
+    "916": "Túc Khuyết Âm Can Kinh",
+    "996": "Nhâm Mạch",
+    "1042": "Đốc Mạch"
+  },
+  "sections": {
+    "1": "Lời nói đầu",
+    "8": "Nhập Đề",
+    "11": "Duy trì khả năng kháng bệnh của cơ thể",
+    "19": "Điều hòa tâm trí, hít thở và sinh lực",
+    "30": "Cách thức luyện công",
+    "33": "Những điều cần lưu ý khi luyện Khí Công Kinh Lạc",
+    "54": "Áp dụng Khí Công Kinh Lạc để chữa trị những rối loạn cá biệt",
+    "63": "Dẫn khí vào Đan Điền",
+    "91": "Thở ra và hít vào"
+  },
+  "drop": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    11,
+    19,
+    30,
+    33,
+    34,
+    54,
+    55,
+    61,
+    63,
+    91,
+    120,
+    122,
+    184,
+    197,
+    291,
+    356,
+    369,
+    428,
+    448,
+    482,
+    557,
+    560,
+    614,
+    624,
+    691,
+    693,
+    694,
+    705,
+    749,
+    781,
+    788,
+    821,
+    852,
+    855,
+    883,
+    916,
+    992,
+    1042,
+    1087
+  ],
+  "merge": [
+    67,
+    536,
+    537,
+    538,
+    771,
+    772,
+    850,
+    981,
+    982
+  ],
+  "rewrite": {
+    "88": "<strong>Lưu ý:</strong>",
+    "109": "<strong>Lưu ý:</strong>",
+    "114": "<strong>Lưu ý:</strong>",
+    "116": "<strong>Lưu ý:</strong>",
+    "123": "<strong>Con đường của Khí:</strong> (Hình L - 1)",
+    "125": "<strong>Lưu ý:</strong>",
+    "128": "<strong>Chỉ định điều trị:</strong>",
+    "133": "<strong>Định vị những huyệt quan trọng:</strong> (Hình L. - 2) (Ghi chú: Một thốn của Trung Hoa là bằng 3,3 mm, hoặc dài hơn 1 inch(*) đôi chút).",
+    "155": "<strong>Lưu ý:</strong>",
+    "198": "<strong>Con đường của Khí:</strong> (Hình LI - 1)",
+    "200": "<strong>Chỉ định điều trị:</strong>",
+    "203": "<strong>Lưu ý:</strong>",
+    "205": "<strong>Định vị những huyệt quan trọng:</strong> (Hình LI - 2)",
+    "218": "<strong>Lưu ý:</strong>",
+    "232": "<strong>Lưu ý:</strong>",
+    "253": "<strong>Lưu ý:</strong>",
+    "262": "<strong>Lưu ý:</strong>",
+    "292": "<strong>Con đường của Khí:</strong> (Hình S. - 1)",
+    "295": "<strong>Chỉ định điều trị:</strong>",
+    "297": "<strong>Lưu ý:</strong>",
+    "299": "<strong>Định vị những huyệt quan trọng:</strong> (Hình S - 2)",
+    "336": "<strong>Lưu ý:</strong>",
+    "366": "<strong>20. Kết thúc tại huyệt Ẩn Bạch (Sp. 1) (Hình 3 - 25, 3 - 26)</strong></p>\n<p>Trong khi thở ra, hãy dẫn Khí dọc theo nhánh của kinh lạc và kết thúc tại huyệt Ấn Bạch, phía bên trong ngón chân cái cách dưới móng 1 cm, nơi nó kết nối với Túc Thái Âm Tỳ Kinh.",
+    "370": "<strong>Con đường của Khí:</strong> (Hình Sp. - 1)",
+    "372": "<strong>Chỉ định điều trị:</strong>",
+    "374": "<strong>Lưu ý:</strong>",
+    "379": "<strong>Định vị những huyệt quan trọng:</strong> (Hình Sp - 2)",
+    "399": "<strong>5. Dẫn Khí dọc theo bên phải để đến huyệt Đại Bào</strong></p>\n<p>Khi Khí đã vươn đến huyệt Châu Vinh (Sp. 20), quay người đôi chút sang phải và đồng thời dẫn Khí đến huyệt Đại Bào (Sp. 21). Đến điểm này, bạn hãy thôi hít vào. Trong khi thở ra, hãy xoay người về tư thế ban đầu và từ từ buông cánh tay phải xuống. Dẫn Khí hai lần dọc theo kinh lạc của mỗi bên.",
+    "429": "<strong>Con đường của Khí:</strong> (Hình H - 1)",
+    "431": "<strong>Chỉ định điều trị:</strong>",
+    "433": "<strong>Lưu ý:</strong>",
+    "436": "<strong>Định vị những huyệt quan trọng:</strong> (Hình H - 2)",
+    "483": "<strong>Con đường của Khí:</strong>",
+    "485": "<strong>Chỉ định điều trị:</strong>",
+    "487": "<strong>Lưu ý:</strong>",
+    "491": "<strong>Định vị những huyệt quan trọng:</strong> (Hình SI. - 2)",
+    "509": "<strong>Lưu ý:</strong>",
+    "519": "<strong>Lưu ý:</strong>",
+    "561": "<strong>Con đường của Khí:</strong> (Hình B. - 1)",
+    "564": "<strong>Chỉ định điều trị:</strong>",
+    "566": "<strong>Lưu ý:</strong>",
+    "570": "<strong>Định vị những huyệt quan trọng:</strong> (Hình B - 2)",
+    "606": "<strong>Lưu ý:</strong>",
+    "625": "<strong>Con đường của Khí:</strong> (Hình K. - 1)",
+    "627": "<strong>Chỉ định điều trị:</strong>",
+    "630": "<strong>Lưu ý:</strong>",
+    "632": "<strong>Những điểm chính:</strong>",
+    "638": "<strong>Định vị những huyệt quan trọng:</strong> (Hình K . 20)",
+    "654": "<strong>Lưu ý:</strong>",
+    "695": "<strong>Con đường của Khí:</strong> (Hình P.- 1)",
+    "698": "<strong>Chỉ định điều trị:</strong>",
+    "700": "<strong>Lưu ý:</strong>",
+    "750": "<strong>Con đường của Khí:</strong> (Hình SJ. - 1)",
+    "752": "<strong>Chỉ định điều trị:</strong>",
+    "755": "<strong>Lưu ý:</strong>",
+    "757": "<strong>Định vị những huyệt quan trọng:</strong> (Hình SJ - 2)",
+    "777": "<strong>Lưu ý:</strong>",
+    "784": "<strong>Lưu ý:</strong>",
+    "805": "<strong>Lưu ý:</strong>",
+    "822": "<strong>Con đường của Khí:</strong> (Hình G. - 1)",
+    "825": "<strong>Chỉ định điều trị:</strong>",
+    "827": "<strong>Lưu ý:</strong>",
+    "829": "<strong>Ba điểm chính yếu:</strong>",
+    "833": "<strong>Định vị những huyệt quan trọng:</strong> (Hình G. - 2)",
+    "847": "37. Quang Minh: 5 thốn phía trên mắt cá ngoài, ở mép trước xương mác.",
+    "848": "39. Huyền Chung: 3 thốn phía trên mắt cá ngoài, ở mép sau của xương mác.",
+    "851": "44. Túc Khiếu Âm: Bên đầu ngón chân thứ 4, phía gốc móng.",
+    "871": "<strong>Lưu ý:</strong>",
+    "917": "<strong>Con đường của Khí:</strong> (Hình Liu. - 1)",
+    "921": "<strong>Chỉ định điều trị:</strong>",
+    "923": "<strong>Lưu ý:</strong>",
+    "927": "<strong>Định vị những huyệt quan trọng:</strong> (Hình Liv. - 2)",
+    "944": "<strong>Lưu ý:</strong>",
+    "988": "<strong>Lưu ý:</strong>",
+    "998": "<strong>Con đường của Khí:</strong> (Hình R.- 1)",
+    "1000": "<strong>Chỉ định điều trị:</strong>",
+    "1004": "<strong>Lưu ý:</strong>",
+    "1008": "<strong>Định vị những huyệt quan trọng:</strong>",
+    "1044": "<strong>Con đường của Khí:</strong>",
+    "1047": "<strong>Chỉ định điều trị:</strong>",
+    "1049": "<strong>Lưu ý:</strong>",
+    "1051": "<strong>Định vị những huyệt quan trọng:</strong>"
+  },
+  "replace": [
+    [
+      "sức khỏe đã được áp dụng tại Trung Hoa Ohi Công là một phương pháp bảo vệ từ 3000",
+      "Khí Công là một phương pháp bảo vệ sức khỏe đã được áp dụng tại Trung Hoa từ 3000"
+    ],
+    [
+      " sinh năng. Chỉ định điều trị đặc biệt:",
+      " sinh năng.</p>\n<p><strong>Chỉ định điều trị đặc biệt:</strong>"
+    ],
+    [
+      "và chứng cảm lạnh. Những điều cần phải tuân thủ:",
+      "và chứng cảm lạnh.</p>\n<p><strong>Những điều cần phải tuân thủ:</strong>"
+    ],
+    [
+      "tiến lên Du Phủ (Hình 8 -4) Khi bàn tay",
+      "tiến lên Du Phủ (Hình 8 - 4)</p>\n<p>Khi bàn tay"
+    ],
+    [
+      "có tất cả là 9 huyệt vị. Định vị những huyệt quan trọng:",
+      "có tất cả là 9 huyệt vị.</p>\n<p><strong>Định vị những huyệt quan trọng:</strong>"
+    ],
+    [
+      "ba chỗ rê của kinh lạc tại đầu. Hai nhánh",
+      "ba chỗ rẽ của kinh lạc tại đầu.</p>\n<p>• Hai nhánh"
+    ],
+    [
+      ": Cần phải ghi nhớ ba chỗ",
+      "• Cần phải ghi nhớ ba chỗ"
+    ],
+    [
+      "nhấn vào Bách Hội (Hình",
+      "nhấn vào Bách Hội (Hình 14 - 9)"
+    ],
+    [
+      "bằng khớp đốt . hai ngón",
+      "bằng khớp đốt hai ngón"
+    ],
+    [
+      ". Với hai bàn tay, hãy dẫn Khí vào phổi",
+      "Với hai bàn tay, hãy dẫn Khí vào phổi"
+    ],
+    [
+      "&lt; Những hiệu quả của luyện công",
+      "• Những hiệu quả của luyện công"
+    ],
+    [
+      "duỗi thẳng ngư lên",
+      "duỗi thẳng người lên"
+    ],
+    [
+      "đang từ nhấc một quả bóng",
+      "đang từ từ nhấc một quả bóng"
+    ],
+    [
+      "Khi Công",
+      "Khí Công"
+    ],
+    [
+      "luyện Khí . Công",
+      "luyện Khí Công"
+    ],
+    [
+      "Dẫn Khi ",
+      "Dẫn Khí "
+    ],
+    [
+      "Dần Khi ",
+      "Dẫn Khí "
+    ],
+    [
+      "Tiến xuống Khi Xung",
+      "Tiến xuống Khí Xung"
+    ],
+    [
+      "Đứa hai cánh tay",
+      "Đưa hai cánh tay"
+    ],
+    [
+      "Người luyên công",
+      "Người luyện công"
+    ],
+    [
+      "Dốc Mạch",
+      "Đốc Mạch"
+    ],
+    [
+      "phôi bên trong và bén ngoai",
+      "phổi bên trong và bên ngoài"
+    ],
+    [
+      "chất lòng",
+      "chất lỏng"
+    ],
+    [
+      "viêm túi mất",
+      "viêm túi mật"
+    ],
+    [
+      "Khí Công Tình",
+      "Khí Công Tĩnh"
+    ],
+    [
+      "Phong Tri (G. 20)",
+      "Phong Trì (G. 20)"
+    ],
+    [
+      "tiếu tràng",
+      "tiểu tràng"
+    ],
+    [
+      "môi dươi",
+      "môi dưới"
+    ],
+    [
+      "lan tóa vào đầu lười",
+      "lan tỏa vào đầu lưỡi"
+    ],
+    [
+      "Đầu lười phải",
+      "Đầu lưỡi phải"
+    ],
+    [
+      "lan tóu đến đầu lưỡi",
+      "lan tỏa đến đầu lưỡi"
+    ],
+    [
+      "Khí di xuống đế gặp",
+      "Khí đi xuống để gặp"
+    ],
+    [
+      "Hãy đế Khí",
+      "Hãy để Khí"
+    ],
+    [
+      "từ từ thằng người",
+      "từ từ thẳng người"
+    ],
+    [
+      "ở đính đâu",
+      "ở đỉnh đầu"
+    ],
+    [
+      "đến đính đầu",
+      "đến đỉnh đầu"
+    ],
+    [
+      "cơ thê",
+      "cơ thể"
+    ],
+    [
+      "Du Phũ",
+      "Du Phủ"
+    ],
+    [
+      "chậm rài",
+      "chậm rãi"
+    ],
+    [
+      "khi nít vào",
+      "khi hít vào"
+    ],
+    [
+      "bàn chân phái về",
+      "bàn chân phải về"
+    ],
+    [
+      "bàn chân phai bước",
+      "bàn chân phải bước"
+    ],
+    [
+      "chậm rãi thơ ra",
+      "chậm rãi thở ra"
+    ],
+    [
+      "qua hóc trên",
+      "qua hốc trên"
+    ],
+    [
+      "Duổi hai cánh tay",
+      "Duỗi hai cánh tay"
+    ],
+    [
+      "Duỗi thẳng người, dưa hai",
+      "Duỗi thẳng người, đưa hai"
+    ],
+    [
+      "cắng chân",
+      "cẳng chân"
+    ],
+    [
+      "hai dầu gối",
+      "hai đầu gối"
+    ],
+    [
+      "hai đâu gối",
+      "hai đầu gối"
+    ],
+    [
+      "phía trèn",
+      "phía trên"
+    ],
+    [
+      "đầu mùi",
+      "đầu mũi"
+    ],
+    [
+      "chán trái bước",
+      "chân trái bước"
+    ],
+    [
+      "(Hinh ",
+      "(Hình "
+    ],
+    [
+      "Các hinh ",
+      "Các hình "
+    ],
+    [
+      "(Hìn/ ",
+      "(Hình "
+    ],
+    [
+      "(Hình/ ",
+      "(Hình "
+    ],
+    [
+      "cánh/ tay",
+      "cánh tay"
+    ],
+    [
+      "Thinh Cung (SI. 19)",
+      "Thính Cung (SI. 19)"
+    ],
+    [
+      "đưu hai cánh tay",
+      "đưa hai cánh tay"
+    ],
+    [
+      "(Hình 6 • 16)",
+      "(Hình 6 - 16)"
+    ],
+    [
+      "(Hình 11 • 17)",
+      "(Hình 11 - 17)"
+    ],
+    [
+      "Thần Khuyết (r (. 8)",
+      "Thần Khuyết (R. 8)"
+    ],
+    [
+      "đến hyệt",
+      "đến huyệt"
+    ],
+    [
+      "Đồng Tứ Liêu",
+      "Đồng Tử Liêu"
+    ],
+    [
+      "Mênh Môn",
+      "Mệnh Môn"
+    ],
+    [
+      "Thắng người lên",
+      "Thẳng người lên"
+    ],
+    [
+      "Duỗi thắng người",
+      "Duỗi thẳng người"
+    ],
+    [
+      "đưa thắng ra hai ngón",
+      "đưa thẳng ra hai ngón"
+    ],
+    [
+      "(Hình K . 20)",
+      "(Hình K - 20)"
+    ],
+    [
+      "Dùng Tuyền",
+      "Dũng Tuyền"
+    ],
+    [
+      "(Các hình 9 - 13, 9 . 14)",
+      "(Các hình 9 - 13, 9 - 14)"
+    ]
+  ],
+  "drop_images": [
+    "IMG2",
+    "IMG15",
+    "IMG116"
+  ]
+}

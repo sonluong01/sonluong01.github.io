@@ -1,0 +1,194 @@
+{
+  "source": "/private/tmp/claude-501/-Users-son-skylab-books/ad90ea02-5b78-414a-afb7-2a12dbbfbd96/scratchpad/vo-nhat/karate-bai-quyen/kbq/karate-bai-quyen.docx",
+  "output": "../../../../books/karate-bai-quyen",
+  "work": "../work",
+  "_source": "Nguồn: PDF 166 trang (Word -> Foxit PhantomPDF, 2015) của sách in Nhà xuất bản Thuận Hoá, Huế 1999. Chữ trong PDF là chữ thật nhưng bảng ToUnicode của font hỏng ba kiểu (Times New Roman lệch vào dải Cyrillic, bản nghiêng lệch vào dải dấu kết hợp, vài trang đầu là mã VNI), nên pdfbook.py không dùng được: work/_prep-2026-12-18/vo-nhat/kbq_extract.py + kbq_dec.py giải mã từng font, lấy khoảng trắng từ `pdftotext -bbox-layout`, render mỗi hình (ảnh + nét vẽ sửa + số hình in đè) từ trang thành JPEG xám 130 dpi, bỏ số trang và trang mục lục cuối sách, đổi số mũ 0 thành \"°\", chuẩn hoá ngoặc số hình \"(H …)\" (l thành 1, \"1 3\" thành 13, dấu chấm thành phẩy) — rồi pandoc ra docx.",
+  "_chapters": "Mỗi bài quyền một chương, tên theo mục lục của sách; h2 đặt ở trang tựa của bài (ảnh tên bài + đồ hình). Ảnh minh hoạ giữa hai bài (Thanh thiền, Bạch Mã Sơn, Gankaku, Tobi-Geri, Thác Đỗ Quyên) nằm cuối chương trước. Trang bìa chỉ là chữ nên không làm chương bìa; bỏ các dòng chữ trên đó.",
+  "_merge": "Dòng tên thế in đậm bị tách khỏi phần mô tả (tên thế dài hết dòng): nối block sau vào.",
+  "_replace": "Lỗi nhận dạng/đánh máy chắc chắn: thống/thông, Barai/Banh, Tấn/Tân, phải/phái, chỏ/cho, Đấm/Đám, Nắm/Nấm, 17/I7, II/Il, trong/trọng, trụ,/trụm, Zenwan/Zenwal, \"như.\" trước danh sách thành \"như:\". Đoán: \"dân di chuyển\" -> \"dấu di chuyển\", \"(H 27, 21a)\" -> \"(H 27, 27a)\".",
+  "chapters": {
+    "5": "Lời Nói Đầu",
+    "30": "Heian Shodan",
+    "76": "Heian Nidan",
+    "125": "Heian Sandan",
+    "169": "Heian Yondan",
+    "219": "Heian Godan",
+    "269": "Tekki Shodan",
+    "332": "Bassai Dai",
+    "416": "Kanku Dai",
+    "535": "Empi",
+    "605": "Jion",
+    "691": "Jitte",
+    "744": "Phụ Lục"
+  },
+  "sections": {
+    "744": "Phụ lục 1 — Chương trình quyền pháp Shotokan",
+    "761": "Phụ lục 2 — Những bài quyền được WUKO qui định cho chương trình thi quyền quốc tế"
+  },
+  "drop": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    30,
+    416,
+    535,
+    605,
+    744,
+    745,
+    746,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790
+  ],
+  "merge": [
+    179,
+    293,
+    379,
+    393,
+    429,
+    430,
+    596,
+    734
+  ],
+  "rewrite": {
+    "747": "KYU : 9 Heian Shodan<br>8 Heian Shodan<br>7 Heian Nidan<br>6 Heian Sandan<br>5 Heian Yondan<br>4 Heian Godan<br>3 Tekki Shodan<br>2 Bassai-Dai, Kanku-Dai.<br>1 Basai-Dai, Kanku-Dai. Empi. Jion.<br>DAN : I. Bassai-Dai, Kanku-Dai, Empi, Jion, Jitte.<br>Il. Hangetsu. Tekki Nidan, Bassai-sho, Kanku-sho, Gankaku.<br>III. Sochin, Tekki Sandan. Chinte, Jiin. Nijushiho.<br>IV. Meikyo, Unsu, Wankan.<br>V. Meikyo, Unsu. Wankan, Gojushiho-Dai, Gojushiho-Sho.",
+    "764": "<strong>Bài tự chọn</strong><br>1. Bassai-Sho<br>2. Bassai-Dai (Passai)<br>3. Kanku-Sho<br>4. Kanku-Dai (Kusanku)<br>5. Gankaku (Chinto)<br>6. Hangetsu (Seishan)<br>7. Unsu<br>8. Seipai<br>9. Saifa<br>10. Empi (Wanshu)<br>11: Nijushiho (Niseishi)<br>12. Seienchin<br>13. Jion<br>14. Jitte<br>15. Suparimpei<br>16. Gojushiho-Sho<br>17. Gojushiho-Dai",
+    "782": "<strong>Bài bắt buộc</strong><br>1. Kanku-Dai<br>2. Jion<br>3. Bassai-Dai<br>4. Seienchin<br>5. Chinto<br>6. Seishan<br>7. Seipai<br>8. Saifa"
+  },
+  "replace": [
+    [
+      "hệ thông quyền pháp",
+      "hệ thống quyền pháp"
+    ],
+    [
+      "truyền thông Nhân-nghĩa",
+      "truyền thống Nhân-nghĩa"
+    ],
+    [
+      "Gedan- Banh,",
+      "Gedan-Barai,"
+    ],
+    [
+      "Shuto- Uke. .. Nhịp. điệu",
+      "Shuto- Uke... Nhịp điệu"
+    ],
+    [
+      "lặp lại, như. Zenkutsu",
+      "lặp lại, như: Zenkutsu"
+    ],
+    [
+      "căn bản như. Yoko-Geri",
+      "căn bản như: Yoko-Geri"
+    ],
+    [
+      "trình độ cao như. Juji-Uke",
+      "trình độ cao như: Juji-Uke"
+    ],
+    [
+      "cùng với dân di chuyển",
+      "cùng với dấu di chuyển"
+    ],
+    [
+      "trên một Tân,",
+      "trên một Tấn,"
+    ],
+    [
+      "thành Tân Kỳ mã",
+      "thành Tấn Kỳ mã"
+    ],
+    [
+      "Tay phái gạt dưới",
+      "Tay phải gạt dưới"
+    ],
+    [
+      "Đánh cho phải (vào",
+      "Đánh chỏ phải (vào"
+    ],
+    [
+      "Đám thuận",
+      "Đấm thuận"
+    ],
+    [
+      "Nấm tay trái thủ",
+      "Nắm tay trái thủ"
+    ],
+    [
+      "Tay trá i đỡ",
+      "Tay trái đỡ"
+    ],
+    [
+      "I7- M. ZKD",
+      "17- M. ZKD"
+    ],
+    [
+      "Il. Hangetsu",
+      "II. Hangetsu"
+    ],
+    [
+      "Nhịp điệu trọng bài",
+      "Nhịp điệu trong bài"
+    ],
+    [
+      "làm trụm xoay",
+      "làm trụ, xoay"
+    ],
+    [
+      "M. Zenwal-Kamae",
+      "M. Zenwan-Kamae"
+    ],
+    [
+      "(H 27, 21a)",
+      "(H 27, 27a)"
+    ],
+    [
+      "thượng hạ ( tay trái trên)",
+      "thượng hạ (tay trái trên)"
+    ],
+    [
+      "(H 37, 38) . .",
+      "(H 37, 38)."
+    ]
+  ],
+  "note": "Bản nguồn là bản PDF dựng lại từ sách in Nhà xuất bản Thuận Hoá (Huế, 1999). Chữ được giải mã lại từ font hỏng mã của bản PDF; các hình là ảnh chụp từ trang PDF. Một số lỗi nhận dạng chữ rõ ràng đã được sửa (Tân/Tấn, Đám/Đấm…); cách viết riêng của tác giả như \"kỷ thuật\", \"nầy\", \"ngữa\" và tên Basai-Dai được giữ nguyên."
+}

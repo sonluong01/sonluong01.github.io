@@ -2,14 +2,6 @@
   "title": "Tủ sách",
   "items": [
     {
-      "id": "noi-cong-tam-phap",
-      "title": "Nội Công Tâm Pháp",
-      "author": "Giang Thanh",
-      "dir": "noi-cong-tam-phap",
-      "rev": 3,
-      "desc": "Giáo trình nội công đi từ gốc: hiểu sơ lược cơ thể, thuộc đường Châu Thiên trên hai kinh Nhâm Đốc, giữ sinh lý thiên nhiên trong ăn ngủ, rồi mới tới phép phu tọa và điều tức.\nSau phần nền là 12 phép luyện nội lực để dẫn khí ra tứ chi, khép lại bằng bài Ngũ Hành Quyền 110 động tác. Mỗi thế đều có hình chụp lại từ bản in. Soạn giả dặn thuộc xong phần trước mới được học phần sau."
-    },
-    {
       "id": "bat-doan-cam",
       "title": "Tự Luyện Bát Đoạn Cẩm Thiếu Lâm",
       "author": "Hàng Thanh",
@@ -90,7 +82,7 @@
           "title": "Huỳnh Đình Kinh",
           "author": "Nguyễn Văn Thọ",
           "dir": "huynh-dinh-kinh",
-          "rev": 1,
+          "rev": 2,
           "desc": "Kinh Huỳnh Đình (Thượng Thanh Huỳnh Đình Nội Cảnh Kinh) do Nhân Tử Nguyễn Văn Thọ khảo luận và bình dịch. Sau Lời nói đầu là sáu chương khảo luận về khái niệm Nhất thể của đạo Lão, xuất xứ và tác giả, huyền nghĩa hai chữ Huỳnh Đình, các tư tưởng then chốt, lễ nghi trì tụng và các nhận định về kinh; tiếp theo là 36 chương kinh, mỗi chương gồm kinh văn chữ Hán kèm phiên âm, lược dịch bằng thơ, chú thích và bình giảng. Cuối sách có nguyên văn chữ Hán Nội Cảnh và Ngoại Cảnh, thư mục, ba bài khảo cứu của Rolf Homann (Lê Anh Minh dịch), Huỳnh Đình Kinh Giảng của Lưu Nhất Minh, Ngoại Cảnh Kinh với lời chú của Lý Hàm Hư và bản Nội Ngọc Cảnh Kinh chữ Hán giản thể kèm phiên âm.\nChép từ bản ebook của Tủ sách Đạo gia khí công (vốn là trang web): đã bỏ trang bìa bộ sách, mục lục và các dòng điều hướng của trang. Hai hình vẽ trong Khảo luận 3 không có trong bản nguồn. Ba phần cuối không ghi tên người dịch; Huỳnh Đình Kinh Giảng là một đoạn liền không xuống dòng, và vài chữ Hán trong phần Lý Hàm Hư chú bị thay bằng dấu ?."
         },
         {
@@ -98,7 +90,7 @@
           "title": "Tham Đồng Khế Trực Chỉ",
           "author": "Nguyễn Văn Thọ",
           "dir": "tham-dong-khe",
-          "rev": 1,
+          "rev": 2,
           "desc": "Tham Đồng Khế Trực Chỉ của Lưu Nhất Minh (đời Thanh), giải ba bộ phận của Tham Đồng Khế, do Nhân Tử Nguyễn Văn Thọ dịch và bình. Mở đầu là bài tựa của Lưu Nhất Minh, rồi Tam Tướng Loại của Thuần Vu Thúc Thông (Thượng thiên 5 chương, Hạ thiên với Đỉnh Khí Ca), Kinh Văn của Ngụy Bá Dương (Thượng 8, Trung 5, Hạ 6 chương), bốn chương bạt của Ngụy Bá Dương và Tiên Chú của Từ Cảnh Hưu (Thượng 8, Trung 5, Hạ 7 chương cùng bài bạt). Mỗi chương có nguyên văn phiên âm, chữ Hán, tạm dịch và lời giải. Cuối sách là hai bài bạt về luyện nội đan và nhận định về Tham Đồng Khế, cùng danh mục các sách Tham Đồng Khế.\nChép từ bản ebook của Tủ sách Đạo gia khí công (vốn là trang web): đã bỏ trang bìa bộ sách, mục lục và các dòng điều hướng. Tên chương ghép phần, thiên và số chương là do người chuyển đổi đặt; tên riêng của từng chương lấy từ bản nguồn. Phần nguyên văn được nhận diện tự động để trình bày thành trích dẫn nên đôi chỗ có thể lệch một hai dòng."
         },
         {
@@ -108,6 +100,38 @@
           "dir": "ngo-chan-thien",
           "rev": 1,
           "desc": "Chú giải 17 bài thơ đầu của Ngộ Chân Thiên (Trương Bá Đoan, tức Tử Dương), do Huyền Quang Tử viết dựa theo bản chú của Lưu Nhất Minh. Mỗi bài gồm phiên âm, dịch nghĩa và lời chú, xếp theo các đề mục lò vạc, lò yển nguyệt, chân diên, diên hống, nhất khí hư vô, khảm ly, mậu kỷ, điên đảo khảm ly và ngũ hành.\nBản nguồn là bản chép từ web và dừng ở bài 17, chưa đi hết các bài thơ của Ngộ Chân Thiên. Đã bỏ trang bìa bộ sách Tủ sách Đạo gia khí công."
+        },
+        {
+          "id": "tinh-menh-khue-chi",
+          "title": "Tính Mệnh Khuê Chỉ",
+          "author": "Doãn Chân Nhân truyền — Nguyễn Văn Thọ dịch",
+          "dir": "tinh-menh-khue-chi",
+          "rev": 1,
+          "desc": "Bộ sách luyện nội đan tam giáo hợp nhất đời Minh, truyền là của môn đệ Doãn Chân Nhân, chia bốn tập Nguyên – Hanh – Lợi – Trinh. Nguyên tập gồm 52 đồ và thuyết bàn về tính mệnh, sinh tử, đỉnh lô, dược vật, hỏa long thủy hổ; ba tập sau đi theo chín tiết khẩu quyết, từ Hàm dưỡng bản nguyên, An thần tổ khiếu, Thái dược qui hồ cho tới Bản thể hư không, siêu xuất tam giới, kèm tranh khắc gỗ của nguyên bản, thơ kệ chữ Hán, phiên âm và bản dịch thơ, cùng các lời bàn của dịch giả.\nBản chép từ trang daogiakhicong.org theo bản dịch của Nhân Tử Nguyễn Văn Thọ. Phần điều hướng và mục lục của trang web đã bỏ; tên chương do người chuyển đổi đặt theo mục lục của sách, khẩu quyết 1 và 4 dài nên chia làm hai phần. Một số lỗi gõ và dấu tiếng Việt kiểu VNI sót lại đã được sửa máy móc; lời dịch giữ nguyên."
+        },
+        {
+          "id": "tinh-menh-phap-quyet",
+          "title": "Tính Mệnh Pháp Quyết Minh Chỉ",
+          "author": "Triệu Tị Trần",
+          "dir": "tinh-menh-phap-quyet",
+          "rev": 1,
+          "desc": "Sách dạy tính mệnh song tu của phái Ngũ – Liễu, do Triệu Tị Trần (Thiên Phong lão nhân) soạn theo lối khẩu quyết kèm hình vẽ và hỏi đáp với môn đồ: từ An thần tổ khiếu, Ngọc đỉnh kim lô, khai thông bát mạch, thái ngoại dược, nội dược, văn vũ hỏa, qua Pháp luân tự chuyển, thu khí, Linh đan nhập đỉnh tới Thái đại dược quá quan; mỗi phần có thơ quyết chữ Hán, phiên âm, dịch nghĩa và lời dẫn của các đời thầy.\nBản dịch trên daogiakhicong.org không ghi tên người dịch và dừng ở phần thứ 13. Phần 1 và phần 8 dài nên chia làm hai chương; chú thích đánh số lại theo từng nhóm chương. Một vài lỗi gõ đã sửa máy móc; chỗ dịch giả ghi \"chữ này không rõ\" giữ nguyên."
+        },
+        {
+          "id": "noi-luyen-kim-dan",
+          "title": "Nội Luyện Kim Đan Tâm Pháp",
+          "author": "Ngũ Xung Hư",
+          "dir": "noi-luyen-kim-dan",
+          "rev": 1,
+          "desc": "Luận về nội đan của Xung Hư Tử (Ngũ Thủ Dương) theo phái Ngũ – Liễu: mở đầu bằng Sinh tử thuyết và bài Thủy điệu ca đầu của Bạch Ngọc Thiềm, rồi chín chương về tiên thiên hậu thiên, dược vật, đỉnh khí, hỏa hậu (tiểu chu thiên và đại chu thiên), luyện kỷ, trúc cơ, luyện dược, phục khí và thai tức, kết bằng lời ghi năm soạn sách. Mỗi chương in nguyên văn chữ Hán trước, bản dịch sau.\nBản dịch của Hồ Hoài Anh chép từ daogiakhicong.org. Chương Hỏa hậu rất dài nên tách phần chữ Hán và chia bản dịch làm hai. Một số lỗi gõ và vài chữ hỏng mã hoá đã sửa theo văn cảnh; lời dịch giữ nguyên."
+        },
+        {
+          "id": "thai-tuc-kinh",
+          "title": "Thai Tức Kinh",
+          "author": "Khuyết danh",
+          "dir": "thai-tuc-kinh",
+          "rev": 1,
+          "desc": "Thai Tức Kinh – bài kinh ngắn về thần và khí, hơi thở trong thai – in nguyên văn phiên âm, rồi từng câu kinh kèm lời chú (phiên âm Hán-Việt và bản dịch) dẫn Bão Phác Tử, Chu Tử, Lão Tử, Tố Vấn, Trương Tam Phong. Phần sau là bài Trương Nghĩa Thượng trả lời độc giả tạp chí Khí Công năm 1982 về hai câu đầu kinh, 'phục khí' và 'ngưng thần nhập khí huyệt'.\nBản chép từ daogiakhicong.org, không ghi người dịch; phần chú thích chỉ có phiên âm, không kèm chữ Hán. Giữ nguyên cách chấm câu và các lỗi chính tả nhỏ của bản dịch."
         }
       ]
     },
@@ -145,7 +169,7 @@
           "title": "Khí Công Đại Chu Thiên (bản tóm lược)",
           "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
           "dir": "dai-chu-thien",
-          "rev": 1,
+          "rev": 2,
           "desc": "Bản tóm lược từng chương cuốn Khí Công Đại Chu Thiên của TS. Dương Tuấn Mẫn, không phải bản dịch toàn văn. Đi từ khái niệm khí công tổng quát và sự phân biệt Tiểu, Đại Chu Thiên, qua các pháp Dịch Cân Kinh Đại Chu Thiên (luyện thân, sức bền, miễn dịch), cơ sở khoa học của Tẩy Tủy, Tẩy Tủy Tiểu Chu Thiên và Đại Chu Thiên tâm linh, tới chương ứng dụng kết hợp hai pháp và bảng thuật ngữ.\nBản nguồn của TaichiNOW do người biên soạn viết lại cô đọng, có chỗ thuật lời tác giả ở ngôi thứ ba và còn sót vài chữ tiếng Anh; không kèm hình, chỗ chỉ dẫn hình còn nguyên."
         },
         {
@@ -163,6 +187,94 @@
           "dir": "ngu-cam-hi",
           "rev": 1,
           "desc": "Bản dịch tờ hướng dẫn ba trang Five Animals Qi Gong của Ji Hong Tai Chi & Qi Gong: giới thiệu Ngũ Cầm Hí tương truyền từ Hoa Đà, bảng đối chiếu năm con vật với ngũ hành và tạng phủ, rồi với mỗi con vật hổ, hươu, gấu, khỉ, chim là hai động tác kèm các điểm yếu lĩnh và một ảnh thị phạm bàn tay; cuối sách là ba chú thích về kinh Đốc Mạch, Nhâm Mạch và kinh Phế.\nĐây là bản dịch tiếng Việt của TaichiNOW từ nguyên bản tiếng Anh. Tờ hướng dẫn chỉ ghi điểm yếu lĩnh, không tả trình tự từng động tác. Các câu tóm tắt TaichiNOW chèn dưới mỗi tiêu đề và lời cảnh báo y khoa của trang web đã được bỏ."
+        },
+        {
+          "id": "dao-gia-khi-cong",
+          "title": "Đạo Gia Khí Công",
+          "author": "Huyền Quang Tử",
+          "dir": "dao-gia-khi-cong",
+          "rev": 1,
+          "desc": "Tuyển tập bài viết của Huyền Quang Tử trên diễn đàn daogiakhicong.org: mở đầu bằng Tu Chân Cửu Yếu của Lưu Nhất Minh (bản dịch Trương Vô Kỵ, kèm 34 chú thích), tiếp đến các bài tập công truyền — Châu Thiên Nghịch Chuyển, thiền định, Tiến Dương Công và Thoái Âm Công có ảnh minh họa, các bài phụ trợ — rồi “Những sai lầm trong khí công hiện đại”, 39 bài giảng ngắn, các hỏi đáp với người mới tập, Hoàn Nguyên Thiên (nguyên văn, dịch nghĩa và lời bàn), Khẩu quyết tối thượng tu tiên thiên, một bài về ấn quyết Mật tông và bài Thập nhị đoạn cẩm.\nEPUB gốc chứa hai bản trùng nhau của phần lớn nội dung; ở đây chỉ giữ một bản (bản có chú thích). Phần hỏi đáp là văn diễn đàn, còn nhiều lỗi gõ, được giữ nguyên; chỉ thêm dấu cách sau dấu câu và tách lại dòng ở vài bài thơ bị dính chữ. Mục “Lục tự chân ngôn” trong bản nguồn chỉ có tên, không có nội dung. Tên các chương hỏi đáp, bài giảng (số thứ tự, khoảng mục) là tự đặt."
+        },
+        {
+          "id": "dat-ma-can-kinh",
+          "title": "Đạt Ma Cân Kinh",
+          "author": "Khuyết danh",
+          "dir": "dat-ma-can-kinh",
+          "rev": 1,
+          "desc": "Tài liệu ngắn về phép vẫy tay Đạt Ma Dịch Cân Kinh: phần đầu kể gốc tích, giải thích bằng thuyết khí huyết của Đông y và nêu vài ca bệnh; phần sau hướng dẫn tư thế “trên không dưới có, trên ba dưới bảy”, các bước tập, số lần vẫy tay, 34 phản ứng thường gặp, những điểm cần chú ý, và kết bằng lời kể của một người bệnh ung thư.\nChép từ ebook của quangduc.com (2009), không ghi tác giả; đã bỏ dòng ghi công người làm ebook và đường dẫn audio. Bản nguồn không có đề mục nên tên chương “Dẫn nhập” là tự đặt; các danh sách mất số thứ tự khi chuyển đổi nên hiện thành gạch đầu dòng. Các ca khỏi bệnh (kể cả ung thư) là lời kể của tài liệu, không có nguồn kiểm chứng."
+        },
+        {
+          "id": "bi-quyet-song-khoe",
+          "title": "Bí Quyết Để Sống Khỏe",
+          "author": "Trần Anh Kiệt sưu tập & chuyển ngữ",
+          "dir": "bi-quyet-song-khoe",
+          "rev": 1,
+          "desc": "Tập sưu tầm 13 bài về dưỡng sinh do Trần Anh Kiệt dịch và gom lại (bản 2004): mười phép xoa bóp huyệt đạo “Kiện Khương Trường Thọ Thập Bí Quyết”, hai bài về Đạt Ma Dịch Cân Kinh, bộ 16 động tác Khí Công Tâm Pháp Dưỡng Sinh tập với gậy, các bài thuốc dân gian (nước gạo lứt rang, phương thuốc hai vị, nha đam, đậu đen, nước rau trái, rau má, cây hoàn ngọc), và cuối sách là bài nói chuyện “Bí quyết sống lâu và sống khỏe” của GS Tề Quốc Lực.\nChép từ ebook của quangduc.com (2009); đã bỏ trang ghi công, đường dẫn audio và mục lục. Bản nguồn không có hình nên các chỗ “xem hình B, C…”, “hình vẽ (1)…” không có hình đi kèm. Danh sách 34 phản ứng ở Bài II lặp mục 22 và 30 như bản gốc. Các bài thuốc và ca khỏi bệnh là lời kể của tài liệu; chính người soạn ghi rõ không chịu trách nhiệm."
+        },
+        {
+          "id": "bat-doan-cam-duong-tuan-man",
+          "title": "Bát Đoạn Cẩm (Dương Tuấn Mẫn)",
+          "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+          "dir": "bat-doan-cam-duong-tuan-man",
+          "rev": 2,
+          "desc": "Bộ Bát Đoạn Cẩm của Nhạc Phi theo cách trình bày của Dương Tuấn Mẫn: phần dẫn nhập về Khí, lịch sử khí công và Nhạc Phi, Ngoại Đan – Nội Đan, năm điều cần điều chỉnh (thân, tức, tâm, Khí, Thần); rồi tám bài bản ngồi và tám bài bản đứng, mỗi bài gồm ca quyết, cách tập và luận giải. Sách kết bằng phần kết luận và bảng thuật ngữ Hán – Việt – Anh.\nBản dịch tiếng Việt của TaichiNOW viết cô đọng lại từ sách Eight Simple Qigong Exercises for Health (nhiều đoạn thuật lời tác giả ở ngôi thứ ba), không kèm hình: các chỗ ghi \"(Hình …)\" trỏ tới hình của sách gốc. Bảng được trình bày thành dòng, cột ngăn bằng dấu \"·\"."
+        },
+        {
+          "id": "coi-nguon-khi-cong",
+          "title": "Cội Nguồn Khí Công Trung Hoa",
+          "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+          "dir": "coi-nguon-khi-cong",
+          "rev": 1,
+          "desc": "Sách nền tảng của Dương Tuấn Mẫn về lý thuyết khí công: Tam Bửu Tinh – Khí – Thần, Đan Điền, Khí và điện từ sinh học, các phái khí công Nho, Y, Võ, Phật, Đạo; rồi các phép điều thân, điều tức, điều tâm, điều tinh, điều khí, điều thần, những trải nghiệm và sai lệch khi luyện tập cùng hai mươi bốn quy tắc; phần ba giới thiệu mười hai kinh chính và tám mạch kỳ kinh, khép lại bằng 101 câu hỏi còn bỏ ngỏ và lời kết.\nBản dịch tiếng Việt của TaichiNOW, kèm 74 hình từ kho ảnh của TaichiNOW. Bản dịch không có Lời Cảm Ơn, Về Tác Giả, các Lời Tựa, Thư Mục và Phụ Lục thuật ngữ của sách in; mục 14-4 bắt đầu giữa câu vì phần đầu bị thiếu ngay từ bản nguồn. Chương dài được chia theo mục; bảng trình bày thành dòng."
+        },
+        {
+          "id": "khi-cong-thai-cuc",
+          "title": "Khí Công Thái Cực Toàn Thư",
+          "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+          "dir": "khi-cong-thai-cuc",
+          "rev": 1,
+          "desc": "Phần lý thuyết dẫn vào khí công (lịch sử, phân loại, Tam Bảo, năm phép điều) và gốc âm dương của Thái Cực Quyền; rồi phần thực hành Thái Cực Khí Công: khởi động, tọa thiền nội đan và trạm trang, bộ chính, bộ cuộn, bộ đung đưa tại chỗ và bảy động tác di chuyển rút từ Thái Cực Quyền, mỗi thức một chương có hình minh họa. Cuối sách có lời kết, bảng thuật ngữ Hán – Việt và tiểu sử tác giả.\nBản dịch tiếng Việt của TaichiNOW, 212 hình kèm lời chú thích của TaichiNOW (đánh số lại liên tục, khác số hình sách in); nhiều chú thích lặp lại gần nguyên văn đoạn hướng dẫn ngay sau. Hai đoạn bị cắt ngang chỉ còn dấu ba chấm; danh mục sách và băng hình của tác giả đã bỏ."
+        },
+        {
+          "id": "shibashi",
+          "title": "Thập Bát Thức Khí Công (Shibashi)",
+          "author": "Suzie Nunes",
+          "dir": "shibashi",
+          "rev": 1,
+          "desc": "Cẩm nang tập Thái Cực Khí Công Thập Bát Thức của Suzie Nunes: tư thế Vô Cực mở đầu, mười tám động tác (bộ ba \"Biển Cả\" tập cả bên trái lẫn bên phải), mỗi thức một chương gồm các bước, ảnh minh họa và đoạn quán tưởng; rồi tư thế thu thức, bảng công dụng của từng động tác và tài liệu tham khảo.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh, ảnh lấy từ kho ảnh của TaichiNOW. Bảng được trình bày thành dòng, cột ngăn bằng dấu \"·\"."
+        },
+        {
+          "id": "mo-cong-nang-luong",
+          "title": "Mở Các Cổng Năng Lượng Của Thân Thể",
+          "author": "Bruce Frantzis",
+          "dir": "mo-cong-nang-luong",
+          "rev": 2,
+          "desc": "Sách thực hành khí công Đạo gia của Bruce Frantzis: lời giới thiệu về con đường học đạo của tác giả, khí và khí công, thở trường thọ, các tư thế đứng và ngồi, ba kỹ thuật trầm – quét – hòa tan, bài mở các cổng năng lượng, Vân Thủ, ba bài đu, bài duỗi cột sống Đạo gia và mười sáu thành tố của nội công; các phụ lục bàn về cách tập, chọn thầy, an toàn khi tập và hệ thống giảng dạy của tác giả.\nBản dịch tiếng Việt của TaichiNOW từ một bản quét sách in (ấn bản chỉnh sửa); ở vài trang bản quét bị cắt nên đoạn văn dừng giữa chừng, ghi chú của người dịch về các chỗ ấy được giữ nguyên. Ảnh không có trong bản nguồn chỉ còn dòng chú thích in nghiêng; phần danh mục sản phẩm cuối Phụ lục G và trang liên hệ đã bỏ."
+        },
+        {
+          "id": "khi-cong-kinh-lac",
+          "title": "Khí Công Kinh Lạc",
+          "author": "Lý Định — Lê Thành dịch",
+          "dir": "khi-cong-kinh-lac",
+          "rev": 1,
+          "desc": "Sách tập Khí Công Kinh Lạc (khí công 14 kinh mạch) của Lý Định: chương 1 nói khái niệm chung, lợi ích, giờ giấc và những điều cần lưu ý khi luyện; chương 2 là bài xuất phát (dẫn khí vào Đan Điền, thở ra hít vào); chương 3 đi lần lượt 12 kinh chính rồi Nhâm Mạch, Đốc Mạch — mỗi kinh có đường đi của khí, chỉ định điều trị, lưu ý, vị trí các huyệt chính và chuỗi động tác có hình minh họa, kết thúc bằng thu công ở Đan Điền.\nBản nguồn là bản quét sách in (NXB Hải Phòng, 2011, Lê Thành dịch); chữ được nhận dạng lại từ ảnh trang, hình cắt từ ảnh quét, nên có thể còn sót vài chữ sai dấu. Một số chỗ in sai của sách được giữ nguyên (vài số thứ tự động tác và số hình nhảy cóc); tên chương “Túc Thái Âm Tỳ Kinh” sách in là “Túc Thái Tỳ Kinh”. Đã bỏ trang tên sách, mục lục và trang xuất bản."
+        },
+        {
+          "id": "tu-sinh-ly-den-duong-sinh",
+          "title": "Từ Sinh Lý Đến Dưỡng Sinh",
+          "author": "BS. Nguyễn Khắc Viện",
+          "dir": "tu-sinh-ly-den-duong-sinh",
+          "rev": 1,
+          "desc": "Sách của bác sĩ Nguyễn Khắc Viện, viết từ chính kinh nghiệm tự tập luyện sau bệnh lao phổi: phần một giảng bộ máy sinh lý (trao đổi chất, thần kinh, nội tiết, thần kinh và cơ bắp) và cơ thể phản ứng thế nào trước cố gắng, kích động, căng thẳng của đời sống công nghiệp; phần hai là cách tập luyện dưỡng sinh: thở bằng cơ hoành, nghệ thuật vận động (cột sống, tay chân, mười miếng võ tập đôi), tập tĩnh và thư giãn, đẻ không đau, và cách kết hợp thành “võ dưỡng sinh”. Có lời tựa của GS Hồ Đắc Di và lời giới thiệu của TS Nguyễn Mạnh Hùng.\nBản nguồn là bản quét sách in trên Internet Archive; chữ được nhận dạng lại từ ảnh trang nên có thể còn sót vài chữ sai, nhất là ở hai bài mở đầu in nghiêng. Chú thích đặt ngay sau đoạn có dẫn; chú giải hình giữ dạng chữ nghiêng. Đã bỏ trang tên sách, mục lục và trang xuất bản."
+        },
+        {
+          "id": "tu-duong-thang-nghia",
+          "title": "Giáo Trình Tu Dưỡng Thắng Nghĩa",
+          "author": "Trần Văn Quang",
+          "dir": "tu-duong-thang-nghia",
+          "rev": 1,
+          "desc": "Giáo trình của Trần Văn Quang dựng mô hình “Thắng Nhân Tam Lập” — tu dưỡng trí thức, tâm linh và thể chất — từ tiểu sử cụ Lý Đông A, rồi đi vào phần thể chất: Thư Đạo Dưỡng Sinh (thở bốn thì, giờ ngủ và hướng nằm, bốn quy tắc ăn uống) và Thư Đạo Thái Cực (bốn nguồn gốc: châm cứu, Hiệp Khí Đạo, Thái Cực Quyền Luận, Dịch Cân Kinh phất thủ; bảy nguyên lý, ba oai nghi; diễn tả ba bài quyền). Sách dừng ở phần kết luận; tác giả nói phần thực hành sẽ trình bày qua video.\nBản nguồn là tài liệu PDF 30 trang soạn bằng Word trên thangnghia.org, chữ sạch. Đã bỏ trang mục lục; giữ nguyên chính tả và cách đánh số của tác giả (mục “Các lợi ích” ghi III dù mục lục ghi IV; ba phần của Bài quyền số 1 đánh số 4–6). Chú thích duy nhất đặt ở cuối chương 2."
         }
       ]
     },
@@ -204,6 +316,169 @@
           "desc": "Bốn mươi tám công án do thiền sư Vô Môn (Mumon, 1183–1260) tuyển chọn, mỗi công án gồm ba phần: câu chuyện, lời bình và bài kệ — từ “Con Chó Của Triệu Châu” đến “Một Con Đường Của Kiêm Phương” — cộng thêm lời thêm của cư sĩ An Ban ở cuối. Bản tiếng Việt dịch từ bản Anh ngữ của Nyogen Senzaki và Paul Reps (1934); cứ mười công án gom thành một chương.\nBản dịch chép từ trang TaichiNOW, không ghi tên người dịch; chỉ giữ phần chữ Việt, bỏ bản gốc tiếng Anh và phần giới thiệu của trang. Nhiều tên thiền sư được phiên ngược từ âm Nhật nên khác tên Hán-Việt quen dùng — chính Mumon được gọi là “Mục Môn” thay vì Vô Môn, Gutei là “Cụ Đề” thay vì Câu Chi; tên âm Nhật trong ngoặc giúp đối chiếu. Công án 33 không có bài kệ riêng, đúng như bản Anh."
         }
       ]
+    },
+    {
+      "type": "folder",
+      "id": "vo-thuat",
+      "title": "Võ thuật",
+      "items": [
+        {
+          "type": "folder",
+          "id": "vo-thieu-lam",
+          "title": "Thiếu Lâm",
+          "items": [
+            {
+              "id": "tu-luyen-noi-cong-thieu-lam",
+              "title": "Tự Luyện Nội Công Thiếu Lâm Tự",
+              "author": "Hàng Thanh",
+              "dir": "tu-luyen-noi-cong-thieu-lam",
+              "rev": 1,
+              "desc": "Ba bài tập nội công theo đường lối Thiếu Lâm của soạn giả. Trước hết là những điều phải thuộc: vị trí tạng phủ, vòng Châu Thiên trên hai kinh Nhâm Đốc, cách ăn ngủ và giữ tinh. Kế đó Bài 1 dạy phu tọa và điều tức, Bài 2 là mười hai phép vận khí ra tứ chi, Bài 3 là bài Ngũ Hành Quyền 110 động tác có hình vẽ từng thế. Sách dừng ở bài thứ ba; bài luyện thượng thừa tác giả nói sẽ in riêng.\nBản nguồn là ebook Sachvui chép lại bản in 1973 rồi in ra PDF; các dòng đã được nối lại thành đoạn. Hình Ngũ Hành Quyền in theo trang, mỗi trang vẽ vài động tác, nên mỗi chương gom các động tác của một trang hình. Bản nguồn thiếu lời mô tả động tác 98 (hình vẫn có)."
+            },
+            {
+              "id": "thieu-lam-truong-quyen",
+              "title": "Thiếu Lâm Trường Quyền — Liên Bộ Quyền và Ứng Dụng",
+              "author": "Dương Tuấn Mẫn (Yang Jwing-Ming) & Jeffery A. Bolt",
+              "dir": "thieu-lam-truong-quyen",
+              "rev": 1,
+              "desc": "Sách nhập môn Thiếu Lâm Trường Quyền (Bắc phái). Mở đầu là lịch sử chùa Thiếu Lâm, võ đức và kiến thức chung; kế đến khởi động, kéo giãn, mười thế tấn, bộ pháp, thủ pháp, 26 cú đá, cách luyện lực và các vùng tấn công. Phần chính là ba bài quyền nền tảng (Liên Bộ Quyền, Cung Lực Quyền, Nhất Lộ Mai Phục) và hai bài trung cấp (Shaw Fu Ien, Shih Tzu Tan), tả từng thế kèm lời giải. Sách khép lại bằng chiến lược giao đấu tự do và bảng thuật ngữ.\nĐây là bản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh, không kèm hình: số hiệu \"Hình …\" vẫn còn trong lời văn. Các bảng bài quyền và bảng kỹ thuật được trình bày lại thành từng dòng. Lời dẫn, vài khung tóm lược và lời kết là của TaichiNOW. Ở bảng 53 vùng tấn công, người dịch bỏ cột thủ pháp và tự điền lại cột kinh mạch ở các dòng 27–53 vì bản quét bị nhòe."
+            },
+            {
+              "id": "bach-hac-thieu-lam",
+              "title": "Tinh Hoa Bạch Hạc Thiếu Lâm",
+              "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+              "dir": "bach-hac-thieu-lam",
+              "rev": 2,
+              "desc": "Sách của Dương Tuấn Mẫn về phái Nam Bạch Hạc. Phần đầu nói chung về võ thuật Trung Hoa (lịch sử, nội ngoại gia, Kình, võ đức) và lý thuyết Khí Công (Tam Bảo, Ngũ Điều), rồi lịch sử và lý luận tập luyện các môn Bạch Hạc. Phần chính là hai hệ Khí Công của Bạch Hạc: Khí Công Cứng (các thế tĩnh, Bộ Quyền, Bộ Chưởng) và Khí Công Mềm (thiền thư giãn, Tiểu Chu Thiên, duỗi giãn, Phi Hạc Công). Sách kết bằng lý thuyết Kình và hơn năm mươi thế phát Kình trung tính, công và thủ.\nĐây là bản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh, dịch theo từng lát nên văn không đều: chương 2 dịch gọn hơn, còn sót hai chữ tiếng Anh và vài câu bị cắt cụt. Không kèm hình, số \"Hình …\" vẫn để trong lời văn. Bản nguồn không có mục 2-1 và 8-1. Các khung tóm lược một dòng và một bảng tóm tắt của TaichiNOW đã được bỏ."
+            },
+            {
+              "id": "thieu-lam-cam-na",
+              "title": "Thiếu Lâm Cầm Nã (bản tóm lược)",
+              "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+              "dir": "thieu-lam-cam-na",
+              "rev": 1,
+              "desc": "Bản tóm lược cuốn sách Cầm Nã của Dương Tuấn Mẫn: định nghĩa Cầm Nã, năm nhóm kỹ thuật (Phân Cân, Thác Cốt, Bế Khí, Điểm Mạch, Điểm Huyệt), các cấp độ và lợi ích sức khỏe, rồi các đòn khống chế chống tay không, chống gạt chặn, chống đá, chống dao, chống bị nắm, và Cầm Nã tấn công.\nĐây không phải bản dịch toàn văn: TaichiNOW tóm lại từng chương, chỉ vài chục đòn được tả kỹ kèm phần lý thuyết, còn lại chỉ có tên đòn và một dòng ghi chú. Hơn 1.500 ảnh của sách gốc không có; ảnh cắt từ bản quét tiếng Anh mà TaichiNOW đính kèm đã được bỏ vì không gắn với đòn nào trong lời văn."
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "id": "vo-noi-gia",
+          "title": "Nội gia: Thái Cực, Hình Ý, Bát Quái",
+          "items": [
+            {
+              "id": "thai-cuc-quyen-the-dung",
+              "title": "Thái Cực Quyền Thể Dụng Toàn Thư",
+              "author": "Dương Trừng Phủ",
+              "dir": "thai-cuc-quyen-the-dung",
+              "rev": 1,
+              "desc": "Bộ sách năm 1934 của Dương Trừng Phủ, đọc qua bản dịch tiếng Anh có chú giải của Louis Swaim. Mở đầu là lời giới thiệu dài của dịch giả về lai lịch văn bản và vai trò của Trịnh Mạn Thanh, các bức thư pháp đề tặng, lời tựa của Trịnh Mạn Thanh, Dương Trừng Phủ, Dương Thủ Trung và phần dẫn nhập nêu mười ba yếu điểm. Phần chính đi qua 94 quyền thức, mỗi thức kèm ảnh Dương Trừng Phủ, lời giảng ứng dụng theo lối “giả sử đối phương đánh tới…” và lời bàn của dịch giả; sau đó là Thôi Thủ, Đại Lữ, năm bài kinh điển và thư mục. Khác với cuốn Võ Đang Thái Cực Quyền, đây không phải hướng dẫn động tác từng bước.\nBản tiếng Việt của TaichiNOW, dịch lại từ bản tiếng Anh chứ không từ nguyên văn chữ Hán. Ảnh trên trang TaichiNOW đã mất nên được cắt lại từ bản quét sách tiếng Anh; chú thích ảnh là lời mô tả của TaichiNOW. Đã bỏ câu đề từ, các đoạn tóm tắt và các lời ghi chú TaichiNOW tự thêm vào phần phụ lục. Vài chỗ trang web cắt ngang câu vẫn còn dấu “…”."
+            },
+            {
+              "id": "thai-cuc-quyen-trinh-man-thanh",
+              "title": "Thái Cực Quyền Toàn Thư (Trịnh Mạn Thanh)",
+              "author": "Trịnh Mạn Thanh & Robert W. Smith",
+              "dir": "thai-cuc-quyen-trinh-man-thanh",
+              "rev": 1,
+              "desc": "Sách nhập môn Thái Cực Quyền Dương gia của Trịnh Mạn Thanh, soạn cùng Robert W. Smith: nguồn gốc và nguyên lý (buông lỏng, khí, như trẻ thơ), lời khuyên tập luyện, rồi bài đơn luyện 37 thức rút gọn — mỗi tư thế một chương, có ảnh và sơ đồ bàn chân — tiếp đến Thôi Thủ và cách bạt căn, sáu động tác tự vệ, Mười hai điểm của Dương Trừng Phủ, phần hỏi đáp với thầy Trịnh và các bài Thái Cực Quyền Kinh. Cuối sách có chú thích và bảng thuật ngữ Hán–Việt.\nBản tiếng Việt của TaichiNOW, dịch từ ấn bản tiếng Anh T'ai Chi; bản dịch viết tên tác giả là “Trịnh Mạc Thanh” và chính văn giữ nguyên cách viết ấy. Ảnh lấy từ một bản epub nên có dấu “EpubLibre.org”; chú thích ảnh và bảng thuật ngữ là của TaichiNOW. Đã bỏ phần giới thiệu tác giả do TaichiNOW viết thêm. Vài chỗ dịch còn lủng củng hoặc sai tên được để nguyên."
+            },
+            {
+              "id": "hinh-y-quyen",
+              "title": "Hình Ý Quyền Toàn Thư",
+              "author": "Lương Thủ Dũ & Dương Tuấn Mẫn (Yang Jwing-Ming)",
+              "dir": "hinh-y-quyen",
+              "rev": 1,
+              "desc": "Sách của Lương Thủ Dũ và Dương Tuấn Mẫn về Hình Ý Quyền: lịch sử môn phái và Nhạc Phi, các bài ca và luận giải nền tảng (Vô Cực, Lục Hợp, Thất Tốc…), 12 bài khí công Hình Ý, Tam Thể Thức và năm thức Ngũ Hành Quyền (Phách, Toản, Băng, Pháo, Hoành) kèm ứng dụng, bài Ngũ Hành Liên Hoàn, bài Thập Nhị Hình 107 động tác và bài đối luyện An Thân Pháo. Phụ lục dịch và bình mười bài luận của Nhạc Phi, kèm bảng thuật ngữ Hán–Anh.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh (YMAA, 1990), kèm 283 hình gốc; chú thích hình do TaichiNOW viết. Chương 6 được chia ba phần theo số động tác, nhãn \"động tác 1–40…\" do người biên tập đặt. Một đoạn bình giải ở chương 2 (Bài Ca Giao Chiến) bắt đầu giữa câu vì bản nguồn thiếu chữ; ở chương 7 bản dịch gọi hai người tập lúc là Bạch/Hắc, lúc là Trắng/Đen."
+            },
+            {
+              "type": "folder",
+              "id": "bat-quai-chuong",
+              "title": "Bát Quái Chưởng Toàn Thư",
+              "items": [
+                {
+                  "id": "bat-quai-chuong-tap-1",
+                  "title": "Tập 1",
+                  "author": "Park Bok Nam & Dan Miller",
+                  "dir": "bat-quai-chuong-tap-1",
+                  "rev": 2,
+                  "desc": "Tập đầu bộ sách của Park Bok Nam và Dan Miller về Bát Quái Chưởng dòng Lục Thủy Điền: tiểu sử Lục Thủy Điền và Park, phương pháp giảng dạy, nền tảng triết học (Âm Dương, Bát Quái, Kinh Dịch, Ngũ Hành), bộ pháp (Bát Phương Căn Bộ, bước xoay trụ, đi vòng tròn, khấu bộ – bãi bộ), các bài luyện thân pháp phiến chưởng, các bài trượng chưởng cơ bản (đẩu chưởng, long bối, đơn và song hoán chưởng) và hệ thống khí công Bát Quái của Park. Kết bằng danh mục tham khảo và giới thiệu hiệp hội Chiang Shan.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh (High View, 1993), kèm 246 hình gốc; chú thích hình do TaichiNOW viết. Bản nguồn dịch theo từng trang sách nên nhiều câu bị cắt ngang ở chỗ sang trang; những chỗ nối được đã nối lại, nhưng vài đoạn ở chương 3, 4, 5 và 6 vẫn bắt đầu hoặc kết thúc giữa câu vì bản nguồn thiếu chữ. Nhiều tiêu đề ở chương 3 giữ tên tiếng Anh, và vài cụm tiếng Anh chưa dịch còn trong ngoặc."
+                },
+                {
+                  "id": "bat-quai-chuong-tap-2",
+                  "title": "Tập 2",
+                  "author": "Park Bok Nam & Dan Miller",
+                  "dir": "bat-quai-chuong-tap-2",
+                  "rev": 2,
+                  "desc": "Tập hai bộ sách của Park Bok Nam và Dan Miller về Bát Quái Chưởng dòng Lục Thủy Điền: chiến lược giao đấu (khoảng cách, góc độ, liên hoàn), đi vòng tròn nâng cao và luyện cọc gỗ, thân pháp \"giấu hoa dưới lá\" cùng các biến hoá của đơn hoán chưởng, tám chưởng \"48 tháng\" và các chưởng bổ trợ, tám bài trửu pháp, rồi khí công Bát Quái (thiền, ý niệm, vận động thân thể và bộ chưởng khí công).\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh (High View, 1995), kèm 228 hình gốc; chú thích hình do TaichiNOW viết. Bản nguồn dịch theo từng trang nên nhiều câu bị cắt ở chỗ sang trang và đã được nối lại; ở chương 5, các trang hình ứng dụng nâng chưởng nằm xen trong phần chặt chưởng như bản nguồn. Trang tên sách, trang bản quyền và mục lục của bản nguồn đã bỏ."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "id": "vo-nhat-ban",
+          "title": "Võ Nhật Bản & binh pháp",
+          "items": [
+            {
+              "id": "ngu-luan-thu",
+              "title": "Ngũ Luân Thư",
+              "author": "Miyamoto Musashi",
+              "dir": "ngu-luan-thu",
+              "rev": 1,
+              "desc": "Năm quyển binh pháp kiếm thuật Miyamoto Musashi viết năm 1645 — Địa, Thủy, Hỏa, Phong, Không — bàn về đường lối của phái Nhị Đao: tâm thế, tư thế, cách cầm và vận đao, nhịp điệu, chiến thuật khi đấu một người hay nhiều người, và lời phê phán các môn phái khác. Mở đầu là lời dẫn nhập của Thomas Cleary về thời đại samurai và hai tác giả; sách dừng ở Không Quyển và phần chú thích.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh của Thomas Cleary, không dịch thẳng từ tiếng Nhật. Trang nguồn in chung với Gia Truyền Binh Pháp của Yagyū Munenori; phần đó được tách thành cuốn riêng, còn Lời Người Dịch viết cho cả hai nên có ở cả hai cuốn. Đoạn văn của bản dịch thường dài, gộp nhiều đoạn của bản in."
+            },
+            {
+              "id": "gia-truyen-binh-phap",
+              "title": "Gia Truyền Binh Pháp",
+              "author": "Yagyū Munenori",
+              "dir": "gia-truyen-binh-phap",
+              "rev": 1,
+              "desc": "Ba quyển binh pháp của Yagyū Munenori, thầy dạy kiếm của Tướng quân Tokugawa, viết năm 1632. Sát Nhân Đao bàn về thế chủ động và bị động, nhịp điệu, cách nhìn đối thủ và \"bệnh\" của tâm; Hoạt Nhân Đao về tĩnh đao, khoảng cách, \"trăng trong nước\"; Vô Đao về đại cơ đại dụng và tâm tự do, nhiều chỗ dựa vào Thiền. Cuối sách là chú thích và thư mục của dịch giả.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh của Thomas Cleary. Trang nguồn in tác phẩm này sau Ngũ Luân Thư của Miyamoto Musashi; Lời Người Dịch là bài viết chung cho cả hai. Chú thích số 1 mất số thứ tự và có chỗ mất chữ ngay từ trang nguồn."
+            },
+            {
+              "id": "karate-do-con-duong",
+              "title": "Karate-dō: Con Đường Sống Của Tôi",
+              "author": "Gichin Funakoshi",
+              "dir": "karate-do-con-duong",
+              "rev": 1,
+              "desc": "Hồi ký của Gichin Funakoshi, người đưa karate từ Okinawa vào Nhật Bản: thời thơ ấu dưới thời Minh Trị, những năm học võ bí mật với hai thầy Azato và Itosu, việc đưa karate vào trường học rồi lên Tokyo, võ đường Shōtō-kan, những mất mát thời chiến, các nguyên tắc luyện tập và lễ độ; sách dừng ở lúc karate ra thế giới.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh \"Karate-dō: My Way of Life\". Phần đầu Lời Giới Thiệu của Genshin Hironishi bị thiếu: trang nguồn chép lặp Lời Nói Đầu vào chỗ đó, phần lặp đã bỏ. Từ chương Rèn Luyện Cho Cuộc Sống trở đi, trang nguồn đặt tên chương sớm vài đoạn, có chỗ cắt giữa câu; ở đây mỗi chương bắt đầu từ mục đầu tiên của nó."
+            },
+            {
+              "id": "karate-bai-quyen",
+              "title": "Karate: Bài Quyền Từ Đai Trắng Đến Đai Đen",
+              "author": "Nguyễn Văn Dũng",
+              "dir": "karate-bai-quyen",
+              "rev": 1,
+              "desc": "Hướng dẫn 11 bài quyền (kata) hệ Shotokan trong chương trình từ đai trắng đến đai đen, biên soạn theo bộ Best Karate của M. Nakayama: năm bài Heian, Tekki Shodan, Bassai Dai, Kanku Dai, Empi, Jion và Jitte. Mỗi bài mở bằng đồ hình, nguồn gốc và số thế, rồi đi từng thế với tên kỹ thuật tiếng Nhật, mô tả bộ pháp, thủ pháp kèm hình vẽ; cuối bài có ảnh phân thế. Sách có lời nói đầu về cách luyện quyền và hai phụ lục về chương trình thi.\nBản nguồn là PDF dựng lại từ sách in Nhà xuất bản Thuận Hoá (Huế, 1999); chữ được giải mã lại từ font hỏng mã, hình là ảnh chụp từ trang PDF. Một số lỗi nhận dạng chữ rõ ràng đã được sửa; cách viết riêng của tác giả như \"kỷ thuật\", \"nầy\" được giữ nguyên."
+            },
+            {
+              "id": "nghe-thuat-hoa-binh",
+              "title": "Nghệ Thuật Hòa Bình",
+              "author": "Morihei Ueshiba",
+              "dir": "nghe-thuat-hoa-binh",
+              "rev": 1,
+              "desc": "114 lời dạy ngắn của Morihei Ueshiba, người sáng lập Hiệp Khí Đạo (Aikido), do John Stevens tuyển từ các bài nói, thơ và thư pháp: võ đạo như con đường hòa bình, về khí, cách đối diện kẻ thù mà không tranh chấp, và đời sống tâm linh. Mở đầu là lời tựa của Stevens về cuộc đời Ueshiba và ba lần thị kiến của ông.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh của John Stevens, không kèm thư pháp hay hình. Việc chia thành năm phần có tên là của trang nguồn, không phải của bản in."
+            }
+          ]
+        },
+        {
+          "id": "binh-khi-co-trung-hoa",
+          "title": "Binh Khí Cổ Trung Hoa",
+          "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+          "dir": "binh-khi-co-trung-hoa",
+          "rev": 2,
+          "desc": "Khảo sát binh khí cổ Trung Hoa: lịch sử, cách phân loại và quan hệ của binh khí với địa lý, võ sĩ và chiến thuật; rồi từng nhóm — trường binh, đoản binh, nhuyễn binh, binh khí phóng và ném, khiên và giáp — mỗi món một đoạn ngắn về hình dáng, nguồn gốc và cách dùng. Cuối sách có bảng danh mục binh khí, niên biểu các triều đại và bảng thuật ngữ.\nĐây là bản lược dịch của TaichiNOW, không phải bản dịch toàn văn: nhiều chỗ thuật lại lời tác giả ở ngôi thứ ba, và không có hình vẽ binh khí của sách in. Các bảng được trình bày thành dòng, cột ngăn bằng dấu \"·\"."
+        }
+      ]
+    },
+    {
+      "id": "median-xl-build",
+      "title": "Median XL Σ 2.14 — Cẩm Nang Build Nhân Vật",
+      "author": "Biên soạn từ docs và diễn đàn Median XL",
+      "dir": "median-xl-build",
+      "rev": 2,
+      "desc": "Cẩm nang tiếng Việt để lên kế hoạch nhân vật trong mod Median XL Σ 2.14 của Diablo II: những điểm khác bản gốc (cây kỹ năng, chỉ số, pierce, kháng, breakpoint), đồ đạc và chế tạo, lính đánh thuê, lộ trình từ cấp 1 tới các uber cuối game, rồi mỗi class một chương — cây kỹ năng, một build chi tiết lấy từ hướng dẫn trên diễn đàn và danh sách các hướng build khác. Phụ lục có công cụ, bảng thuật ngữ và nguồn.\nBiên soạn ngày 18/12/2026 từ docs chính thức, bảy hướng dẫn trên diễn đàn (bản 2.13–2.14), dữ liệu game 2.14 và patch note tới 2.14.6. Mỗi build ghi rõ nguồn; chỗ các nguồn lệch nhau hoặc nguồn không nói (bảng cộng điểm nằm trong ảnh, phần ẩn trong spoiler) được ghi chú ngay trong bài. Mod thay đổi theo mùa, nên đối chiếu lại với docs.median-xl.com trước khi theo."
     }
   ]
 }

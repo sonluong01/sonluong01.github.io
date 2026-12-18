@@ -1,0 +1,36 @@
+{
+  "chapters": [
+    {
+      "title": "Lời Người Dịch · Dẫn Nhập (譯者序)",
+      "file": "001.html"
+    },
+    {
+      "title": "Lời Tựa của Musashi (自序)",
+      "file": "002.html"
+    },
+    {
+      "title": "Địa Quyển (地の巻)",
+      "file": "003.html"
+    },
+    {
+      "title": "Thủy Quyển (水の巻)",
+      "file": "004.html"
+    },
+    {
+      "title": "Hỏa Quyển (火の巻)",
+      "file": "005.html"
+    },
+    {
+      "title": "Phong Quyển (風の巻)",
+      "file": "006.html"
+    },
+    {
+      "title": "Không Quyển (空の巻)",
+      "file": "007.html"
+    },
+    {
+      "title": "Chú Thích",
+      "file": "008.html"
+    }
+  ]
+}

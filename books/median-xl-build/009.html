@@ -1,0 +1,212 @@
+<h2>Druid</h2>
+
+<p>Druid ở Median XL Σ 2.14 có ba dạng biến hình (sói, cú, gấu), mỗi dạng một cây, thêm cây độc và triệu hồi cây cỏ (Nature), cây cung (Hunter) và cây phép lửa/băng (Seer). Chương này đi qua sáu cây, rồi đi sâu vào <strong>Fire Ravage Bear</strong> (gấu lửa dùng Ravage) — build lên cấp nhanh, có hướng dẫn cập nhật cho 2.14.</p>
+
+<p>Chữ viết tắt và thuật ngữ trong chương:</p>
+<ul>
+<li><strong>TU</strong> (Tiered Unique — đồ unique có 4 bậc, nâng bậc bằng Arcane Crystal), <strong>SU</strong> (Sacred Unique — unique bản sacred).</li>
+<li><strong>MO</strong> (Mystic Orb — viên cộng chỉ số vĩnh viễn vào đồ; bản "Soulforged" là loại đặc biệt), <strong>MF</strong> (Magic Find — tăng tỉ lệ rơi đồ hiếm), <strong>IAS</strong> (Increased Attack Speed — tốc độ đánh), <strong>AR</strong> (attack rating — độ chính xác).</li>
+<li><strong>Hút máu</strong> (leech) — hồi máu theo sát thương gây ra. <strong>Grit</strong> — chỉ số giảm sát thương vật lý (Melee Devotion nhân đôi Grit có từ Strength).</li>
+<li><strong>Mốc tốc độ</strong> (breakpoint) — tốc độ chỉ thực sự nhanh lên khi bạn vượt qua mốc.</li>
+<li>Loại kỹ năng: <em>chủ động</em> (bấm để dùng), <em>nội tại</em> (passive — luôn có tác dụng), <em>buff</em> (tăng cường có thời hạn), <em>nâng cấp</em> (upgrade — cải thiện một kỹ năng khác), <em>triệu hồi</em> (summon), <em>biến hình</em> (morph).</li>
+</ul>
+
+<h3>Tổng quan nhân vật</h3>
+
+<p>Theo dữ liệu game trong bộ lập kế hoạch MedianDB: Druid khởi đầu với 65 máu / 25 mana, Str 25 / Dex 20 / Ene 25 / Vit 15. Mỗi cấp +25 máu và +10 mana; mỗi điểm Vitality 2.25 máu, mỗi điểm Energy 3 mana. Cầm khiên được cộng thêm 3% tỉ lệ đỡ đòn.</p>
+<p>Hai runeword dành riêng cho đồ Druid có thay đổi ở 2.14.0:</p>
+<ul>
+<li><strong>Lincos</strong> (Rhal Taha, gậy Druid — Druid Staves, yêu cầu cấp 100).</li>
+<li><strong>Nezha</strong> (Ka Fel Ist, mũ Druid — Druid Helms, yêu cầu cấp 110).</li>
+</ul>
+
+<h3>Sáu cây kỹ năng</h3>
+
+<p>Số trong ngoặc là cấp nhân vật tối thiểu.</p>
+
+<h4>Nature (Thiên nhiên) — độc và triệu hồi cây</h4>
+<ul>
+<li><strong>Harvest</strong> (Gặt hái; 1): gặt mặt đất, đầu độc địch và hồi máu cho bạn.</li>
+<li><strong>Infected Roots</strong> (Rễ nhiễm độc; 5): mọc rễ độc lây sang địch. <strong>Devouring Cloud</strong> (Mây ngấu nghiến; 15): dịch bệnh lan tới, va chạm thì tạo mây axit.</li>
+<li><strong>Barkskin</strong> (Da vỏ cây; 10, nội tại): sức bền của thiên nhiên thấm vào da thịt.</li>
+<li><strong>Harvesters</strong> (Thần gặt; 20, triệu hồi): sinh vật cây hung dữ đánh độc. <strong>Bloom</strong> (Nở hoa; 25, nâng cấp) cho chúng hào quang tăng hiệu quả cho nhóm; <strong>Growth</strong> (Sinh trưởng; 35, nội tại) tăng kháng cho chúng.</li>
+</ul>
+
+<h4>Werewolf (Người sói) — sói cận chiến</h4>
+<ul>
+<li><strong>Werewolf Form</strong> (Hình sói; 1, biến hình): biến thành thợ săn đêm với các đòn cận chiến hoang dã.</li>
+<li><strong>Mana Pulse</strong> (Xung mana; 3): đòn cận chiến băng hồi mana và thể lực. Từ 2.14 còn gây sát thương vũ khí dạng vòng tỏa.</li>
+<li><strong>Lunar Assault</strong> (Tập kích ánh trăng; 4): từ 2.14 là kỹ năng buff mới, kích hoạt Moon Strike.</li>
+<li><strong>Harbinger</strong> (Kẻ báo điềm; 5): lao vào con mồi trong cơn đói. Ở 2.14 độ trễ giữa các đòn còn 2 (trước 3), tức khoảng 33% sát thương mỗi giây tiềm năng nhiều hơn. <strong>Ceaseless Fury</strong> (Cuồng nộ không ngừng; 6, nâng cấp) giảm thời gian hồi.</li>
+<li><strong>Feed the Pack</strong> (Nuôi bầy; 10, nội tại): hồi sinh linh hồn sói, hồi máu cho bạn.</li>
+<li><strong>Twisted Claw</strong> (Vuốt xoắn; 15): đòn cận chiến tung lốc xoáy băng.</li>
+<li><strong>Feral Escalation</strong> (Hoang dã leo thang; 25, nội tại): thêm tỉ lệ đòn chí mạng gấp đôi (Deadly Strike) khi ở dạng sói, nhưng mana tụt nhanh hơn.</li>
+<li><strong>Howl of the Spirits</strong> (Tiếng tru linh hồn; 50, buff): tiếng gọi hoang dã vang trong cơn săn.</li>
+</ul>
+
+<h4>Wereowl (Người cú) — cú, phóng gai và bẫy trứng</h4>
+<ul>
+<li><strong>Wereowl Form</strong> (Hình cú; 1, biến hình). <strong>Ferocity</strong> (Hung tợn; 6, nâng cấp) tăng độ chết chóc.</li>
+<li><strong>Earth Talons</strong> (Vuốt đất; 3): tường gai sét trồi lên dưới chân địch; <strong>Charged Talons</strong> (Vuốt tích điện; 9, nâng cấp) thêm sét.</li>
+<li><strong>Raid</strong> (Đột kích; 12): bầy chim giận dữ xé địch gần.</li>
+<li><strong>Egg Trap</strong> (Bẫy trứng; 24): đẻ trứng lửa nở ra bầy chim săn mồi. <strong>Progeny's Blessing</strong> (Phúc lành con cháu; 40, nâng cấp) cường hóa bạn khi trứng nở.</li>
+<li><strong>Steel Wings</strong> (Cánh thép; 30, nâng cấp): tăng tỉ lệ đỡ đòn khi ở dạng cú.</li>
+</ul>
+
+<h4>Werebear (Người gấu) — gấu, lửa và phòng thủ</h4>
+<ul>
+<li><strong>Werebear Morph</strong> (Hóa gấu; 1, biến hình): biến thành gấu, máu và sát thương vượt trội. Ở 2.14 tần suất kích hoạt giảm 30%.</li>
+<li><strong>Rend</strong> (Xé xác; 4): xiên địch bằng chùm gai.</li>
+<li><strong>Ravage</strong> (Tàn phá; 15): xé toạc một vùng rộng, gây nổ máu thịt (sát thương lửa) — chiêu chính của build trong chương này.</li>
+<li><strong>Wildfire</strong> (Cháy rừng; 10, phép cận chiến hệ lửa): sức mạnh không ngừng cháy như lửa rừng xuyên hàng quỷ.</li>
+<li><strong>Bestial Potency</strong> (Thú lực; 5, nâng cấp): làm chậm con mồi. <strong>Primal Dominance</strong> (Uy thế nguyên thủy; 15, nâng cấp): tăng năng lực chiến đấu; 2.14 giảm cấp gốc tối đa xuống 3. <strong>Hunger</strong> (Cơn đói; 30, nội tại): hồi máu bằng cách ăn địch.</li>
+<li><strong>Idol of Scosglen</strong> (Tượng thần Scosglen; 20, buff): biến không khí quanh bạn thành lớp đá. Nâng cấp: <strong>Ancestral Protection</strong> (Che chở tổ tiên; 25), <strong>Ancestral Force</strong> (Sức mạnh tổ tiên; 40, phát sóng chấn động định kỳ).</li>
+</ul>
+
+<h4>Hunter (Thợ săn) — cung lửa và gấu đồng hành</h4>
+<ul>
+<li><strong>Steady Shot</strong> (Phát bắn vững; 1): tập trung cho các phát bắn phức tạp hơn.</li>
+<li><strong>Heartseeker</strong> (Mũi tên tầm tim; 1): mũi tên phép tự tìm mục tiêu. Ở 2.14 trúng tới 32 lần, sát thương vũ khí 99%.</li>
+<li><strong>Cascade</strong> (Thác tên; 3): mưa tên lửa diện rộng; <strong>Erupting Strike</strong> (Đòn phun trào; 1, nâng cấp, cần Cascade) tăng sát thương lửa của kỹ năng Hunter.</li>
+<li><strong>Bear Companion</strong> (Gấu đồng hành; 20, triệu hồi). Từ 2.14 không còn lấy kháng vật lý của bạn.</li>
+<li><strong>Primal Bond</strong> (Liên kết nguyên thủy; 30, nội tại): tăng sát thương vật lý vũ khí theo kháng của quân triệu hồi.</li>
+<li><strong>Heart of the Pack</strong> (Trái tim bầy đàn; 25): buff mạnh cho cả nhóm.</li>
+<li><strong>Pathfinder</strong> (Người mở lối; 35, nội tại): tăng sát thương và độ cơ động. <strong>Tracking</strong> (Lần dấu; 70, nội tại) là bước cuối cây.</li>
+</ul>
+
+<h4>Seer (Nhà tiên tri) — phép lửa và băng</h4>
+<ul>
+<li><strong>Ember Spirit</strong> (Hồn than hồng; 1): linh hồn lửa lao theo đường bạn vạch. <strong>Rain of Fire</strong> (Mưa lửa; 20): mưa than hồng lan dần quanh mục tiêu.</li>
+<li><strong>Hunting Banshee</strong> (Hồn ma săn mồi; 8): bóng ma băng tự săn địch gần.</li>
+<li><strong>Pagan Rites</strong> (Nghi lễ ngoại giáo; 12): đốt xác, mỗi xác hy sinh hồi máu cho bạn.</li>
+<li><strong>Spiritual Alignment</strong> (Hòa hợp tâm linh; 15, nội tại): tăng sát thương phép lửa và băng. Từ 2.14 nó còn tăng tần suất kích hoạt của Armageddon (+44%) và Frigid Domain (+30%) khi ở dạng người.</li>
+<li><strong>Armageddon</strong> (Tận thế; 30, buff): thiên thạch rơi định kỳ. <strong>Frigid Domain</strong> (Vùng giá lạnh; 30, buff): vùng khí lạnh làm chậm địch gần.</li>
+</ul>
+
+<h3>Mastery, Reward và Innate</h3>
+<ul>
+<li><strong>Mythal</strong> (tạo vùng phá kháng của kẻ địch; 90). Đây là kỹ năng Ennead của Druid, mở bằng charm riêng của nhân vật là Caoi Dulra Fruit.</li>
+<li><strong>Symbiosis</strong> (Cộng sinh; 115, buff): hòa hợp thiên nhiên, mang đặc tính của vùng hoang dã Scosglen. Mở bằng The Black Road.</li>
+<li>Ba kỹ năng Ultimate (tối thượng) — chọn một thì khóa hai cái kia: <strong>Vine Companion</strong> (Dây leo đồng hành: đồng minh độc hóa đá địch và cường hóa bạn), <strong>Survival Instinct</strong> (Bản năng sinh tồn: nội tại), <strong>Faerie Fire</strong> (Lửa tiên: buff bảo vệ, để lại vệt sáng gây sát thương).</li>
+<li><strong>Innate: Mark of the Wild</strong> (Dấu ấn hoang dã, buff) — gọi sức mạnh hoang dã cường hóa bản thân hoặc một đồng minh.</li>
+</ul>
+<p>Mastery dùng chung xem ở chương Amazon. Charm Dragon Claw cho Druid +1000 phòng thủ.</p>
+
+<h3>Build chi tiết: Fire Ravage Bear</h3>
+
+<p>Theo hướng dẫn «[2.14] Shattering the Cage: Fire Ravage Bear» (Phá lồng: gấu lửa Ravage) của Jackel6672 trên diễn đàn Median XL (cập nhật cho 2.14 ngày 3/9/2026, <code>forum.median-xl.com/viewtopic.php?f=40&amp;t=86256</code>). Bản 2.14.0 ra ngày 4/9/2026, tức sau hướng dẫn một ngày — vài chi tiết có thể lệch, mình ghi chú ở chỗ đó.</p>
+
+<h4>Ý tưởng</h4>
+<ul>
+<li><strong>Ravage</strong> (Tàn phá — đòn xé vùng rộng, sát thương lửa) giờ có thêm sát thương dạng vòng tỏa nên trở thành chiêu chính.</li>
+<li>Trọng tâm build là <strong>hút máu + cấp kỹ năng</strong>. Hút máu là hệ số nhân sát thương lớn; cấp kỹ năng tăng phần được nhân.</li>
+</ul>
+<blockquote>Ravage không có cú đánh cận chiến cơ bản (melee slap). Vì vậy các dòng hồi máu/mana mỗi đòn cận chiến (life/mana on melee attack) và mọi hiệu ứng kích hoạt "khi đánh cận chiến" đều không hoạt động với nó. Đừng chọn đồ vì mấy dòng đó.</blockquote>
+<p>Thay đổi 2.14 tác giả nhắc tới:</p>
+<ul>
+<li>Hút mana (mana leech) bị bỏ. Trên đồ, Mana Leech và Mana on Striking bị thay bằng chỉ số mới Mana Cost of Skills (% chi phí mana của kỹ năng).</li>
+<li>Thời gian Degeneration bị giảm (nguồn không giải thích Degeneration là gì), nên cần lấy 20 điểm Harvesters để khả năng hồi phục của Symbiosis đạt tối đa.</li>
+</ul>
+
+<h4>Chỉ số</h4>
+<ul>
+<li><strong>Strength:</strong> đủ để đạt Grit tối đa. Ghi chép ghi con số 2500 ở cấp 150 khi có Melee Devotion.</li>
+<li><strong>Dexterity:</strong> 0.</li>
+<li><strong>Vitality:</strong> dồn hết phần còn lại.</li>
+<li><strong>Energy:</strong> 0.</li>
+</ul>
+
+<h4>Cộng điểm kỹ năng</h4>
+<ul>
+<li><strong>Nature:</strong> Harvest (Gặt hái — chiêu độc hồi máu, tiền đề) 1; Barkskin (Da vỏ cây — nội tại) dồn điểm thừa; Harvesters (Thần gặt — triệu hồi cây) 20.</li>
+<li><strong>Werebear:</strong> Werebear Morph (biến thành gấu) 1; Bestial Potency (làm chậm con mồi) 5; Primal Dominance (tăng năng lực chiến đấu) 6, xem ghi chú dưới; Hunger (hồi máu bằng cách ăn địch) 10 rồi dồn điểm thừa; Rend (tiền đề của Ravage) 1; Ravage (chiêu chính) tối đa — 25, lên 30 sau cấp 140; Idol of Scosglen (buff lớp đá) 15; Ancestral Protection (nâng cấp cho Idol) 5.</li>
+<li><strong>Mastery:</strong> Melee Devotion (giảm sát thương cho cận chiến) 1; Specialization (tăng cấp tối đa kỹ năng chủ động) 10; Meditation (tăng mana tối đa và hồi mana) 1–3.</li>
+<li><strong>Reward:</strong> Faerie Fire (Ultimate, buff bảo vệ) 1; Symbiosis (buff cộng sinh) 15; Mythal (tạo vùng phá kháng của kẻ địch) 0–1.</li>
+</ul>
+<p>Hai chỗ nguồn không khớp:</p>
+<ul>
+<li><strong>Primal Dominance:</strong> hướng dẫn ghi 6 điểm, nhưng bản vá 2.14.0 hạ cấp gốc tối đa xuống 3. Theo bản vá, tối đa bạn chỉ đặt được 3; điểm dư dồn sang Hunger.</li>
+<li><strong>Barkskin:</strong> hướng dẫn ghi "dồn điểm thừa", nhưng dữ liệu cây ghi cấp gốc tối đa 0 (kiểu kỹ năng tự lên theo cấp chứ không mua bằng điểm). Kiểm tra trong game; nếu không cộng được, dồn sang Hunger.</li>
+</ul>
+<p>Lưu ý thêm: hướng dẫn lấy Harvesters 20 dù có Melee Devotion, trong khi ghi chép mô tả Melee Devotion vô hiệu <em>hầu hết</em> kỹ năng triệu hồi. Nguồn không nói rõ Harvesters có phải ngoại lệ không — kiểm tra trong game sau khi học Melee Devotion.</p>
+
+<p>Mốc Ravage 30 sau cấp 140 khớp với Specialization: mở ở cấp 125, mỗi 2 cấp gốc thì +1 cấp tối đa cho kỹ năng chủ động không phải Ultimate, 10 điểm là +5.</p>
+<p>Tiền đề theo dữ liệu cây: Ravage cần Rend; Idol of Scosglen cần Ravage; Ancestral Protection cần Idol; Hunger cần Primal Dominance, Primal Dominance cần Bestial Potency; Harvesters cần Barkskin, Barkskin cần Harvest.</p>
+
+<h4>Ổ khảm lúc đầu</h4>
+<ul>
+<li>Rune Ral / Thul / Ort / Amn cho tới khi kháng đạt 75.</li>
+<li>El trong đồ (cộng chỉ số cố định), Eld trong vũ khí.</li>
+</ul>
+
+<h4>Vũ khí</h4>
+<ol>
+<li><strong>Shark</strong> (runeword).</li>
+<li><strong>Jackal's Hunger</strong> (TU, có hiệu ứng lifeblood khi deathblow — tức khi bạn hạ gục địch bằng bất kỳ nguồn sát thương nào) hoặc <strong>Norrec's Topor</strong>.</li>
+<li>Runeword <strong>"Kodiak"</strong> trên Sacred Balanced Axe.</li>
+<li><strong>Cagebreaker</strong> — tạo ra trong Heroic Duncraig (cần đồ gốc, ví dụ Sacred Warhammer).</li>
+</ol>
+<p>Phương án một tay: Archon's Wrath / The Prospector's Pick, kèm khiên Cloudladder. Khiên: Cloudladder TU2–4 → Angelic hoặc Avatar.</p>
+
+<h4>Giáp và trang sức</h4>
+<ul>
+<li><strong>Áo:</strong> Carmen Arvale / Werecat / Robe of Leaves (TU) → đồ chế tạo ban phước bằng shrine Fascinating / Nature's Will / Elemental Disciple → Angelic.</li>
+<li><strong>Găng:</strong> Enlightenment (runeword) → Visegrip → đồ chế tạo → Angelic.</li>
+<li><strong>Mũ:</strong> Big Bad / Farnham's Flowerpot → Nature's Vigil / Angelic → mũ Druid chế tạo ban phước bằng shrine Fascinating (tốt nhất). Shrine Fascinating cho sát thương phép lửa và giảm % kháng lửa của địch.</li>
+<li><strong>Giày:</strong> Honorific → Honorific bản sacred / đồ chế tạo / Rodeo's Tramplers → Angelic.</li>
+<li><strong>Thắt lưng:</strong> Wormtongue → đồ chế tạo / Nature's Embrace → Angelic.</li>
+<li><strong>Nhẫn:</strong> Ring of Regha / Ring of Truth / Ring of Disengagement → đồ rare hoặc 2 nhẫn Bad Mood; Assur's Bane qua các bệ thờ (altar) của Heroic Duncraig.</li>
+<li><strong>Dây chuyền:</strong> Scarab of Death → rare/đồ chế tạo hoặc Lamen of the Archbishop.</li>
+<li><strong>Set:</strong> Caoi Dulra (2–3 món để lấy xuyên kháng lửa), Curse of the Zakarum.</li>
+</ul>
+
+<h4>Jewel, MO và charm</h4>
+<ul>
+<li><strong>Jewel tự chế:</strong> 3 hút máu, AR%, Vit%. IAS chỉ cần tới 290 — mốc 6 khung hình của War Hammer. Từ 2.14, chế jewel (jewelcrafting) cho Life Leech 2–3%.</li>
+<li><strong>Soulforged Mystic Orb:</strong> rơi ở Library of Fate cấp 139. Cho xuyên kháng lửa, +1% kháng tối đa, +1% kháng vật lý, +1% máu tối đa, và không bị đóng băng (cannot be frozen) khi gắn vào áo.</li>
+<li><strong>The Sleep:</strong> cần The Awakening; trophy đầu tiên là Legacy of Blood (40 điểm chỉ số + 20 hút máu).</li>
+<li><strong>Paragon's Hammer:</strong> cần Mark of Victory từ Heroic Butcher's Tooth / Laser Focus Crystal. Tác giả làm hai cái búa, một cho Heroic Duncraig và một cho Library of Fate, vì hai bộ nội tại không thể cùng phân bổ — muốn đổi thì tẩy điểm (respec). Từ 2.14, Paragon's Hammer có 1 lượt nâng "Paragon" và 2 lượt nâng thường.</li>
+</ul>
+
+<h4>Nội dung cuối game cần biết</h4>
+<ul>
+<li><strong>Heroic Duncraig:</strong> vào bằng cách đọc Demonsbane. Các shrine ở đây cho phép tạo unique cấp 105 (cần đồ gốc). Cagebreaker làm ở đây.</li>
+<li><strong>Library of Fate:</strong> vào bằng cách đọc Zakarum's Ear; rơi đồ rare Angelic chất lượng cao hơn.</li>
+<li>Tạo <strong>The Soulforge</strong> — tác giả gọi là thiết yếu.</li>
+</ul>
+
+<h4>Lính đánh thuê</h4>
+<p>Phần ghi chép của hướng dẫn này không nói chọn lính nào; các lựa chọn xem ở chương Lính đánh thuê.</p>
+
+<h4>Lộ trình chung</h4>
+<p>Runeword sớm, làm TU bằng AC, Sunstone trước Baal và thứ tự uber 105–130 dùng chung cho mọi nhân vật — xem chương 5 "Lộ trình từ cấp 1 đến endgame" (có danh sách uber và rift chính thức), và phần "Lộ trình chung theo hướng dẫn" ở chương Amazon.</p>
+
+<h4>Điểm mạnh, điểm yếu, hợp với ai</h4>
+<ul>
+<li><strong>Mạnh:</strong> lên cấp nhanh, đồ khởi đầu rẻ, phòng thủ và né đòn tốt.</li>
+<li><strong>Yếu:</strong> chỉ một chiêu chính; cần tự chế jewel và chế đồ bằng shrine.</li>
+<li><strong>Không phải build đánh boss.</strong> Làm được phần lớn dungeon tới cấp 130, nhưng sát thương lên boss không theo kịp các uber cuối (Samael, Deimoss, Nith).</li>
+<li>Bản 2.14.0 giảm 30% tần suất kích hoạt của Werebear Morph; hướng dẫn cập nhật trước bản vá một ngày, nguồn không nói rõ thay đổi này ảnh hưởng build thế nào.</li>
+<li><strong>Hợp với:</strong> người muốn lên cấp nhanh, thích gấu cận chiến trâu, chấp nhận chế đồ và không định đánh các boss khó nhất bằng nhân vật này.</li>
+</ul>
+
+<h3>Các hướng build khác</h3>
+<p>Có trong Guide Center của diễn đàn Median XL. Mình chỉ liệt kê tên và phiên bản, <em>chưa đọc nội dung</em>. Các hướng dẫn trước 2.14 có thể sai ở những kỹ năng đã đổi ở 2.14.0 (Werewolf, Hunter, Seer, Werebear).</p>
+<ul>
+<li>[2.13] Ursa Infernum - Armageddon Bear Druid (gấu dùng Armageddon)</li>
+<li>[2.14] Operation Ground and Pound (EarthQuake/SoR Compendium) (tổng hợp lối Earthquake/Shower of Rocks)</li>
+<li>[2.4] Cold Werewolf Druid (người sói hệ băng)</li>
+<li>[2.4] Owlbeast Miniguide (hướng dẫn ngắn dạng cú)</li>
+<li>[2.0] Physical Werebear Druid (người gấu sát thương vật lý)</li>
+</ul>
+
+<h3>Mẹo và lỗi hay gặp</h3>
+<ul>
+<li><strong>Không có cú đánh cơ bản thì không có hiệu ứng "khi đánh cận chiến".</strong> Ravage không dùng được dòng hồi máu/mana mỗi đòn cận chiến hay các hiệu ứng kích hoạt khi đánh cận chiến; hãy dựa vào hút máu.</li>
+<li><strong>Hút mana không còn trên đồ từ 2.14.</strong> Hướng dẫn cũ dựa vào hút mana cần thay bằng Mana Cost of Skills hoặc nguồn mana khác.</li>
+<li><strong>Feral Escalation</strong> (Werewolf) làm mana tụt nhanh hơn — cân nhắc nếu đã thiếu mana.</li>
+<li><strong>Armageddon và Frigid Domain</strong> chỉ được tăng tần suất từ Spiritual Alignment khi ở dạng người.</li>
+<li><strong>Bear Companion</strong> không còn hưởng kháng vật lý của bạn từ 2.14 — build dựa vào gấu đồng hành phải lo kháng cho nó qua đồ.</li>
+<li><strong>Melee Devotion</strong> vô hiệu hầu hết kỹ năng không cận chiến và triệu hồi. Fire Ravage Bear dùng nó, nhưng build Hunter, Seer hay Nature thuần thì không nên lấy.</li>
+<li><strong>Ultimate khóa lẫn nhau</strong>: Vine Companion, Survival Instinct, Faerie Fire — chọn một.</li>
+</ul>
