@@ -1,0 +1,36 @@
+{
+  "chapters": [
+    {
+      "title": "Ngũ Cầm Hí",
+      "file": "001.html"
+    },
+    {
+      "title": "Giới Thiệu Ngũ Cầm Hí 五禽戲",
+      "file": "002.html"
+    },
+    {
+      "title": "Hổ 虎",
+      "file": "003.html"
+    },
+    {
+      "title": "Hươu 鹿",
+      "file": "004.html"
+    },
+    {
+      "title": "Gấu 熊",
+      "file": "005.html"
+    },
+    {
+      "title": "Khỉ 猿",
+      "file": "006.html"
+    },
+    {
+      "title": "Chim 鸟",
+      "file": "007.html"
+    },
+    {
+      "title": "Phụ Chú 附註",
+      "file": "008.html"
+    }
+  ]
+}

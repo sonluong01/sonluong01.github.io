@@ -47,6 +47,163 @@
           "desc": "Bốn mươi bốn chương sau, từ 38 đến 81, phần bàn về Đức — cách ở đời, giữ mình và trị nước của người theo Đạo.\nPhần này chỉ có bản dịch Nguyễn Hiến Lê, không kèm nguyên văn Hán-Việt như Phần Đạo."
         }
       ]
+    },
+    {
+      "type": "folder",
+      "id": "dao-gia",
+      "title": "Đạo gia kinh điển",
+      "items": [
+        {
+          "id": "trang-tu-nam-hoa-kinh",
+          "title": "Trang Tử và Nam Hoa Kinh",
+          "author": "Nguyễn Hiến Lê",
+          "dir": "trang-tu-nam-hoa-kinh",
+          "rev": 1,
+          "desc": "Khảo cứu và bản dịch Nam Hoa Kinh của Nguyễn Hiến Lê. Phần I (Tác giả và tác phẩm) bàn về thời đại và đời sống Trang Chu, sự chân nguỵ của các thiên, văn bộ và học thuyết của Trang. Các phần sau dịch, chú thích đủ 33 thiên — 7 Nội thiên, 15 Ngoại thiên, 11 Tạp thiên — cuối nhiều thiên có nhận định của dịch giả; những bài trùng với bộ Liệt tử thì dịch giả lược đi, không dịch lại. Sách khép lại bằng Phụ lục: niên biểu đời Trang tử và các bài Liệt tử tương ứng với những bài bị lược.\nBản điện tử do Goldfish đánh máy từ bản Nxb Văn hoá – Thông tin (1994): lời thưa trước, Phụ lục và các chú thích ghi [Goldfish] là của người chép sách. Chú thích đánh số [1], [2]… nằm cuối mỗi chương. Đã bỏ mục lục và dòng tiêu đề lặp ở đầu mỗi chương của bản ebook."
+        },
+        {
+          "id": "liet-tu",
+          "title": "Liệt Tử và Dương Tử",
+          "author": "Nguyễn Hiến Lê",
+          "dir": "liet-tu",
+          "rev": 1,
+          "desc": "Nguyễn Hiến Lê giới thiệu và tuyển dịch Xung hư chân kinh. Phần giới thiệu bàn về nhân vật Liệt Ngự Khấu, nguồn gốc tác phẩm, tư tưởng của Liệt tử và của Dương tử. Phần Liệt tử xếp các bài đã chọn theo sáu chủ đề: vũ trụ, sinh tử và số mệnh, Đạo, tỉnh và mộng, huyền thoại và truyền thuyết, cố sự và ngụ ngôn. Phần Dương tử gom các bài về Dương Chu. Đây là bản tuyển: dịch giả lược khoảng 30 bài mà ông cho là không quan trọng.\nBản điện tử do Goldfish đánh máy, đối chiếu bản Lá Bối (1972) và Văn hoá – Thông tin (2002). Lời thưa trước, các chú thích ghi (Goldfish) và Phụ lục (bốn bài tương ứng chép từ bộ Trang tử của cùng dịch giả) là của người chép sách. Bản ebook cắt vài chương thành nhiều tệp nhưng dồn chú thích về tệp cuối; ở đây mỗi chú thích đã được đưa về chương có số tham chiếu của nó. Đã bỏ mục lục và các trang giới thiệu của trang ebook."
+        },
+        {
+          "id": "thanh-tinh-kinh",
+          "title": "Thanh Tĩnh Kinh",
+          "author": "Lão Tử",
+          "dir": "thanh-tinh-kinh",
+          "rev": 1,
+          "desc": "Thái Thượng Thanh Tịnh Kinh của Lão Quân, chia 24 phẩm. Mỗi phẩm gồm câu kinh, trang minh hoạ (nguyên văn chữ Hán kèm đồ hình), lời chú giải của Thủy Tinh Tử và các bài thi của tiên thánh, do Dương Đình Hỷ dịch. Sau đó là đoạn kết, bảng chú thích thuật ngữ nội đan (Tam bảo, Hà Đồ, Bát quái…), và cuối sách là hai bản dịch khác của cùng bài kinh: của Lê Anh Minh, và một bản song ngữ không rõ người dịch.\nBản nguồn là sách điện tử ghép từ nhiều trang web (Bửu Minh Đàn Chiếu Minh, Thiên Lý Bửu Tòa…), một phần chép lại từ PDF; những câu bị ngắt dòng đã được nối lại. Một số phẩm có xen thơ và đoạn văn không thuộc lời chú giải (như mục số ma phương ở phẩm XXIII), và bài thơ \"Thiên Địa\" ở phẩm XXII bị đứt ở câu thứ bảy. Mỗi chương gồm ba phẩm. Đã bỏ hình trang trí, địa chỉ trang web và ghi chú về phông chữ."
+        },
+        {
+          "id": "tu-thanh-chi-huyen-tap",
+          "title": "Tử Thanh Chỉ Huyền Tập",
+          "author": "Bạch Ngọc Thiềm",
+          "dir": "tu-thanh-chi-huyen-tap",
+          "rev": 1,
+          "desc": "Tập luận và ca phú về nội đan của Bạch Ngọc Thiềm (Tử Thanh chân nhân): Huyền Quan hiển bí luận, cuộc vấn đáp với thầy Trần Nê Hoàn (Tu Tiên biện hoặc luận), các luận ngắn về tính mệnh, cốc thần, âm dương thăng giáng, cuộc vấn đạo với Hạc Lâm Bành Tỉ, rồi pháp ngữ, phú, ca và chùm thơ Trình Vạn Am, kết bằng bốn bài Thủy Điều Ca Đầu.\nBản dịch tiếng Việt không rõ người dịch, nằm cuối một sách điện tử Thanh Tĩnh Kinh tổng hợp từ nhiều trang web, chép lại từ PDF. Chú thích đánh số của người dịch nằm lẫn giữa các đoạn văn như trong bản nguồn; vài câu bị chú thích cuối trang cắt ngang đã được nối lại."
+        },
+        {
+          "id": "huynh-dinh-kinh",
+          "title": "Huỳnh Đình Kinh",
+          "author": "Nguyễn Văn Thọ",
+          "dir": "huynh-dinh-kinh",
+          "rev": 1,
+          "desc": "Kinh Huỳnh Đình (Thượng Thanh Huỳnh Đình Nội Cảnh Kinh) do Nhân Tử Nguyễn Văn Thọ khảo luận và bình dịch. Sau Lời nói đầu là sáu chương khảo luận về khái niệm Nhất thể của đạo Lão, xuất xứ và tác giả, huyền nghĩa hai chữ Huỳnh Đình, các tư tưởng then chốt, lễ nghi trì tụng và các nhận định về kinh; tiếp theo là 36 chương kinh, mỗi chương gồm kinh văn chữ Hán kèm phiên âm, lược dịch bằng thơ, chú thích và bình giảng. Cuối sách có nguyên văn chữ Hán Nội Cảnh và Ngoại Cảnh, thư mục, ba bài khảo cứu của Rolf Homann (Lê Anh Minh dịch), Huỳnh Đình Kinh Giảng của Lưu Nhất Minh, Ngoại Cảnh Kinh với lời chú của Lý Hàm Hư và bản Nội Ngọc Cảnh Kinh chữ Hán giản thể kèm phiên âm.\nChép từ bản ebook của Tủ sách Đạo gia khí công (vốn là trang web): đã bỏ trang bìa bộ sách, mục lục và các dòng điều hướng của trang. Hai hình vẽ trong Khảo luận 3 không có trong bản nguồn. Ba phần cuối không ghi tên người dịch; Huỳnh Đình Kinh Giảng là một đoạn liền không xuống dòng, và vài chữ Hán trong phần Lý Hàm Hư chú bị thay bằng dấu ?."
+        },
+        {
+          "id": "tham-dong-khe",
+          "title": "Tham Đồng Khế Trực Chỉ",
+          "author": "Nguyễn Văn Thọ",
+          "dir": "tham-dong-khe",
+          "rev": 1,
+          "desc": "Tham Đồng Khế Trực Chỉ của Lưu Nhất Minh (đời Thanh), giải ba bộ phận của Tham Đồng Khế, do Nhân Tử Nguyễn Văn Thọ dịch và bình. Mở đầu là bài tựa của Lưu Nhất Minh, rồi Tam Tướng Loại của Thuần Vu Thúc Thông (Thượng thiên 5 chương, Hạ thiên với Đỉnh Khí Ca), Kinh Văn của Ngụy Bá Dương (Thượng 8, Trung 5, Hạ 6 chương), bốn chương bạt của Ngụy Bá Dương và Tiên Chú của Từ Cảnh Hưu (Thượng 8, Trung 5, Hạ 7 chương cùng bài bạt). Mỗi chương có nguyên văn phiên âm, chữ Hán, tạm dịch và lời giải. Cuối sách là hai bài bạt về luyện nội đan và nhận định về Tham Đồng Khế, cùng danh mục các sách Tham Đồng Khế.\nChép từ bản ebook của Tủ sách Đạo gia khí công (vốn là trang web): đã bỏ trang bìa bộ sách, mục lục và các dòng điều hướng. Tên chương ghép phần, thiên và số chương là do người chuyển đổi đặt; tên riêng của từng chương lấy từ bản nguồn. Phần nguyên văn được nhận diện tự động để trình bày thành trích dẫn nên đôi chỗ có thể lệch một hai dòng."
+        },
+        {
+          "id": "ngo-chan-thien",
+          "title": "Chú Giải Ngộ Chân Thiên",
+          "author": "Huyền Quang Tử",
+          "dir": "ngo-chan-thien",
+          "rev": 1,
+          "desc": "Chú giải 17 bài thơ đầu của Ngộ Chân Thiên (Trương Bá Đoan, tức Tử Dương), do Huyền Quang Tử viết dựa theo bản chú của Lưu Nhất Minh. Mỗi bài gồm phiên âm, dịch nghĩa và lời chú, xếp theo các đề mục lò vạc, lò yển nguyệt, chân diên, diên hống, nhất khí hư vô, khảm ly, mậu kỷ, điên đảo khảm ly và ngũ hành.\nBản nguồn là bản chép từ web và dừng ở bài 17, chưa đi hết các bài thơ của Ngộ Chân Thiên. Đã bỏ trang bìa bộ sách Tủ sách Đạo gia khí công."
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "id": "khi-cong",
+      "title": "Khí công",
+      "items": [
+        {
+          "id": "dich-can-kinh",
+          "title": "Dịch Cân Kinh & Tẩy Tủy Kinh",
+          "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+          "dir": "dich-can-kinh",
+          "rev": 1,
+          "desc": "TS. Dương Tuấn Mẫn trình bày Dịch Cân Kinh và Tẩy Tủy Kinh — hai môn khí công tương truyền từ Đạt Ma: lịch sử và các bài tựa cổ, khác biệt giữa khí công Phật gia và Đạo gia, lý thuyết Khảm–Ly, rồi lý thuyết và lộ trình luyện Dịch Cân Kinh (xoa bóp, đập, Tiểu và Đại Chu Thiên, thời khóa biểu ba năm) và Tẩy Tủy Kinh (tám mạch, từ luyện tinh hóa khí đến phấn toái hư không). Sách khép lại bằng phần hỏi đáp, kết luận, phụ lục phương thang thảo dược và bảng thuật ngữ Hán–Việt.\nĐây là bản dịch tiếng Việt của TaichiNOW từ ấn bản tiếng Anh. Bản dịch không kèm hình nên các chỗ ghi \"(Hình …)\" không có hình đi kèm; một số đoạn, nhất là phần Tư Liệu ở chương 8 và vài mục thuật ngữ, bị cắt ngang chỉ còn dấu ba chấm; phụ lục không chép thành phần vị thuốc. Nhãn \"Chương 1–9\" và \"Phụ Lục A\" do người chuyển đổi đặt."
+        },
+        {
+          "id": "tieu-chu-thien",
+          "title": "Khí Công Thiền Định — Tiểu Chu Thiên",
+          "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+          "dir": "tieu-chu-thien",
+          "rev": 1,
+          "desc": "Sách khí công thiền định của TS. Dương Tuấn Mẫn về Tiểu Chu Thiên — dẫn Khí vòng qua Nhâm mạch và Đốc mạch. Phần đầu ôn lại khái niệm khí công, cơ sở lý thuyết, Tứ Luyện và Ngũ Điều (điều thân, tức, tâm, khí, thần); phần sau trình bày cội rễ lý thuyết của Tiểu Chu Thiên, Thai Tức, những điểm cần lưu ý khi thiền, rồi cách thực hành từng bước, thu công và dùng thiền để chữa bệnh. Sách khép lại bằng một chương câu hỏi bỏ ngỏ, phần kết luận và bảng thuật ngữ Hán ngữ.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh, không kèm hình: chỗ chỉ dẫn hình và chú thích hình còn nguyên nhưng hình thì không có; vài hình và bảng được người dịch dựng lại thành bảng chữ, ở đây trình bày thành dòng. Mục 3-1 trong bản nguồn mở đầu giữa câu — phần đầu mục bị thiếu ngay từ bản nguồn. Bảng nhãn các huyệt ở tai (Hình 8-33) đã được bỏ. Các chương dài được chia theo mục của sách."
+        },
+        {
+          "id": "thai-tuc",
+          "title": "Khí Công Thiền Định — Thai Tức",
+          "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+          "dir": "thai-tuc",
+          "rev": 1,
+          "desc": "Sách khí công thiền định của TS. Dương Tuấn Mẫn về Thai Tức — phép thở như thai nhi, đưa Thần và Khí về Chân Hạ Đan Điền, gốc rễ của mọi khí công Nội Đan. Chương 1–2 trình bày khái niệm khí công tổng quát và nền tảng lý thuyết của Thai Tức; chương 3, phần dài nhất, dịch và bình giải các văn bản cổ Đạo gia, Phật gia về Thai Tức, điều tức, điều tâm, điều thần; chương 4 tóm lược các điểm trọng yếu rút từ những văn bản ấy; chương 5 hướng dẫn chuẩn bị, thực hành và hồi phục sau nhập định. Cuối sách là kết luận và bảng thuật ngữ Hán ngữ.\nBản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh (người dịch ghi là làm từ một bản quét có nhận dạng ký tự), không kèm hình: chỗ chỉ dẫn hình còn nguyên nhưng hình thì không có; vài bảng được trình bày thành dòng. Chương 3 được bản nguồn chia làm ba phần; phần thứ ba bắt đầu giữa câu — một đoạn bình chú bị thiếu ngay từ bản nguồn. Chín mục tài liệu tham khảo mà bản nguồn chỉ ghi \"không đọc được\" đã được bỏ. Các chương dài được chia theo mục của sách."
+        },
+        {
+          "id": "dai-chu-thien",
+          "title": "Khí Công Đại Chu Thiên (bản tóm lược)",
+          "author": "Dương Tuấn Mẫn (Yang Jwing-Ming)",
+          "dir": "dai-chu-thien",
+          "rev": 1,
+          "desc": "Bản tóm lược từng chương cuốn Khí Công Đại Chu Thiên của TS. Dương Tuấn Mẫn, không phải bản dịch toàn văn. Đi từ khái niệm khí công tổng quát và sự phân biệt Tiểu, Đại Chu Thiên, qua các pháp Dịch Cân Kinh Đại Chu Thiên (luyện thân, sức bền, miễn dịch), cơ sở khoa học của Tẩy Tủy, Tẩy Tủy Tiểu Chu Thiên và Đại Chu Thiên tâm linh, tới chương ứng dụng kết hợp hai pháp và bảng thuật ngữ.\nBản nguồn của TaichiNOW do người biên soạn viết lại cô đọng, có chỗ thuật lời tác giả ở ngôi thứ ba và còn sót vài chữ tiếng Anh; không kèm hình, chỗ chỉ dẫn hình còn nguyên."
+        },
+        {
+          "id": "boi-duong-chan-khi",
+          "title": "Bồi Dưỡng Chân Khí",
+          "author": "Trần Củng · Stuart Alve Olson",
+          "dir": "boi-duong-chan-khi",
+          "rev": 1,
+          "desc": "Giáo trình nội công Thái Cực Quyền rút từ sách của Trần Củng (thập niên 1930), do Stuart Alve Olson dịch và bình giải: thuật dưỡng sinh, quan hệ giữa ý và khí, phép thở nội công với hai âm hanh – hạ, tĩnh tọa và các vòng vận khí Tiểu, Đại Chu Thiên, rồi 21 thức Thái Cực Khí Công (mỗi thức một chương, kèm ảnh) và các bài tập bổ trợ: kéo dài chân khí, trạm trang, Ch'uan Tzu, Thái Thôi. Mỗi chương có phần chú thích thuật ngữ; sách dừng ở phần giới thiệu dịch giả.\nĐây là bản dịch tiếng Việt của TaichiNOW từ bản tiếng Anh Cultivating the Ch'i (1993). Đã bỏ trang bản quyền, mục lục và bảng tra cứu theo số trang, các trang quảng cáo sách cuối sách, cùng những ô \"Ý chính cần nhớ\" do TaichiNOW thêm vào. Các bảng được chuyển thành từng dòng; hình nằm giữa các bước động tác được dời xuống sau danh sách bước."
+        },
+        {
+          "id": "ngu-cam-hi",
+          "title": "Ngũ Cầm Hí",
+          "author": "Ji Hong Tai Chi & Qi Gong",
+          "dir": "ngu-cam-hi",
+          "rev": 1,
+          "desc": "Bản dịch tờ hướng dẫn ba trang Five Animals Qi Gong của Ji Hong Tai Chi & Qi Gong: giới thiệu Ngũ Cầm Hí tương truyền từ Hoa Đà, bảng đối chiếu năm con vật với ngũ hành và tạng phủ, rồi với mỗi con vật hổ, hươu, gấu, khỉ, chim là hai động tác kèm các điểm yếu lĩnh và một ảnh thị phạm bàn tay; cuối sách là ba chú thích về kinh Đốc Mạch, Nhâm Mạch và kinh Phế.\nĐây là bản dịch tiếng Việt của TaichiNOW từ nguyên bản tiếng Anh. Tờ hướng dẫn chỉ ghi điểm yếu lĩnh, không tả trình tự từng động tác. Các câu tóm tắt TaichiNOW chèn dưới mỗi tiêu đề và lời cảnh báo y khoa của trang web đã được bỏ."
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "id": "thien",
+      "title": "Thiền",
+      "items": [
+        {
+          "id": "mat-ho-tinh-lang",
+          "title": "Mặt Hồ Tĩnh Lặng",
+          "author": "Ajahn Chah — Khánh Hỷ dịch",
+          "dir": "mat-ho-tinh-lang",
+          "rev": 1,
+          "desc": "Những lời dạy về thiền minh sát của thiền sư Ajahn Chah, vị sơn tăng ở thiền viện Wat Pah Pong trong rừng Đông Bắc Thái Lan, do Jack Kornfield và Paul Breiter tuyển chọn (A Still Forest Pool). Sau lời giới thiệu về truyền thống tu rừng là hơn bảy mươi đoạn ngắn — Trung Đạo, giới, định, tuệ, chánh niệm, thiền hành, đời sống nhà sư, những mẩu chuyện với học trò — và sách khép lại bằng buổi vấn đạo dài của một thiền sinh Tây phương với Ajahn Chah.\nBản điện tử chép từ thuvienhoasen.org; trang ghi công làm ebook và mục lục đã bỏ. Các đoạn ngắn liền nhau được gom thành chương khoảng hai nghìn chữ, tên từng đoạn giữ làm tiêu đề nhỏ; riêng buổi vấn đạo được chia làm ba phần ở chỗ chuyển câu hỏi. Chính văn giữ nguyên chính tả của bản dịch, kể cả lối bỏ dấu cũ (nuí, muĩ, khóai)."
+        },
+        {
+          "id": "thien-ngay-bay-gio",
+          "title": "Thiền Ngay Bây Giờ",
+          "author": "S.N. Goenka — Pháp Thông dịch",
+          "dir": "thien-ngay-bay-gio",
+          "rev": 1,
+          "desc": "Các bài nói chuyện và bài viết ngắn của thiền sư S.N. Goenka về thiền Vipassanā: thông điệp tại Hội nghị Thượng đỉnh Hòa bình Thế giới năm 2000, ba bài nói tại Diễn đàn Kinh tế Thế giới ở Davos, các bài giảng về nghiệp, duyên sanh và con đường ra khỏi khổ, xen giữa là những mẩu chuyện ngụ ngôn, rồi một cuộc phỏng vấn với tạp chí Buddhadharma. Phần phụ lục giới thiệu kỹ thuật thiền, giới luật của khóa thiền mười ngày và thời khóa biểu.\nBản nguồn là PDF của bản in (NXB Văn Hóa Sài Gòn); bìa và lời kính dâng giữ ở chương đầu, dòng tiêu đề lặp ở đầu mỗi trang đã bỏ. Chú thích cuối trang được dời về cuối bài có chỗ dẫn. Thơ Pháp Cú, chuỗi duyên sanh và thời khóa biểu bị dồn dòng khi chuyển từ PDF, đã dựng lại theo dòng của bản in. Bìa và đầu trang bản in ghi tên tác giả là “G.N. Goenka”; một vài lỗi đánh máy của bản in được giữ nguyên, như bài về vụ khủng bố ngày 11 tháng 9 ghi “năm 2011”."
+        },
+        {
+          "id": "101-cau-chuyen-thien",
+          "title": "101 Câu Chuyện Thiền",
+          "author": "Paul Reps & Nyogen Senzaki",
+          "dir": "101-cau-chuyen-thien",
+          "rev": 1,
+          "desc": "Một trăm lẻ một mẩu chuyện Thiền ngắn — phần mở đầu của tuyển tập Zen Flesh, Zen Bones (Paul Reps, 1957) — kể về các thiền sư Trung Hoa và Nhật Bản cùng học trò, khách viếng và kẻ trộm của họ. Sách đi trọn 101 truyện, từ “Tách Trà” đến “Thiền Của Đức Phật”; cứ mười truyện gom thành một chương.\nBản dịch tiếng Việt chép từ trang TaichiNOW, không ghi tên người dịch; chỉ giữ phần chữ Việt, bỏ bản gốc tiếng Anh đi kèm và phần giới thiệu, bản quyền của trang. Một số tên Hán-Việt của thiền sư do người dịch đặt và có thể khác tên quen dùng; tên âm Nhật kèm trong ngoặc ở lần đầu xuất hiện. Bản dịch gộp nhiều lời thoại vào chung một đoạn — giữ nguyên như bản nguồn."
+        },
+        {
+          "id": "vo-mon-quan",
+          "title": "Vô Môn Quan",
+          "author": "Vô Môn (Mumon)",
+          "dir": "vo-mon-quan",
+          "rev": 1,
+          "desc": "Bốn mươi tám công án do thiền sư Vô Môn (Mumon, 1183–1260) tuyển chọn, mỗi công án gồm ba phần: câu chuyện, lời bình và bài kệ — từ “Con Chó Của Triệu Châu” đến “Một Con Đường Của Kiêm Phương” — cộng thêm lời thêm của cư sĩ An Ban ở cuối. Bản tiếng Việt dịch từ bản Anh ngữ của Nyogen Senzaki và Paul Reps (1934); cứ mười công án gom thành một chương.\nBản dịch chép từ trang TaichiNOW, không ghi tên người dịch; chỉ giữ phần chữ Việt, bỏ bản gốc tiếng Anh và phần giới thiệu của trang. Nhiều tên thiền sư được phiên ngược từ âm Nhật nên khác tên Hán-Việt quen dùng — chính Mumon được gọi là “Mục Môn” thay vì Vô Môn, Gutei là “Cụ Đề” thay vì Câu Chi; tên âm Nhật trong ngoặc giúp đối chiếu. Công án 33 không có bài kệ riêng, đúng như bản Anh."
+        }
+      ]
     }
   ]
 }

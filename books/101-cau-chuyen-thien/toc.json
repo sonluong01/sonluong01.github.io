@@ -1,0 +1,44 @@
+{
+  "chapters": [
+    {
+      "title": "Truyện 1–10",
+      "file": "001.html"
+    },
+    {
+      "title": "Truyện 11–20",
+      "file": "002.html"
+    },
+    {
+      "title": "Truyện 21–30",
+      "file": "003.html"
+    },
+    {
+      "title": "Truyện 31–40",
+      "file": "004.html"
+    },
+    {
+      "title": "Truyện 41–50",
+      "file": "005.html"
+    },
+    {
+      "title": "Truyện 51–60",
+      "file": "006.html"
+    },
+    {
+      "title": "Truyện 61–70",
+      "file": "007.html"
+    },
+    {
+      "title": "Truyện 71–80",
+      "file": "008.html"
+    },
+    {
+      "title": "Truyện 81–90",
+      "file": "009.html"
+    },
+    {
+      "title": "Truyện 91–101",
+      "file": "010.html"
+    }
+  ]
+}
