@@ -19,3 +19,6 @@ work/
 # Bytecode của script chuyển đổi
 __pycache__/
 *.py[cod]
+
+# Trạng thái của oh-my-claudecode, sinh ra ở mọi thư mục làm việc.
+.omc/
