@@ -3,8 +3,15 @@
 Offline HTML book reader (PWA). Vanilla JS, no build step — see [CLAUDE.md](CLAUDE.md) for structure and conventions.
 
 ```bash
-python3 -m http.server 8000     # then open http://localhost:8000
+python3 -m http.server 8000 --bind 127.0.0.1     # http://127.0.0.1:8000
 ```
+
+## Đọc trên web và Android
+
+- Vào **Khám Phá** để chọn sách. **Tủ Sách** có lịch sử và dấu trang theo chương. **Xếp Hạng** sắp xếp sách theo số chương đã đọc.
+- Bánh răng mở cài đặt chung. Trong chương, chạm giữa màn hình để mở bảng điều khiển hoặc bấm tên chương để xem mục lục. Khi lật trang, vuốt ngang, chạm hai bên hoặc dùng phím mũi tên. Khi cuộn dọc, kéo thêm ở cuối chương để sang chương sau.
+- Trình đọc ưu tiên Avenir Next nếu máy có sẵn, dùng Nunito nhúng trong web khi cần. Nút Nghe cần trình duyệt hỗ trợ giọng tiếng Việt ngoại tuyến.
+- Đăng nhập ở **Tài Khoản** để đồng bộ tiến độ với [bản Android Kotlin](kotlin/README.md). Dấu trang và tùy chỉnh hiển thị lưu riêng trên từng máy.
 
 ## Book sources
 

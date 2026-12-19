@@ -1,11 +1,11 @@
 /* Tủ sách — offline app-shell cache */
-const CACHE = 'reader-v14';
+const CACHE = 'reader-v18';
 // Vỏ app + catalog. Chương sách (books/<dir>/*.html?v=rev) được cache lazily khi
 // tải lần đầu (xem fetch handler); rev mới = URL mới nên không cần bump CACHE.
 // API Supabase là cross-origin nên fetch handler bỏ qua: đồng bộ không bao giờ ăn
 // bản cache cũ, mất mạng thì nó lỗi sạch sẽ rồi thử lại ở lần lưu tiến độ sau.
 const ASSETS = [
-  './', 'index.html', 'style.css', 'app.js', 'config.js', 'sync.js', 'manifest.json',
+  './', 'index.html', 'style.css', 'reader-ui.js', 'icons/icon.svg', 'app.js', 'config.js', 'sync.js', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/maskable-512.png',
   'books/library.json'
 ];
@@ -42,7 +42,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;                // leave cross-origin alone
 
   // catalog: network-first, nếu không sách mới thêm trên server sẽ không bao giờ hiện
-  if (url.pathname.endsWith('/library.json')) {
+  if (req.cache === 'reload' || url.pathname.endsWith('/library.json')) {
     e.respondWith(fetch(req).then(res => save(req, res)).catch(() => caches.match(req)));
     return;
   }

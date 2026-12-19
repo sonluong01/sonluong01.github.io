@@ -22,3 +22,13 @@ __pycache__/
 
 # Trạng thái của oh-my-claudecode, sinh ra ở mọi thư mục làm việc.
 .omc/
+
+# Reference APKs
+/NovelFever-1.4.4/
+
+# Local Supabase environment
+.env
+.env.*
+!.env.example
+/supabase/.temp/
+/supabase/.branches/

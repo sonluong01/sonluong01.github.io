@@ -1,23 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#12332e"/>
-      <stop offset="1" stop-color="#2f6f63"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <!-- open book -->
-  <g fill="none" stroke="#efe8d8" stroke-width="20" stroke-linjoin="round" stroke-linecap="round">
-    <path d="M256 150 C 216 122, 168 118, 126 132 L 126 356 C 168 342, 216 346, 256 374"
-          fill="#efe8d8" fill-opacity="0.10"/>
-    <path d="M256 150 C 296 122, 344 118, 386 132 L 386 356 C 344 342, 296 346, 256 374"
-          fill="#efe8d8" fill-opacity="0.10"/>
-    <line x1="256" y1="150" x2="256" y2="374"/>
-    <path d="M150 176 C 178 168, 214 170, 240 182" stroke-width="12" stroke-opacity=".8"/>
-    <path d="M150 220 C 178 212, 214 214, 240 226" stroke-width="12" stroke-opacity=".8"/>
-    <path d="M150 264 C 178 256, 214 258, 240 270" stroke-width="12" stroke-opacity=".8"/>
-    <path d="M362 176 C 334 168, 298 170, 272 182" stroke-width="12" stroke-opacity=".8"/>
-    <path d="M362 220 C 334 212, 298 214, 272 226" stroke-width="12" stroke-opacity=".8"/>
-    <path d="M362 264 C 334 256, 298 258, 272 270" stroke-width="12" stroke-opacity=".8"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="18 18 72 72">
+  <defs><linearGradient id="bg" x1="0.16" y1="0" x2="0.78" y2="1">
+    <stop stop-color="#204D71"/><stop offset="1" stop-color="#08172F"/>
+  </linearGradient></defs>
+  <rect x="18" y="18" width="72" height="72" rx="19" fill="url(#bg)"/>
+  <path fill="#FFCC65" d="M64,39A10,10 0,1 1,44 39A10,10 0,1 1,64 39Z"/>
+  <path fill="#477DA0" d="M32,48L42,37Q43,36 44,37L51,44L60,36Q61,35 62,36L75,48L54,55Z"/>
+  <path fill="#A1CADA" d="M37,42L42,37Q43,36 44,37L48,41L44,40L42,42L41,40Z M55,40.5L60,36Q61,35 62,36L68,42L62,39.5L60,41L59,39Z"/>
+  <path fill="#173956" d="M32,50L41,45L46,48L55,41L66,50L72,46L76,50L54,55Z"/>
+  <path fill="#F7B84D" d="M26,52Q27,51 29,52L54,63L79,52Q81,51 82,52V69Q82,71 80,71C68,71 63,73 56,77Q54,78 52,77C45,73 40,71 28,71Q26,71 26,69Z"/>
+  <path fill="#10213B" d="M28,54Q28,51 31,51C39,51 47,54 54,57C61,54 69,51 77,51Q80,51 80,54V68C68,68 60,70 54,75C48,70 40,68 28,68Z"/>
+  <path fill="#FFF5D9" d="M31,48Q31,46 33,46.3C41,47 47,50 52.5,54.5V70C46,65.8 40,64.5 32.5,64Q31,64 31,62.5Z"/>
+  <path fill="#FFFEF4" d="M77,48Q77,46 75,46.3C67,47 61,50 55.5,54.5V70C62,65.8 68,64.5 75.5,64Q77,64 77,62.5Z"/>
 </svg>

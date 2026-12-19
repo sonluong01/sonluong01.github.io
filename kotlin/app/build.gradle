@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application' version '9.3.1'
+    id 'org.jetbrains.kotlin.android' version '2.4.20'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.4.20'
+}
+android {
+    namespace 'vn.tusach.reader'
+    compileSdk 36
+    defaultConfig {
+        minSdk 26
+        targetSdk 36
+        versionCode 3
+        versionName '1.1.1'
+    }
+    buildFeatures { compose true }
+    buildTypes { release { signingConfig = signingConfigs.debug } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('shelf').get().asFile
+    sourceSets.main.res.srcDir layout.buildDirectory.dir('art').get().asFile
+}
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+tasks.register('shelf', Sync) {
+    from('../../books') { include '**/toc.json', '**/*.html', 'library.json' }
+    from('../../config.js') { include 'config.js' }
+    into layout.buildDirectory.dir('shelf')
+}
+tasks.register('art', Sync) {
+    def apk = file(System.getenv('READER_FONT_APK') ?: '../../NovelFever-1.4.4/base.apk')
+    if (apk.exists()) {
+        from(zipTree(apk)) {
+            include 'assets/flutter_assets/fonts/AvenirNext/*.ttf'
+            eachFile { f -> f.path = 'font/' + f.name.split('-')[1].toLowerCase() + '.ttf' }
+            includeEmptyDirs = false
+        }
+    }
+    into layout.buildDirectory.dir('art')
+}
+preBuild.dependsOn 'shelf', 'art'
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    implementation platform('androidx.compose:compose-bom:2025.10.01')
+    implementation 'androidx.activity:activity-compose:1.11.0'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended:1.7.8'
+    implementation 'org.jsoup:jsoup:1.18.3'
+}

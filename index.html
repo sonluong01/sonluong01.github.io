@@ -8,7 +8,8 @@
      Script bên dưới đổi ngay thành "only light"/"only dark" — xem chú thích ở đó. -->
 <meta name="color-scheme" content="light dark" id="meta-cs">
 <meta name="theme-color" content="#dddbd1" id="meta-theme">
-<title>Tủ sách</title>
+<title>Tủ Sách</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <script>
 /* apply saved theme before paint (no flash) */
 (function(){
@@ -20,6 +21,7 @@
      vẫn tự đảo màu trang khi app đang ở nền sáng. Từ khoá "only" mới là lệnh cấm
      trình duyệt tự làm tối. Phải chốt đúng một chế độ, nên tính sẵn ở đây thay vì
      để mặc định. applyTheme() trong app.js giữ hai thẻ này khớp về sau. */
+  if(!s) d.setAttribute('data-theme', t='dark');
   var dark = t ? t==='dark' : matchMedia('(prefers-color-scheme:dark)').matches;
   document.getElementById('meta-cs').content = dark ? 'only dark' : 'only light';
   document.getElementById('meta-theme').content = dark ? '#272729' : '#dddbd1';
@@ -38,7 +40,7 @@
 <!-- ===== Library ===== -->
 <section id="view-library" class="view">
   <header class="lib-top">
-    <h1 id="libTitle">Tủ sách</h1>
+    <img src="icons/icon.svg" width="34" height="34" alt=""><h1 id="libTitle">Tủ Sách</h1>
     <div class="lib-actions">
       <button id="btnSearch" class="iconbtn" title="Tìm sách" aria-label="Tìm sách">🔍</button>
       <button id="cloudBtn" class="iconbtn" title="Tài khoản &amp; đồng bộ" aria-label="Tài khoản và đồng bộ">☁</button>
@@ -52,8 +54,14 @@
   </div>
   <div id="tabs" class="tabs">
     <button data-tab="history" class="on">Lịch sử</button>
-    <button data-tab="browse">Tủ sách</button>
+    <button data-tab="marks">Đánh dấu</button>
   </div>
+  <nav id="dock" aria-label="Điều hướng">
+    <button data-tab="history" data-symbol="shelf">Tủ Sách</button>
+    <button data-tab="browse" data-symbol="compass">Khám Phá</button>
+    <button data-tab="rank" data-symbol="star">Xếp Hạng</button>
+    <button data-tab="account" data-symbol="user">Tài Khoản</button>
+  </nav>
   <p id="searchNote" class="search-note" hidden></p>
   <nav id="crumb" class="crumb" hidden></nav>
   <div id="bookList" class="book-list"></div>
@@ -63,7 +71,7 @@
 <!-- ===== Trang sách (giới thiệu + mục lục), đứng giữa thư viện và trình đọc ===== -->
 <section id="view-detail" class="view" hidden>
   <div class="d-hero">
-    <div id="dHeroBg" class="d-hero-bg"></div>
+
     <button id="dBack" class="d-back" title="Về tủ sách" aria-label="Về tủ sách">‹</button>
     <div class="d-hero-in">
       <div id="dCover" class="d-cover"></div>
@@ -72,17 +80,19 @@
         <h2 id="dTitle"></h2>
         <div id="dAuthor" class="d-author" hidden></div>
         <div class="d-cta">
-          <button id="dRead" class="d-primary">Đọc truyện</button>
+          <button id="dRead" class="d-primary">Đọc sách</button>
+          <button id="dMark" class="d-more" aria-label="Đánh dấu chương"></button>
           <button id="dMenu" class="d-more" title="Tuỳ chọn" aria-label="Tuỳ chọn">⋮</button>
         </div>
       </div>
     </div>
   </div>
-  <div id="dStats" class="d-stats"></div>
+
   <div id="dTabs" class="d-tabs">
     <button data-dtab="intro" class="on">Giới thiệu</button>
     <button data-dtab="toc">Danh sách chương</button>
   </div>
+  <div id="dStats" class="d-stats"></div>
   <div id="dIntro" class="d-panel"></div>
   <ul id="dChapters" class="d-chapters" hidden></ul>
   <div id="dBottom" class="d-bottom">
@@ -97,13 +107,15 @@
 <section id="view-reader" class="view" hidden>
   <header id="rtop">
     <button id="rBack" class="ricon" title="Về tủ sách" aria-label="Về tủ sách">‹</button>
-    <span id="rTitle"></span>
+    <button id="rTitle" title="Danh sách chương"></button>
     <span id="rPct">0%</span>
-    <button id="rMenu" class="ricon" title="Mục lục" aria-label="Mục lục">⚙</button>
-    <div id="topbar-progress"><i></i></div>
+    <button id="rMenu" class="ricon" title="Cài đặt" aria-label="Cài đặt">⚙</button>
+
   </header>
   <main id="content">
+    <div id="pages" class="page-window">
     <div class="prose" id="prose"></div>
+    </div><div class="page-number" id="pageNumber" hidden></div>
     <nav class="chapnav">
       <button id="prevCh">‹ Chương trước</button>
       <button id="nextCh">Chương sau ›</button>
@@ -112,21 +124,51 @@
 </section>
 
 <!-- ===== Bottom sheet (reader controls + chapters) ===== -->
-<div id="hint" hidden>Chạm để mở mục lục · kéo quá cuối trang để sang chương</div>
+<div id="hint" hidden>Chạm giữa trang để mở bảng điều khiển</div>
 <div id="edge" class="edge" hidden></div>
 <div id="overlay"></div>
 <nav id="sheet" aria-label="Điều khiển đọc">
-  <div class="grab"></div>
-  <div class="sheet-head"><span id="sheetTitle">Mục lục</span><span id="sheetPct">0%</span></div>
-  <div id="sheetBar"><i></i></div>
-  <div class="actions">
-    <button data-act="library"><span class="ic">≡</span><span>Tủ sách</span></button>
-    <button data-act="theme"><span class="ic" id="themeIc">🌙</span><span>Sáng/Tối</span></button>
-    <button data-act="fsdown"><span class="ic">A−</span><span>Nhỏ</span></button>
-    <button data-act="fsup"><span class="ic">A＋</span><span>To</span></button>
-    <button data-act="reset"><span class="ic">🗑</span><span>Đọc lại</span></button>
+  <div class="sheet-tabs">
+    <button data-panel="info">Thông tin</button><button data-panel="options">Cài đặt</button>
+    <button data-panel="close" aria-label="Đóng" data-symbol="down"></button>
   </div>
-  <ul id="chapterList"></ul>
+  <div id="info" class="sheet-body">
+    <div class="controls">
+      <output id="counter" for="jump"></output>
+      <div class="jump"><button data-act="prev" aria-label="Chương trước">◀</button>
+        <input id="jump" type="range" min="1" aria-label="Chọn chương">
+        <button data-act="next" aria-label="Chương sau">▶</button></div>
+      <div class="tools">
+        <button data-panel="chapters" data-symbol="list">D.S Chương</button>
+        <button data-act="auto" data-symbol="auto">Tự động</button>
+        <button data-act="mark" data-symbol="mark">Đánh dấu</button>
+        <button data-act="listen" data-symbol="audio">Nghe</button>
+      </div>
+    </div>
+    <button data-act="reload" data-symbol="refresh">Tải lại nội dung</button>
+    <button data-act="theme" data-symbol="moon">Sáng/Tối</button>
+    <button data-act="detail" data-symbol="book">Thông tin sách</button>
+    <button data-act="library" data-symbol="shelf">Tủ sách</button>
+    <button data-act="reset" data-symbol="reset">Đọc lại từ đầu</button>
+  </div>
+  <div id="options" class="sheet-body" hidden>
+    <p id="preview">Nắng sớm xuyên qua tán lá, trải một màu vàng dịu lên trang sách.</p>
+    <strong>Chế độ đọc</strong>
+    <div class="modes"><button data-mode="pages">Lật trang</button><button data-mode="scroll">Cuộn dọc</button></div>
+    <label for="size">Cỡ chữ <output id="sizeValue"></output></label>
+    <input id="size" type="range" min="14" max="40">
+    <strong>Màu nền</strong><div id="papers"></div>
+    <label for="font">Font chữ</label><select id="font">
+      <option value="reader">Avenir Next / Nunito</option><option value="system">Hệ thống</option>
+      <option value="serif">Có chân</option><option value="mono">Đơn cách</option>
+    </select>
+    <label for="spacing">Giãn dòng <output id="spacingValue"></output></label>
+    <input id="spacing" type="range" min="120" max="220" step="1">
+    <div id="libraryOptions"><button data-act="theme" data-symbol="moon">Giao diện sáng/tối</button>
+      <button data-act="refresh" data-symbol="refresh">Cập nhật thư viện</button>
+      <button data-act="clear" data-symbol="reset">Xóa toàn bộ lịch sử đọc</button></div>
+  </div>
+  <ul id="chapterList" hidden></ul>
 </nav>
 
 <!-- ===== Menu chung (⋮ của sách, ⚙ cài đặt) ===== -->
@@ -179,6 +221,7 @@
   </div>
 </div>
 
+<script src="reader-ui.js"></script>
 <script src="app.js"></script>
 <script src="config.js"></script>
 <script src="sync.js"></script>

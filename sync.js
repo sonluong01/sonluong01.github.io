@@ -6,7 +6,7 @@
    một thẻ <script> ngoài origin sẽ hỏng ngay khi mất mạng.)
 
    Nạp *sau* app.js nên dùng chung được các biến top-level của nó:
-   LS, progress, saveProgress, mergeProgress, syncRepaint, toast.
+   LS, progress, deleted, saveProgress, mergeProgress, syncRepaint, toast.
    localStorage vẫn là nguồn sự thật lúc offline; mỗi lần lưu tiến độ chỉ hẹn
    một lần đẩy, còn đăng nhập / mở app thì kéo về + trộn trước rồi mới đẩy.
    =================================================================== */
@@ -23,12 +23,12 @@
 
   /* ---------- phiên đăng nhập ---------- */
   /* sess = { access_token, refresh_token, expires_at, user:{id,email} } */
-  let sess = LS.get('reader-cloud', null);
-  const saveSess = () => sess ? LS.set('reader-cloud', sess) : localStorage.removeItem('reader-cloud');
+  const sessionKey = 'reader-cloud:' + API;
+  let sess = LS.get(sessionKey, null);
+  const saveSess = () => sess ? LS.set(sessionKey, sess) : localStorage.removeItem(sessionKey);
 
   let state = !configured ? 'off' : (sess ? 'idle' : 'out');
   let note = '';                       // dòng chữ phụ dưới modal
-  let pulled = false;                  // đã kéo về lần nào trong phiên chạy này chưa
   let lastSync = 0;
 
   const LABEL = {
@@ -106,7 +106,7 @@
     try { j = await body(r); }
     catch (e) {
       // refresh token chết (đổi mật khẩu, quá hạn) → coi như đăng xuất, đừng thử lại mãi
-      if (type === 'refresh_token') { sess = null; saveSess(); pulled = false; setState('out'); paintModal(); }
+      if (type === 'refresh_token') { sess = null; saveSess(); setState('out'); paintModal(); }
       throw e;
     }
     sess = { access_token: j.access_token, refresh_token: j.refresh_token,
@@ -133,7 +133,9 @@
 
   /* ---------- kéo về + trộn ---------- */
   async function pull(){
-    const rows = await rest(PATH + '?select=' + COLS) || [];
+    const user = sess.user.id;
+    const rows = await rest(PATH + '?select=' + COLS + '&user_id=eq.' + user);
+    if (sess?.user.id !== user || !Array.isArray(rows)) throw new Error('Không tải được tiến độ.');
     const remote = {};
     for (const r of rows) remote[r.book_id] = {
       i: r.chapter | 0,
@@ -143,18 +145,21 @@
       updatedAt: Date.parse(r.updated_at) || 0,
     };
     quiet = true;                       // mergeProgress gọi saveProgress → đừng hẹn đẩy chồng lên
-    const changed = mergeProgress(remote);
-    quiet = false;
+    let changed;
+    try { changed = mergeProgress(remote); } finally { quiet = false; }
     if (changed) syncRepaint();
-    pulled = true;
+    return remote;
   }
 
   /* ---------- đẩy lên ---------- */
-  /* PostgREST: `in.("a","b")` — bọc nháy kép để id có dấu/khoảng trắng không vỡ */
-  const q = v => encodeURIComponent('"' + String(v).replace(/(["\\])/g, '\\$1') + '"');
-
-  async function push(){
-    const rows = Object.keys(progress).map(id => {
+  async function push(remote){
+    const user = sess.user.id;
+    const rows = Object.keys(progress).filter(id => {
+      const local = progress[id], server = remote[id];
+      return !server || local.updatedAt !== server.updatedAt || local.i !== server.i ||
+        Math.abs(local.ratio - server.ratio) > 1e-6 || (local.resetAt || 0) !== server.resetAt ||
+        JSON.stringify(local.read || []) !== JSON.stringify(server.read);
+    }).map(id => {
       const p = progress[id];
       return { user_id: sess.user.id, book_id: id, chapter: p.i | 0, ratio: +(p.ratio || 0),
                read_chapters: p.read || [],
@@ -164,15 +169,16 @@
     if (rows.length) await rest(PATH, { method: 'POST', body: JSON.stringify(rows),
       headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
 
-    // Xoá trên server những cuốn đã bị xoá khỏi lịch sử ở máy này.
-    // Chỉ làm sau khi đã kéo về ít nhất một lần, nếu không máy mới cài sẽ
-    // quét sạch lịch sử của các máy kia.
-    if (!pulled) return;
-    const remote = await rest(PATH + '?select=book_id') || [];
-    const live = new Set(Object.keys(progress));
-    const gone = remote.map(r => r.book_id).filter(id => !live.has(id));
-    if (gone.length) await rest(PATH + '?book_id=in.(' + gone.map(q).join(',') + ')',
-      { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+    // Chỉ xoá khi người dùng đã xoá ở máy này. Kiểm tra thời gian ngay
+    // tại server để giữ lần đọc mới trên điện thoại sau khi đã kéo dữ liệu.
+    for (const id of Object.keys(remote)) {
+      const at = deleted[id];
+      if (!at || progress[id] || remote[id].updatedAt > at || sess?.user.id !== user) continue;
+      const query = new URLSearchParams({
+        user_id: 'eq.' + user, book_id: 'eq.' + id, updated_at: 'lte.' + new Date(at).toISOString(),
+      });
+      await rest(PATH + '?' + query, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+    }
   }
 
   /* ---------- điều phối ---------- */
@@ -182,17 +188,17 @@
     if (!sess || quiet) return;
     if (running) { again = true; return; }
     clearTimeout(timer);
-    timer = setTimeout(() => sync(false), 4000);
+    timer = setTimeout(() => sync(), 4000);
   }
 
-  async function sync(doPull){
+  async function sync(){
     if (!sess) return;
     if (running) { again = true; return; }
     clearTimeout(timer);
     running = true; setState('syncing');
     try {
-      if (doPull) await pull();
-      await push();
+      const remote = await pull();
+      await push(remote);
       lastSync = Date.now();
       setState('ok');
     } catch (e) {
@@ -206,19 +212,18 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || !sess || running) return;
     if (Date.now() - lastSync < 60e3) return;
-    sync(true);
+    sync();
   });
 
   /* ---------- đăng nhập / đăng ký / đăng xuất ---------- */
   const creds = () => ({ email: $('#accEmail').value.trim(), password: $('#accPass').value });
 
   async function signedIn(){
-    pulled = false;
     $('#accPass').value = '';
     paintModal();
     toast('Đã đăng nhập ✓');
     closeAcc();
-    await sync(true);
+    await sync();
   }
 
   $('#accSignIn').addEventListener('click', async () => {
@@ -252,19 +257,19 @@
   $('#accSignOut').addEventListener('click', async () => {
     const t = sess?.access_token;
     sess = null; saveSess();
-    pulled = false; clearTimeout(timer);
+    clearTimeout(timer);
     setState('out'); paintModal();
     toast('Đã đăng xuất. Lịch sử đọc trên máy này vẫn còn.');
     if (t) fetch(API + '/auth/v1/logout', { method: 'POST', headers: head({ Authorization: 'Bearer ' + t }) })
       .catch(() => {});
   });
 
-  $('#accSyncNow').addEventListener('click', () => sync(true));
+  $('#accSyncNow').addEventListener('click', () => sync());
 
   window.cloud = {
     configured: true,
     schedule,
-    start(){ if (sess) sync(true); else setState('out'); },
+    start(){ if (sess) sync(); else setState('out'); },
   };
   setState(state);
 })();

@@ -59,7 +59,8 @@ const LS = {
   get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-let settings = LS.get('reader-settings', { theme: null, fontSize: 19 });
+let settings = {theme:'dark',fontSize:21,font:'reader',spacing:156,mode:'scroll',...LS.get('reader-settings',{})};
+const marks = LS.get('reader-marks',{});
 /* progress[bookId] = { i, ratio, read: [chương đã đọc], resetAt, updatedAt } */
 let progress = LS.get('reader-progress', {});
 /* Bia mộ: deleted[bookId] = lúc xoá khỏi lịch sử. Chỉ để đồng bộ biết đây là
@@ -208,11 +209,11 @@ async function ensureBook(entry){
 }
 
 /* Một chương: cache IndexedDB trước, thiếu mới ra mạng. */
-async function fetchChapter(meta, i){
+async function fetchChapter(meta, i, refresh=false){
   const hit = await getChapter(meta.id, i).catch(() => null);
-  if (hit) return hit;
+  if (hit && !refresh) return hit;
   const c = meta.toc[i];
-  const r = await fetch(BOOKS_DIR + meta.dir + '/' + c.file + '?v=' + meta.rev);
+  const r = await fetch(BOOKS_DIR + meta.dir + '/' + c.file + '?v=' + meta.rev, refresh?{cache:'reload'}:{});
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const ch = { title: c.title, html: await r.text() };
   await putChapter(meta.id, i, ch).catch(() => {});
@@ -241,50 +242,20 @@ function applyTheme(){
   if (settings.theme) document.documentElement.setAttribute('data-theme', settings.theme);
   else document.documentElement.removeAttribute('data-theme');
   const dark = effTheme() === 'dark';
-  const ic = $('#themeIc'); if (ic) ic.textContent = dark ? '☀️' : '🌙';
   // Chốt lại chế độ cho trình duyệt: "only" chặn Samsung Internet / Chrome Android
   // tự đảo màu trang khi chế độ tối của máy ngược với chế độ người đọc chọn.
   const cs = $('#meta-cs'); if (cs) cs.setAttribute('content', dark ? 'only dark' : 'only light');
   const m = $('#meta-theme'); if (m) m.setAttribute('content', getComputedStyle(document.body).backgroundColor);
 }
-function toggleTheme(){ settings.theme = effTheme() === 'dark' ? 'light' : 'dark'; saveSettings(); applyTheme(); }
-function applyFont(){ document.documentElement.style.setProperty('--fs', settings.fontSize + 'px'); }
-function setFont(delta){
-  const before = chapterRatio();
-  settings.fontSize = Math.max(15, Math.min(28, settings.fontSize + delta));
-  saveSettings(); applyFont();
-  requestAnimationFrame(() => { window.scrollTo(0, before * docMax()); updateProgress(); });
-}
-
-/* ---------- bìa ---------- */
-/* Trung tính như phần còn lại của giao diện; phân biệt các cuốn bằng sắc độ
-   chứ không bằng màu. Chữ trên bìa luôn là màu giấy sáng.
-   Sắc độ tối nhất vẫn phải sáng hơn nền tối (#272729), nếu không bìa chìm vào trang. */
-const COVERS = [['#37373c','#54545b'], ['#42424a','#63636d'], ['#4d4d57','#72727e'],
-                ['#3c3c42','#5b5b64'], ['#484851','#6a6a76'], ['#535360','#7c7c8b']];
-function coverStyle(title){ let h = 0; for (const c of title) h = (h*31 + c.charCodeAt(0)) >>> 0;
-  const [a,b] = COVERS[h % COVERS.length]; return `background:linear-gradient(150deg,${a},${b})`; }
-function initials(title){
-  const words = title.replace(/[—–-].*$/, '').trim().split(/\s+/).filter(Boolean);
-  if (words[0] && words[0].length <= 2) return words[0].toUpperCase();
-  return words.slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
-}
-
 /* ---------- tiến độ ---------- */
 const prog = id => progress[id] || null;
 const readCount = id => (prog(id)?.read || []).length;
 /* nCh chỉ biết sau lần mở đầu tiên (được cache lại) */
 let nChCache = {};
-function bookPctOf(id){
-  const p = prog(id), n = nChCache[id];
-  if (!p || !n) return 0;
-  return Math.min(100, Math.round(((p.i + (p.ratio || 0)) / n) * 100));
-}
-
 /* ---------- thư viện ---------- */
 let cwd = null;
 let query = '';           // chuỗi tìm kiếm; '' = duyệt bình thường
-let tab = 'history';      // 'history' = sách đang đọc | 'browse' = cây thư mục
+let tab = 'history';
 
 /* Tìm trên *toàn bộ* catalog, không phụ thuộc thư mục đang đứng.
    Khớp khi mọi từ khoá đều xuất hiện trong tên sách / tác giả / đường dẫn thư mục. */
@@ -311,6 +282,8 @@ async function renderLibrary(){
   const list = $('#bookList'); list.innerHTML = '';
   const empty = $('#libEmpty');
   const q = query.trim();
+  $('#libTitle').textContent=({browse:'Khám phá',rank:'Xếp hạng'})[tab] || 'Tủ Sách';
+  document.querySelectorAll('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(tab==='marks'?'history':tab)));
 
   if (q) {                                   // tìm kiếm: phủ lên cả hai tab
     $('#tabs').hidden = true; $('#crumb').hidden = true;
@@ -318,22 +291,35 @@ async function renderLibrary(){
     const note = $('#searchNote');
     note.hidden = !hits.length;
     note.textContent = hits.length + ' sách khớp “' + q + '”';
-    for (const b of hits) list.appendChild(bookRow(b, true));
+    for (const b of hits) list.appendChild(bookRow(b));
     empty.hidden = hits.length > 0;
     empty.innerHTML = 'Không tìm thấy sách nào khớp <b>' + esc(q) + '</b>.';
     return;
   }
 
   $('#searchNote').hidden = true;
-  $('#tabs').hidden = false;
+  $('#tabs').hidden = !['history','marks'].includes(tab);
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
 
+  if (tab==='marks' || tab==='rank'){
+    $('#crumb').hidden=true;
+    if(tab==='marks'){
+      for(const b of flat.filter(b=>!b.folder)) for(const i of marksFor(b.id)) list.appendChild(bookRow(b,i));
+    }else{
+      $('#searchNote').hidden=false;
+      $('#searchNote').textContent='Theo số chương bạn đã đọc';
+      for(const b of historyBooks().sort((a,b)=>readCount(b.id)-readCount(a.id))) list.appendChild(bookRow(b));
+    }
+    empty.hidden=!!list.children.length;
+    empty.textContent=tab==='marks'?'Chưa có chương nào được đánh dấu.':'Mở Khám Phá để chọn sách.';
+    return;
+  }
   if (tab === 'history') {
     $('#crumb').hidden = true;
     const books = historyBooks();
-    for (const b of books) list.appendChild(bookRow(b, true));
+    for (const b of books) list.appendChild(bookRow(b));
     empty.hidden = books.length > 0;
-    empty.innerHTML = 'Chưa đọc cuốn nào.<br>Mở tab <b>Tủ sách</b> để chọn một cuốn.';
+    empty.innerHTML = 'Chưa đọc cuốn nào.<br>Mở tab <b>Khám Phá</b> để chọn một cuốn.';
     return;
   }
 
@@ -350,10 +336,8 @@ async function renderLibrary(){
 }
 
 function setTab(t){
-  if (tab === t) return;
-  tab = t;
-  // đang đứng trong thư mục mà nhảy sang Lịch sử → trả hash về gốc, route() sẽ vẽ lại
-  if (t === 'history' && location.hash) { location.hash = ''; return; }
+  tab=t;
+  if(location.hash){location.hash='';return;}
   renderLibrary();
 }
 
@@ -391,33 +375,25 @@ function renderCrumb(){
 }
 
 /* Một hàng sách: bìa nhỏ • tên + tiến độ • nút ⋮ */
-function bookRow(b, showPath){
-  const row = el('div', 'row');
-  const pct = bookPctOf(b.id), n = nChCache[b.id], done = readCount(b.id), p = prog(b.id);
-  const started = !!p && (p.i > 0 || (p.ratio || 0) > 0.01 || (p.read || []).length > 0);
-  const status = !started ? 'Chưa đọc' : (n ? `Đã đọc ${done}/${n}` : 'Đang đọc');
-  const path = showPath ? folderPath(b) : [];
-  row.innerHTML =
-    `<div class="thumb" style="${coverStyle(b.title)}">${esc(initials(b.title))}` +
-      `<span class="cbar"><i style="width:${pct}%"></i></span></div>` +
-    `<div class="rmain">` +
-      `<h3>${esc(b.title)}</h3>` +
-      (b.author ? `<div class="rmuted">${esc(b.author)}</div>` : '') +
-      (path.length ? `<div class="rmuted">📁 ${esc(path.join(' › '))}</div>` : '') +
-      `<div class="rsub">${status}</div>` +
-    `</div>` +
-    `<button class="rmenu" aria-label="Tuỳ chọn">⋮</button>`;
-  row.addEventListener('click', e => {
-    if (e.target.closest('.rmenu')) bookMenu(b);
-    else location.hash = '#/book/' + encodeURIComponent(b.id);
-  });
+function bookRow(b,chapter){
+  const row=el('div','row'), p=prog(b.id), n=nChCache[b.id];
+  const subtitle=chapter!=null ? 'Đã đánh dấu • Chương '+(chapter+1)
+    : query ? [b.author,...folderPath(b)].filter(Boolean).join(' • ')
+    : tab==='rank' ? readCount(b.id)+' chương đã đọc'
+    : p ? 'Đã đọc '+(p.i+1)+(n?'/'+n:'') : b.author;
+  const href=chapter==null?'#/book/'+encodeURIComponent(b.id):'#/read/'+encodeURIComponent(b.id)+'/'+chapter;
+  row.innerHTML=`<a class="book-link" href="${href}"><div class="thumb">${coverArt(b)}</div>
+    <div class="rmain"><h3>${esc(b.title)}</h3><div class="rsub">${esc(subtitle)}</div></div></a>
+    <button class="rmenu" aria-label="${chapter!=null?'Bỏ đánh dấu':'Tuỳ chọn'}">${chapter!=null?symbol('mark'):'⋮'}</button>`;
+  row.querySelector('button').onclick=()=>chapter!=null?toggleMark(b.id,chapter):bookMenu(b);
   return row;
 }
 
 function folderRow(f){
-  const row = el('div', 'row folder');
+  const row = el('button', 'row folder');
+  row.type = 'button';
   row.innerHTML =
-    `<div class="thumb">📁</div>` +
+    `<div class="thumb">${symbol("folder")}</div>` +
     `<div class="rmain"><h3>${esc(f.title)}</h3>` +
       `<div class="rsub">${countBooks(f.id)} sách</div></div>` +
     `<span class="rchev">›</span>`;
@@ -444,19 +420,8 @@ function bookMenu(b){
 }
 
 /* Menu ⚙ của thư viện */
-function settingsMenu(){
-  const n = Object.keys(progress).length;
-  showMenu('Cài đặt', [
-    { label: effTheme() === 'dark' ? '☀️ Giao diện sáng' : '🌙 Giao diện tối', run: toggleTheme },
-    { label: '↻ Tải lại danh sách', run: async () => {
-      await loadCatalog(); renderLibrary();
-      toast(catalogError ? 'Không tải được danh sách.' : 'Đã cập nhật danh sách sách.');
-    } },
-    { label: '🗑 Xoá toàn bộ lịch sử đọc' + (n ? ` (${n} cuốn)` : ''), danger: true, run: clearAllProgress }
-  ]);
-}
+function settingsMenu(){ openSheet('options'); }
 
-/* ---------- menu dạng bottom sheet dùng chung ---------- */
 let menuItems = [];
 function showMenu(title, items){
   menuItems = items;
@@ -517,20 +482,19 @@ function renderDetail(entry){
   const pct = n ? Math.min(100, Math.round((((p?.i || 0) + (p?.ratio || 0)) / n) * 100)) : 0;
 
   const cover = $('#dCover');
-  cover.style.cssText = coverStyle(entry.title);
-  cover.textContent = initials(entry.title);
-  $('#dHeroBg').style.cssText = coverStyle(entry.title);
+  cover.innerHTML=coverArt(entry);
+  $('#dMark').setAttribute('aria-pressed',marksFor(entry.id).includes(p?.i||0));
   $('#dTitle').textContent = entry.title;
   const au = $('#dAuthor'); au.textContent = entry.author || ''; au.hidden = !entry.author;
   const path = folderPath(entry);
-  const fo = $('#dFolder'); fo.textContent = '📁 ' + path.join(' › '); fo.hidden = !path.length;
+  const fo = $('#dFolder'); fo.textContent = path.join(' › ') || 'Tủ Sách'; fo.hidden=false;
 
   $('#dStats').innerHTML = [[n || '…', 'Chương'], [done, 'Đã đọc'], [pct + '%', 'Tiến độ']]
     .map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`).join('');
 
-  const label = !started ? 'Đọc từ đầu' : 'Đọc tiếp';
+  const label = !started ? 'Đọc sách' : 'Đọc tiếp';
   $('#dRead').textContent = label;
-  $('#dReadBtn').textContent = label;
+  $('#dReadBtn').textContent = 'Đọc';
   $('#dBotTitle').textContent = entry.title;
   $('#dBotSub').textContent = !started ? (n ? n + ' chương' : '')
     : (meta ? chapterLabel(meta.toc, Math.min(p.i, meta.nCh - 1)) : 'Đang đọc');
@@ -574,16 +538,21 @@ let currentView = 'library';
 const prose = () => $('#prose');
 const docMax = () => Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 const scrollable = () => document.documentElement.scrollHeight - window.innerHeight > 40;
-const chapterRatio = () => Math.min(1, Math.max(0, window.scrollY / docMax()));
-function bookPct(){ return Math.min(100, Math.round(((R.i + chapterRatio()) / (R.meta?.nCh || 1)) * 100)); }
+const chapterRatio = () => isPaged() ? pageIndex()/Math.max(1,lastPage()) : Math.min(1, Math.max(0, window.scrollY / docMax()));
 
 function showView(v){
+  if(currentView==='reader'){clearTimeout(saveTimer);saveNow();stopSpeech();stopAuto();clearTimeout(shortChTimer);}
+  closeSheet(); hideHint(); resetEdge();
+  document.querySelectorAll('.old-page').forEach(node=>node.remove());
   currentView = v;
+  applyFont();
   $('#view-library').hidden = v !== 'library';
   $('#view-detail').hidden  = v !== 'detail';
   $('#view-reader').hidden  = v !== 'reader';
+  applyTheme();
   if (v !== 'detail') { detailToken++; D.id = null; D.meta = null; }
   if (v !== 'reader') {
+    openToken++;
     if (cancelRestore) cancelRestore();   // nếu không, timer cuộn sẽ kéo cả trang thư viện
     R.id = null; R.meta = null;
     closeSheet();
@@ -601,8 +570,8 @@ async function openBook(id, at){
   R.id = null; R.meta = null;             // tránh scroll handler ghi tiến độ của cuốn cũ
   showView('reader');
   window.scrollTo(0, 0);
-  chapterIn(0);                           // gỡ ch-out-* còn kẹt nếu vừa rời sách giữa lúc chuyển chương
-  $('#sheetTitle').textContent = entry.title;
+  chapterIn(0);
+
   $('#chapterList').innerHTML = '';
   prose().innerHTML = '<p class="loading">Đang tải “' + esc(entry.title) + '”…</p>';
   let meta;
@@ -619,8 +588,9 @@ async function openBook(id, at){
   const jump = typeof at === 'number';
   buildChapterList();
   await loadChapter(Math.max(0, Math.min(jump ? at : (p.i || 0), meta.nCh - 1)), jump ? 0 : (p.ratio || 0));
+  if(token!==openToken) return;
   prefetchBook(meta);                     // chạy nền cho các chương còn lại
-  showHint();
+  if (!LS.get('reader-hint-seen',false)) { showHint(); LS.set('reader-hint-seen',true); }
 }
 
 /* "Chương 12: …" — thêm số chương nếu tiêu đề trong sách không có sẵn */
@@ -630,58 +600,58 @@ function chapterLabel(toc, i){
   return 'Chương ' + (i + 1) + (t ? ': ' + t : '');
 }
 
-/* ---------- hiệu ứng chuyển chương ----------
-   Sang chương sau: trang cũ lướt sang trái, trang mới vào từ phải (chương trước
-   thì ngược chiều). dir = 0 (mở sách, đọc tiếp theo tiến độ) thì không hiệu ứng. */
-const CH_OUT_MS = 150;                       // = thời lượng ch-out-* trong style.css
-const CH_ANIM = ['ch-out-next', 'ch-out-prev', 'ch-in-next', 'ch-in-prev'];
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-function chapterOut(dir){
-  const c = $('#content');
-  // đang mờ dở từ lượt bấm trước thì giữ nguyên, khỏi chớp lại trang cũ
-  if (!dir || reduceMotion() || /\bch-out-/.test(c.className)) return Promise.resolve();
-  c.classList.remove(...CH_ANIM);
-  c.classList.add(dir > 0 ? 'ch-out-next' : 'ch-out-prev');
-  return new Promise(res => setTimeout(res, CH_OUT_MS));
+/* Đẩy hai chương cùng lúc theo trục của chế độ đọc. */
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function chapterIn(dir,old){
+  const content=$('#content');
+  content.getAnimations().forEach(a=>a.cancel());
+  if(!dir || !old || reduceMotion()) return;
+  const x=isPaged(),shift=x?'translateX':'translateY';
+  const offset=x?content.offsetWidth:innerHeight;
+  const motion={duration:320,easing:'cubic-bezier(.19,.72,.28,1)'};
+  old.inert=true;
+  old.removeAttribute('id');
+  old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  document.body.appendChild(old);
+  old.animate([{transform:'none'},{transform:shift+'('+(-dir*offset)+'px)'}],motion).onfinish=()=>old.remove();
+  content.animate([{transform:shift+'('+(dir*offset)+'px)'},{transform:'none'}],motion);
 }
-function chapterIn(dir){
-  const c = $('#content');
-  c.classList.remove(...CH_ANIM);
-  if (!dir || reduceMotion()) return;
-  void c.offsetWidth;                        // class vừa gỡ vừa thêm lại: reflow để animation chạy lại
-  c.classList.add(dir > 0 ? 'ch-in-next' : 'ch-in-prev');
-}
-
 let loadToken = 0;
-async function loadChapter(i, ratio, dir){
+async function loadChapter(i, ratio, dir, refresh=false){
+  stopAuto(); stopSpeech(); clearTimeout(saveTimer);
   if (cancelRestore) cancelRestore();
   const meta = R.meta, token = ++loadToken;
-  const anim = chapterOut(dir);              // mờ trang cũ song song với việc tải
   let ch = null;
-  try { ch = await fetchChapter(meta, i); } catch {}
-  await anim;
+  try { ch=await fetchChapter(meta,i,refresh); } catch {}
   // trong lúc chờ mạng người đọc có thể đã đổi chương / rời sách
   if (token !== loadToken || R.meta !== meta) return;
+  if(!ch && (dir||refresh)){toast('Không tải được chương. Kiểm tra kết nối.');return;}
+  let old;
+  if(dir && !reduceMotion()){
+    const c=$('#content'),rect=c.getBoundingClientRect();
+    old=c.cloneNode(true);
+    old.className='old-page';
+    old.style.cssText='top:'+rect.top+'px;left:'+rect.left+'px;width:'+rect.width+'px';
+    if(isPaged()) old.querySelector('#prose').style.transform='translateX(-'+$('#pages').scrollLeft+'px)';
+  }
   R.i = i;
   resetEdge();
   prose().innerHTML = ch ? ch.html
     : '<p class="loading">Không tải được chương này.<br><small>Kiểm tra mạng rồi chọn lại chương trong mục lục.</small></p>';
   const label = chapterLabel(R.meta.toc, i);
-  $('#sheetTitle').textContent = label;
-  $('#rTitle').textContent = label;
+  $('#rTitle').textContent = ch?.title || label;
   $('#prevCh').disabled = i <= 0;
   $('#nextCh').disabled = i >= R.meta.nCh - 1;
   highlightChapter();
   window.scrollTo(0, 0);
-  chapterIn(dir);
+  chapterIn(dir,old);
   saveNow(ratio > 0 ? ratio : 0);
-  if (ratio > 0) restoreScroll(ratio);
-  else updateProgress();
+  restoreScroll(ratio);
   // Chương ngắn tới mức không cuộn được thì coi như đã đọc.
   // Đợi 600ms cho ảnh dàn xong, nếu không chương toàn ảnh sẽ bị đánh dấu oan.
   // Chương không tải được thì đừng đánh dấu — màn hình lỗi cũng "không cuộn được".
   clearTimeout(shortChTimer);
-  if (ch) shortChTimer = setTimeout(() => { if (R.i === i && !scrollable()) markRead(i); }, 600);
+  if (ch) shortChTimer = setTimeout(() => { if (R.i === i && (isPaged()?lastPage()===0:!scrollable())) markRead(i); }, 600);
 }
 
 /* Đặt lại vị trí cuộn đã lưu cho tới khi trang (kể cả ảnh) ổn định.
@@ -691,7 +661,7 @@ function restoreScroll(ratio){
   if (cancelRestore) cancelRestore();
   let done = false;
   const timers = [];
-  const apply = () => { if (!done) { window.scrollTo(0, ratio * docMax()); updateProgress(); } };
+  const apply = () => { if (!done) { positionAt(ratio); } };
   const stop = () => { done = true;
     timers.forEach(clearTimeout);
     window.removeEventListener('wheel', stop); window.removeEventListener('touchmove', stop);
@@ -712,6 +682,7 @@ function restoreScroll(ratio){
 /* ---------- kéo quá mép để đổi chương ----------
    Ở cuối chương kéo tiếp → chương sau; ở đầu chương kéo xuống → chương trước. */
 const OVER = 110;                 // px kéo thêm ở mép mới đổi chương
+let edgeStart=false;
 let ovr = 0, ovrDir = 0, touchY = null, wheelTimer, flipAt = 0;
 const atTop    = () => window.scrollY <= 2;
 const atBottom = () => docMax() - window.scrollY <= 2;
@@ -719,6 +690,10 @@ const canGo = dir => !!R.meta && (dir > 0 ? R.i < R.meta.nCh - 1 : R.i > 0);
 
 function paintEdge(){
   const e = $('#edge');
+  if(!reduceMotion()){
+    const c=$('#content');
+    c.style.translate=ovrDir?'0 '+(-ovrDir*Math.min(68,ovr*.42))+'px':'';
+  }
   if (!ovrDir || ovr < 10) { e.hidden = true; return; }
   const ready = ovr >= OVER;
   e.hidden = false;
@@ -731,7 +706,7 @@ function resetEdge(){ ovr = 0; ovrDir = 0; paintEdge(); }
 
 /* dy > 0: nội dung chạy lên (đọc tiếp) */
 function edgeDrag(dy){
-  if (!dy || document.body.classList.contains('sheet-open')) return;
+  if (isPaged() || !dy || document.body.classList.contains('sheet-open')) return;
   if (Date.now() - flipAt < 700) return;                 // vừa đổi chương xong, bỏ qua đà
   const dir = dy > 0 ? 1 : -1;
   if (!(dir > 0 ? atBottom() : atTop()) || !canGo(dir)) { if (ovrDir) resetEdge(); return; }
@@ -777,18 +752,16 @@ function highlightChapter(){
   if (act && document.body.classList.contains('sheet-open')) act.scrollIntoView({ block: 'nearest' });
 }
 function updateProgress(){
-  const pct = bookPct();
-  $('#sheetPct').textContent = pct + '%';
-  $('#rPct').textContent = pct + '%';
-  $('#sheetBar').firstElementChild.style.width = pct + '%';
-  $('#topbar-progress').firstElementChild.style.width = pct + '%';
-  if (chapterRatio() >= 0.9) markRead(R.i);             // cuộn gần hết chương = đã đọc
+  if(!R.meta) return;
+  $('#rPct').textContent = Math.round(chapterRatio()*100)+'%';
+  if(isPaged()) $('#pageNumber').textContent=(pageIndex()+1)+' / '+(lastPage()+1);
+  if (!prose().querySelector('.loading') && chapterRatio() >= 0.9) markRead(R.i);             // cuộn gần hết chương = đã đọc
 }
 
 /* ---------- lưu tiến độ ---------- */
 let saveTimer;
 function saveNow(ratioOverride){
-  if (!R.id) return;
+  if (!R.id || prose().querySelector('.loading')) return;
   const ratio = (typeof ratioOverride === 'number') ? ratioOverride : chapterRatio();
   const p = progress[R.id] || {};
   progress[R.id] = { i: R.i, ratio, read: p.read || [], resetAt: p.resetAt || 0, updatedAt: Date.now() };
@@ -839,15 +812,13 @@ function resetCurrentBook(){
 }
 
 /* ---------- bottom sheet ---------- */
-function openSheet(){ document.body.classList.add('sheet-open'); hideHint(); paintRead(); highlightChapter(); }
-function closeSheet(){ document.body.classList.remove('sheet-open'); }
 function toggleSheet(){ document.body.classList.contains('sheet-open') ? closeSheet() : openSheet(); }
 
 /* Pill nổi ở đáy màn hình: gợi ý mục lục lúc mở sách, và thông báo ngắn ở thư viện */
 let hintTimer;
 function showHint(msg, ms){
   const h = $('#hint');
-  h.textContent = msg || 'Chạm để mở mục lục · kéo quá cuối trang để sang chương';
+  h.textContent = msg || 'Chạm giữa trang để mở bảng điều khiển';
   h.hidden = false; h.classList.remove('hide');
   clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, ms || 3500);
 }
@@ -859,15 +830,7 @@ function wire(){
   $('#prevCh').addEventListener('click', () => gotoChapter(R.i - 1));
   $('#nextCh').addEventListener('click', () => gotoChapter(R.i + 1));
 
-  $('.actions').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const act = b.dataset.act;
-    if (act === 'library') { closeSheet(); location.hash = ''; }
-    else if (act === 'theme') toggleTheme();
-    else if (act === 'fsup') setFont(1);
-    else if (act === 'fsdown') setFont(-1);
-    else if (act === 'reset') resetCurrentBook();
-  });
+  wireUI();
 
   /* thư viện: tab, tìm kiếm, cài đặt, menu ⋮ */
   $('#tabs').addEventListener('click', e => {
@@ -903,16 +866,17 @@ function wire(){
     const id = R.id; closeSheet();
     location.hash = id ? '#/book/' + encodeURIComponent(id) : libHash;
   });
-  $('#rMenu').addEventListener('click', openSheet);
+
 
   /* kéo quá mép để đổi chương */
   window.addEventListener('touchstart', e => {
+    edgeStart={top:atTop(),bottom:atBottom()};
     touchY = e.touches.length === 1 ? e.touches[0].clientY : null;
   }, { passive: true });
   window.addEventListener('touchmove', e => {
     if (currentView !== 'reader' || touchY == null) return;
     const y = e.touches[0].clientY;
-    edgeDrag(touchY - y);                       // vuốt ngón lên = đọc tiếp
+    if(touchY>y ? edgeStart.bottom : edgeStart.top) edgeDrag(touchY - y);                       // vuốt ngón lên = đọc tiếp
     touchY = y;
   }, { passive: true });
   window.addEventListener('touchend', () => { touchY = null; if (currentView === 'reader') edgeRelease(); });
@@ -934,11 +898,20 @@ function wire(){
     if (e.target.closest('#overlay')) { closeSheet(); return; }
     const sel = window.getSelection && window.getSelection();
     if (sel && String(sel).length) return;
+    if(isPaged() && !document.body.classList.contains('sheet-open')){
+      const rect=$('#pages').getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width;
+      if(x<.27 || x>.73) return stepPage(x<.27?-1:1);
+    }
     toggleSheet();
   });
 
   document.addEventListener('keydown', e => {
-    if (e.target.matches && e.target.matches('input,textarea')) return;
+    if(document.body.classList.contains('sheet-open')){
+      if(e.key==='Escape') closeSheet();
+      return;
+    }
+    if (e.target.matches && e.target.matches('input,textarea,select')) return;
+    if (e.key==='Enter' && e.target.closest('button,a')) return;
     if (!$('#menu').hidden) { if (e.key === 'Escape') closeMenu(); return; }
     if (!$('#acc').hidden) return;          // modal tài khoản tự lo phím của nó (sync.js)
     if (currentView === 'library') {
@@ -955,8 +928,8 @@ function wire(){
       return;
     }
     if (e.key === 'Escape') closeSheet();
-    else if (e.key === 'ArrowRight') gotoChapter(R.i + 1);
-    else if (e.key === 'ArrowLeft') gotoChapter(R.i - 1);
+    else if (e.key === 'ArrowRight') isPaged()?stepPage(1):gotoChapter(R.i + 1);
+    else if (e.key === 'ArrowLeft') isPaged()?stepPage(-1):gotoChapter(R.i - 1);
   });
 
   let raf = false;
