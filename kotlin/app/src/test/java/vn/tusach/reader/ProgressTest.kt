@@ -20,6 +20,13 @@ class ProgressTest {
         assertEquals(local,local.merge(remote))
     }
 
+    @Test fun unreadSurvivesSync() {
+        val server=Progress(5,.3f,40,0,setOf(1,2,3))
+        val local=Progress(5,.3f,70,70,setOf(1))
+        assertEquals(local,local.merge(server))
+        assertEquals(local,server.merge(local))
+    }
+
     @Test fun deletionOnAnotherDevice() {
         val local=Progress(3,.4f,50,0,setOf(1))
         assertEquals(true, deletedElsewhere(local,null,50))

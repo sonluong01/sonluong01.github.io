@@ -335,7 +335,11 @@ body.menu-open .menu-card{ transform:translateY(0); }
 .d-chapters li:last-child a{ border-bottom:0; }
 .d-chapters li a:hover{ background:var(--hover); }
 .d-chapters li a.read{ color:var(--muted); }
-.d-chapters li a.read::after{ content:'✓'; float:right; margin-left:10px; color:var(--accent); font-weight:700; }
+.d-chapters li{ position:relative; }
+.d-chapters li a.read{ padding-right:52px; }
+.d-chapters .tick{ position:absolute; top:0; right:0; bottom:1px; width:52px; border:0; background:none;
+  color:var(--accent); font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; user-select:none; -webkit-user-select:none;
+  -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
 .d-chapters li a.cur{ color:var(--accent); font-weight:700; background:var(--hover); }
 .d-chapters .d-note{ padding:16px 14px; }
 

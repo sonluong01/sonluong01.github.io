@@ -556,7 +556,14 @@ function renderDetail(entry){
       const a = el('a', (read.has(i) ? 'read' : '') + (p && p.i === i ? ' cur' : ''),
                     esc(chapterLabel(meta.toc, i)));
       a.dataset.i = i;
-      li.appendChild(a); ul.appendChild(li);
+      li.appendChild(a);
+      if (read.has(i)) {
+        const t = el('button', 'tick', '✓');
+        t.dataset.tick = i;
+        t.title = 'Bỏ dấu đã đọc (giữ để bỏ từ chương này tới cuối)';
+        li.appendChild(t);
+      }
+      ul.appendChild(li);
     });
   }
   setDTab(dTab);
@@ -825,6 +832,25 @@ function markRead(i){
   paintRead();
 }
 
+/* Bỏ ✓ của các chương `drop`. `read` trộn theo phép hợp nên chỉ xoá thôi thì lần đồng bộ
+   sau ✓ lại về; đặt `resetAt` = bây giờ để mergeProgress bỏ phần ✓ cũ của phía kia, còn
+   các ✓ giữ lại đi kèm bản này. */
+function unmarkRead(id, drop){
+  const p = progress[id]; if (!p) return;
+  const now = Date.now();
+  p.read = (p.read || []).filter(i => !drop.includes(i));
+  p.resetAt = now; p.updatedAt = now;
+  saveProgress();
+  if (R.id === id) paintRead();
+}
+
+function unmarkFrom(i){
+  const drop = (prog(D.id)?.read || []).filter(c => c >= i);
+  if (!drop.length || !confirm(`Bỏ dấu ✓ của ${drop.length} chương, từ “${chapterLabel(D.meta.toc, i)}” tới cuối sách?`)) return;
+  unmarkRead(D.id, drop);
+  syncRepaint();
+}
+
 /* ---------- xoá lịch sử đọc ----------
    Chỉ đụng tới `reader-progress`. Nội dung sách đã tải (IndexedDB) giữ nguyên
    để vẫn đọc được offline. */
@@ -902,7 +928,21 @@ function wire(){
   $('#dTabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (b) setDTab(b.dataset.dtab);
   });
+  // chạm ✓ = bỏ ✓ chương đó; giữ ✓ = bỏ từ chương đó tới cuối sách
+  let hold, held = false;
+  $('#dChapters').addEventListener('pointerdown', e => {
+    const t = e.target.closest('button[data-tick]'); if (!t) return;
+    held = false;
+    hold = setTimeout(() => { held = true; unmarkFrom(+t.dataset.tick); }, 550);
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => $('#dChapters').addEventListener(ev, () => clearTimeout(hold)));
+  $('#dChapters').addEventListener('contextmenu', e => { if (e.target.closest('button[data-tick]')) e.preventDefault(); });
   $('#dChapters').addEventListener('click', e => {
+    const t = e.target.closest('button[data-tick]');
+    if (t) {
+      if (!held) { unmarkRead(D.id, [+t.dataset.tick]); syncRepaint(); }
+      held = false; return;
+    }
     const a = e.target.closest('a[data-i]'); if (a) startReading(+a.dataset.i);
   });
 

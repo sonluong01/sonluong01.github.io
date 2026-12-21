@@ -240,7 +240,16 @@ class MainActivity : ComponentActivity() {
     var showList by rememberSaveable {mutableStateOf(false)}
     val n=book.chapters.size
     val percent=((current+prefs.getFloat("ratio:$id",0f))*100/n).roundToInt()
-    val completed=prefs.readChapters(id)
+    var completed by remember(revision) { mutableStateOf(prefs.readChapters(id)) }
+    var unreadFrom by remember { mutableStateOf<Int?>(null) }
+    fun unread(drop:List<Int>) { prefs.unread(id,drop); completed=prefs.readChapters(id) }
+    unreadFrom?.let { from ->
+        val drop=completed.map { it.toInt() }.filter { it>=from }
+        AlertDialog({unreadFrom=null},
+            confirmButton={ TextButton({unread(drop);unreadFrom=null}) { Text("Bỏ ✓") } },
+            dismissButton={ TextButton({unreadFrom=null}) { Text("Thôi") } },
+            text={ Text("Bỏ dấu ✓ của ${drop.size} chương, từ “${book.chapters[from].title}” tới cuối sách?") })
+    }
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(bottom=90.dp)) {
             item {
@@ -275,9 +284,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
             if(showList) itemsIndexed(book.chapters) { i,ch ->
-                Row(Modifier.fillMaxWidth().clickable { read(i) }.padding(16.dp)) {
-                    Text(ch.title,Modifier.weight(1f),color=if(i==current) Color(0xff99d6ff) else Color.White)
-                    if(i.toString() in completed) Icon(Icons.Default.Check,null)
+                Row(Modifier.fillMaxWidth().clickable { read(i) }.padding(start=16.dp),verticalAlignment=Alignment.CenterVertically) {
+                    Text(ch.title,Modifier.weight(1f).padding(vertical=16.dp),color=if(i==current) Color(0xff99d6ff) else Color.White)
+                    // Chạm ✓ bỏ dấu chương này; giữ để bỏ từ chương này tới cuối sách.
+                    if(i.toString() in completed) Icon(Icons.Default.Check,"Bỏ dấu đã đọc",
+                        Modifier.combinedClickable(onLongClick={unreadFrom=i}) { unread(listOf(i)) }.padding(16.dp,12.dp))
+                    else Spacer(Modifier.width(16.dp))
                 }
             } else item {
                 Text(book.desc.ifEmpty {"Chưa có giới thiệu."}.replace("\n","\n\n"),Modifier.padding(16.dp),fontSize=16.sp,lineHeight=22.72.sp)

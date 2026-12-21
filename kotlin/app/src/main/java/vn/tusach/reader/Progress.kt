@@ -19,6 +19,13 @@ fun SharedPreferences.finish(id:String, i:Int) {
     edit().putStringSet("read:$id",readChapters(id)+i.toString()).apply()
 }
 
+/** Bỏ ✓ của [drop]. Đồng bộ trộn ✓ theo phép hợp, nên ghi `reset` = bây giờ để [Progress.merge] bỏ ✓ cũ của phía kia. */
+fun SharedPreferences.unread(id:String, drop:Collection<Int>) {
+    val now=System.currentTimeMillis()
+    edit().putStringSet("read:$id",readChapters(id)-drop.map { it.toString() }.toSet())
+        .putLong("reset:$id",now).putLong("time:$id",now).apply()
+}
+
 fun SharedPreferences.position(id:String,i:Int,ratio:Float) {
     val editor=edit().putString("last",id).putLong("time:$id",System.currentTimeMillis())
         .putInt(id,i).putFloat("ratio:$id",ratio)

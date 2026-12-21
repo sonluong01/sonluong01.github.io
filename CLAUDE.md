@@ -116,7 +116,7 @@ khi nút Nghe đọc hết chương (rồi tự sang chương sau, xem `narrate(
 - **Đồng bộ gọi thẳng REST của Supabase bằng `fetch`, cố ý không dùng supabase-js.**
   Thêm `<script>` từ CDN là app chết ngay khi mất mạng — mà đây là app đọc offline.
 - Trộn tiến độ (`mergeProgress`): `read` lấy **hợp** hai bên (dấu ✓ không mất vì đồng
-  bộ), vị trí đang đọc theo `updatedAt` mới hơn, và cuốn đang mở trong trình đọc luôn
+  bộ; muốn bỏ ✓ thì đi qua `unmarkRead()`, nó đặt `resetAt` để ✓ cũ không mọc lại), vị trí đang đọc theo `updatedAt` mới hơn, và cuốn đang mở trong trình đọc luôn
   để máy này thắng — đang đọc dở mà bị nhảy chương là lỗi tệ nhất ở đây.
 
 ## Testing
