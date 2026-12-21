@@ -28,6 +28,12 @@ data class Progress(val chapter:Int,val ratio:Float,val updated:Long,val reset:L
         .put("read_chapters",JSONArray(read.sorted()))
 }
 
+/** Dòng từng có trên server (mốc [synced] của tài khoản này) nay mất, mà máy này không đọc thêm từ đó. */
+fun deletedElsewhere(local:Progress?,server:Progress?,synced:Long)=
+    server==null && local!=null && synced>=0 && local.updated<=synced
+
+class HttpError(val code:Int):Exception("HTTP $code")
+
 class Cloud(context:Context,private val prefs:SharedPreferences,private val books:List<Book>) {
     private val config=context.assets.read("config.js")
     private fun field(key:String)=Regex("(?m)^\\s*$key:\\s*'([^']*)'").find(config)?.groupValues?.get(1).orEmpty()
@@ -53,7 +59,7 @@ class Cloud(context:Context,private val prefs:SharedPreferences,private val book
                 connection.setRequestProperty("Prefer","resolution=merge-duplicates,return=minimal")
                 connection.outputStream.use { it.write(body.toByteArray()) }
             }
-            check(connection.responseCode in 200..299)
+            if(connection.responseCode !in 200..299) throw HttpError(connection.responseCode)
             connection.inputStream.bufferedReader().use { it.readText() }
         } finally { connection.disconnect() }
     }
@@ -72,8 +78,17 @@ class Cloud(context:Context,private val prefs:SharedPreferences,private val book
                 val grant=if(login.isNotBlank()) "password" else "refresh_token"
                 val payload=if(login.isNotBlank()) JSONObject().put("email",login).put("password",password)
                     else JSONObject().put("refresh_token",session.getString("refresh",""))
-                val data=withContext(Dispatchers.IO) {
-                    JSONObject(request("/auth/v1/token?grant_type=$grant",payload.toString()))
+                val data=try {
+                    withContext(Dispatchers.IO) { JSONObject(request("/auth/v1/token?grant_type=$grant",payload.toString())) }
+                } catch(e:HttpError) {
+                    // Refresh token bị thu hồi (đổi mật khẩu, đăng xuất ở web…): thử lại mãi cũng vô ích.
+                    if(login.isBlank() && e.code in 400..401) {
+                        session.edit().clear().apply()
+                        email=""
+                        status="Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại."
+                        return
+                    }
+                    throw e
                 }
                 val user=data.getJSONObject("user")
                 session.edit().putString("token",data.getString("access_token"))
@@ -98,6 +113,7 @@ class Cloud(context:Context,private val prefs:SharedPreferences,private val book
             }
             val changed=JSONArray()
             val edit=prefs.edit()
+            val synced=mutableMapOf<String,Long>()
             for(book in books) {
                 val id=book.id
                 val server=remote[id]
@@ -105,7 +121,16 @@ class Cloud(context:Context,private val prefs:SharedPreferences,private val book
                 val local=if(prefs.contains("time:$id") && prefs.contains("ratio:$id"))
                     Progress(prefs.getInt(id,0),prefs.getFloat("ratio:$id",0f),prefs.getLong("time:$id",0),
                         prefs.getLong("reset:$id",0),prefs.readChapters(id).map { it.toInt() }.toSet()) else null
+                // Dòng đã có trên server ở lần đồng bộ trước mà nay mất, và máy này không đọc thêm từ đó:
+                // máy khác đã xoá cuốn này khỏi lịch sử. Xoá theo, đừng đẩy lên cho nó mọc lại.
+                if(deletedElsewhere(local,server,prefs.getLong("synced:$uid:$id",-1))) {
+                    listOf(id,"ratio:$id","time:$id","reset:$id","read:$id","synced:$uid:$id","row:$id","offset:$id")
+                        .forEach { edit.remove(it) }
+                    if(prefs.getString("last",null)==id) edit.remove("last")
+                    continue
+                }
                 val merged=if(server==null) local ?: continue else local?.merge(server) ?: server
+                synced[id]=merged.updated
                 if(merged!=local) {
                     edit.putInt(id,merged.chapter).putFloat("ratio:$id",merged.ratio.coerceIn(0f,1f))
                         .putLong("time:$id",merged.updated).putLong("reset:$id",merged.reset)
@@ -116,6 +141,8 @@ class Cloud(context:Context,private val prefs:SharedPreferences,private val book
             edit.apply()
             revision++
             if(changed.length()>0) withContext(Dispatchers.IO) { request(path,changed.toString(),token) }
+            // Chỉ ghi mốc sau khi server đã nhận, nếu không cuốn chưa đẩy được sẽ bị coi là đã xoá.
+            prefs.edit().apply { synced.forEach { (id,time) -> putLong("synced:$uid:$id",time) } }.apply()
             status="Đã đồng bộ tiến độ"
         } catch(e:CancellationException) {
             throw e

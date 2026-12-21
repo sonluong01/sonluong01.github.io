@@ -31,6 +31,11 @@ import androidx.compose.ui.semantics.*
 import kotlinx.coroutines.flow.*
 
 private data class Piece(val block: Block, val layout: TextLayoutResult?, val top: Int, val height: Int)
+
+// Ảnh đã giải mã, để cuộn qua lại không phải giải mã base64 lần nữa. Khoá là mảng byte của chương đang mở.
+private val images = object : android.util.LruCache<ByteArray, ImageBitmap>((Runtime.getRuntime().maxMemory()/8).toInt()) {
+    override fun sizeOf(key: ByteArray, value: ImageBitmap) = value.width*value.height*4
+}
 private class Layout(val rows: List<Piece>, val pages: List<List<Piece>>, val starts: List<Int>)
 
 // Split only between complete lines, retaining the layout of styled paragraphs.
@@ -81,8 +86,9 @@ private fun typeset(blocks: List<Block>, measure: TextMeasurer, style: TextStyle
     val height = with(LocalDensity.current){piece.height.toDp()}
     val modifier=Modifier.fillMaxWidth().height(height).clipToBounds()
     if (piece.layout==null) {
-        val image by produceState<ImageBitmap?>(null,piece.block) {
-            value=withContext(Dispatchers.Default) { piece.block.bitmap() }
+        val bytes=piece.block.image
+        val image by produceState(bytes?.let { images.get(it) },bytes) {
+            if(value==null && bytes!=null) value=withContext(Dispatchers.Default) { piece.block.bitmap() }?.also { images.put(bytes,it) }
         }
         Box(modifier) { image?.let { Image(it,"Minh họa",Modifier.fillMaxSize()) } }
     } else {
@@ -123,10 +129,13 @@ fun ReadingArea(rows: List<Block>,style: TextStyle,pages: Boolean,book: Book,i: 
             val first=data.starts.indexOfLast { it<=y }.coerceAtLeast(0)
             val scroll=remember { LazyListState(first,y-data.starts[first]) }
             val pager=remember { PagerState((initial*data.pages.lastIndex).roundToInt()) { data.pages.size } }
+            // Chương ngắn không cuộn/lật được coi như đã đọc hết, giống bản web.
             fun ratio(): Float {
-                if(pages) return pager.currentPage/data.pages.lastIndex.coerceAtLeast(1).toFloat()
+                if(pages) return if(data.pages.size<=1) 1f else pager.currentPage/data.pages.lastIndex.toFloat()
                 val pos=data.starts[scroll.firstVisibleItemIndex.coerceIn(data.starts.indices)]+scroll.firstVisibleItemScrollOffset
-                return if(!scroll.canScrollForward && scroll.canScrollBackward) 1f else (pos/maxScroll.toFloat()).coerceIn(0f,1f)
+                val laidOut=scroll.layoutInfo.totalItemsCount>0
+                return if(!scroll.canScrollForward && (scroll.canScrollBackward || laidOut)) 1f
+                    else (pos/maxScroll.toFloat()).coerceIn(0f,1f)
             }
             if(active) {
                 DisposableEffect(Unit) {

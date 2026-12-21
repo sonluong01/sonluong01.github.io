@@ -8,6 +8,20 @@ import android.speech.tts.UtteranceProgressListener
 import android.widget.Toast
 import androidx.compose.runtime.*
 
+/** Cắt đoạn dài thành các phần ≤ [max] ký tự, ưu tiên ở cuối câu rồi mới tới khoảng trắng, để giọng đọc không ngắt giữa từ. */
+fun sentences(text: String, max: Int = 2500): List<String> {
+    val out = mutableListOf<String>()
+    var rest = text
+    while (rest.length > max) {
+        val cut = rest.lastIndexOfAny(charArrayOf('.', '!', '?', '…', ';', '\n'), max - 1).takeIf { it >= max / 2 }
+            ?: rest.lastIndexOf(' ', max - 1).takeIf { it > 0 } ?: (max - 1)
+        out += rest.substring(0, cut + 1)
+        rest = rest.substring(cut + 1).trimStart()
+    }
+    if (rest.isNotBlank()) out += rest
+    return out
+}
+
 class Speech(private val context: Context) {
     private var engine: TextToSpeech? = null
     private val main = Handler(Looper.getMainLooper())
@@ -28,7 +42,7 @@ class Speech(private val context: Context) {
         val token=generation
         active=true
         val chunks=rows.asSequence().map { it.text.text }.filter { it.isNotBlank() }
-            .flatMap { it.chunked(2500) }.iterator()
+            .flatMap { sentences(it) }.iterator()
         fun fail() {
             if(token!=generation) return
             Toast.makeText(context,"Không phát được. Hãy kiểm tra giọng tiếng Việt ngoại tuyến.",Toast.LENGTH_LONG).show()

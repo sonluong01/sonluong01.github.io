@@ -20,6 +20,23 @@ class ProgressTest {
         assertEquals(local,local.merge(remote))
     }
 
+    @Test fun deletionOnAnotherDevice() {
+        val local=Progress(3,.4f,50,0,setOf(1))
+        assertEquals(true, deletedElsewhere(local,null,50))
+        assertEquals(false, deletedElsewhere(local.copy(updated=70),null,50))
+        assertEquals(false, deletedElsewhere(local,null,-1))
+        assertEquals(false, deletedElsewhere(local,local,50))
+        assertEquals(false, deletedElsewhere(null,null,50))
+    }
+
+    @Test fun speechSplitsAtSentences() {
+        val text="Câu một dài. ".repeat(300)
+        val parts=sentences(text,100)
+        assertEquals(true, parts.all { it.length<=100 })
+        assertEquals(true, parts.dropLast(1).all { it.endsWith(".") })
+        assertEquals(text.replace(" ",""), parts.joinToString("").replace(" ",""))
+    }
+
     @Test fun searchWithoutAccents() {
         assertEquals("bat doan cam", "Bát Đoạn Cẩm".foldAccents())
     }

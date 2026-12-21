@@ -119,7 +119,7 @@ class MainActivity : ComponentActivity() {
             reading -> reading=false
             book!=null -> selected=""
             search -> { search=false;query="" }
-            else -> folder=""
+            else -> folder=folder.substringBeforeLast(" › ","")
         }
     }
     BackHandler(settings || book!=null || search || folder.isNotEmpty()) { back() }
@@ -145,7 +145,7 @@ class MainActivity : ComponentActivity() {
             if(search || folder.isNotEmpty()) Action(Icons.AutoMirrored.Filled.ArrowBack,"Quay lại",::back)
             else Spacer(Modifier.width(16.dp))
             if(search) TextField(query,{query=it},Modifier.weight(1f),placeholder={Text("Tên sách, tác giả…")},singleLine=true)
-            else Text(folder.ifEmpty { titles[tab] },Modifier.weight(1f),fontSize=19.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
+            else Text(folder.substringAfterLast(" › ").ifEmpty { titles[tab] },Modifier.weight(1f),fontSize=19.sp,maxLines=1,overflow=TextOverflow.Ellipsis)
             if(tab!=3 && !search) Action(Icons.Default.Search,"Tìm sách"){search=true}
             if(!search) Action(Icons.Default.Settings,"Cài đặt"){settings=true}
             if(cloud.busy) CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp))
@@ -168,7 +168,10 @@ class MainActivity : ComponentActivity() {
         Box(Modifier.fillMaxWidth().weight(1f).background(panel)) {
             if(tab==3) Account(cloud,scope)
             else {
-                val folders=if(tab==1 && folder.isEmpty() && !search) books.filter {it.folder.isNotEmpty()}.groupBy {it.folder} else emptyMap()
+                // Thư mục con ngay dưới thư mục đang mở; số sách đếm cả các tầng sâu hơn.
+                val prefix=if(folder.isEmpty()) "" else "$folder › "
+                val folders=if(tab==1 && !search) books.filter { it.folder.length>prefix.length && it.folder.startsWith(prefix) }
+                    .groupBy { prefix+it.folder.removePrefix(prefix).substringBefore(" › ") } else emptyMap()
                 val words=remember(query){query.foldAccents().split(Regex("\\s+"))}
                 val visible=remember(tab,search,folder,marks,query,cloud.revision) {
                     when {
@@ -189,7 +192,7 @@ class MainActivity : ComponentActivity() {
                     folders.forEach { (name,group) -> item {
                         Row(Modifier.fillMaxWidth().clickable { folder=name }.padding(18.dp,16.dp),verticalAlignment=Alignment.CenterVertically) {
                             Icon(Icons.Default.Folder,null,Modifier.size(42.dp),tint=Color(0xffedc079))
-                            Column(Modifier.weight(1f).padding(start=16.dp)) { Text(name);Text("${group.size} sách",color=gray,fontSize=13.sp) }
+                            Column(Modifier.weight(1f).padding(start=16.dp)) { Text(name.substringAfterLast(" › "));Text("${group.size} sách",color=gray,fontSize=13.sp) }
                             Icon(Icons.Default.ChevronRight,null)
                         }
                     } }
