@@ -1,5 +1,5 @@
 /* Tủ sách — offline app-shell cache */
-const CACHE = 'reader-v18';
+const CACHE = 'reader-v19';
 // Vỏ app + catalog. Chương sách (books/<dir>/*.html?v=rev) được cache lazily khi
 // tải lần đầu (xem fetch handler); rev mới = URL mới nên không cần bump CACHE.
 // API Supabase là cross-origin nên fetch handler bỏ qua: đồng bộ không bao giờ ăn

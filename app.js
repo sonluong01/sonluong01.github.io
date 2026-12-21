@@ -233,6 +233,46 @@ async function prefetchBook(meta){
   finally { prefetching.delete(meta.id); }
 }
 
+/* Nút tải về ở trang sách: tải trọn cuốn vào IndexedDB mà không cần mở trình đọc. */
+const cachedChapters = id => op('chapters', 'readonly',
+  s => s.count(IDBKeyRange.bound(id + '::', id + '::￿')));
+const saving = new Map();                 // id → số chương đã tải trong lượt đang chạy
+async function paintSave(meta){
+  const b = $('#dSave');
+  b.disabled = !meta;
+  if (!meta) { b.innerHTML = symbol('save'); return; }
+  const busy = saving.has(meta.id);
+  const n = busy ? saving.get(meta.id) : await cachedChapters(meta.id).catch(() => 0);
+  if (D.meta !== meta) return;
+  const done = n >= meta.nCh;
+  b.classList.toggle('busy', busy);
+  b.innerHTML = busy ? Math.floor(n * 100 / meta.nCh) + '%' : symbol(done ? 'saved' : 'save');
+  b.setAttribute('aria-pressed', done);
+  b.title = done ? 'Đã tải về máy, đọc được khi không có mạng' : busy ? 'Đang tải…' : 'Tải về để đọc offline';
+  b.setAttribute('aria-label', b.title);
+}
+async function saveBook(meta){
+  if (saving.has(meta.id)) return;
+  if ((await cachedChapters(meta.id).catch(() => 0)) >= meta.nCh) {
+    toast('“' + meta.title + '” đã có trên máy, đọc được khi không có mạng.'); return;
+  }
+  navigator.storage?.persist?.().catch(() => {});   // xin trình duyệt đừng tự dọn khi máy đầy
+  saving.set(meta.id, 0);
+  try {
+    for (let i = 0; i < meta.nCh; i++) {
+      await fetchChapter(meta, i);
+      saving.set(meta.id, i + 1);
+      if (D.meta === meta) paintSave(meta);
+    }
+    toast('Đã tải xong “' + meta.title + '”.');
+  } catch {
+    toast('Mất mạng khi đang tải “' + meta.title + '”. Bấm lại để tải tiếp.');
+  } finally {
+    saving.delete(meta.id);
+    if (D.meta === meta) paintSave(meta);
+  }
+}
+
 /* ---------- theme + font ---------- */
 function effTheme(){
   const t = document.documentElement.getAttribute('data-theme');
@@ -484,6 +524,7 @@ function renderDetail(entry){
   const cover = $('#dCover');
   cover.innerHTML=coverArt(entry);
   $('#dMark').setAttribute('aria-pressed',marksFor(entry.id).includes(p?.i||0));
+  paintSave(meta);
   $('#dTitle').textContent = entry.title;
   const au = $('#dAuthor'); au.textContent = entry.author || ''; au.hidden = !entry.author;
   const path = folderPath(entry);
@@ -854,6 +895,7 @@ function wire(){
   $('#dRead').addEventListener('click', () => startReading());
   $('#dReadBtn').addEventListener('click', () => startReading());
   $('#dMenu').addEventListener('click', () => { const b = byId(D.id); if (b) bookMenu(b); });
+  $('#dSave').addEventListener('click', () => { if (D.meta) saveBook(D.meta); });
   $('#dTabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (b) setDTab(b.dataset.dtab);
   });

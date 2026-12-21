@@ -499,6 +499,8 @@ body.sheet-open #sheet{visibility:visible;transition-duration:.25s}
 .tools button{font-size:12px;min-height:47px;white-space:nowrap;color:white}
 .tools svg{width:26px;height:26px}
 [data-act=mark][aria-pressed=true] svg,#dMark[aria-pressed=true] svg{fill:#ffcf79;color:#ffcf79}
+#dSave[aria-pressed=true] svg{color:#8fdca4}
+#dSave.busy{font-size:12px;font-weight:700}
 .sheet-body>button,#libraryOptions button{display:flex;align-items:center;gap:16px;padding:12px;width:100%;min-height:50px;text-align:left;font-size:15px}
 .sheet-body>button svg,#libraryOptions svg{color:#aaa}
 .sheet-body button:hover,#chapterList li a:hover{background:#ffffff14;border-radius:10px}

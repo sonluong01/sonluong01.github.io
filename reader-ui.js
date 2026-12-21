@@ -18,6 +18,8 @@ const symbols = {
   reset:'M4 6v5h5 M4 11a8 8 0 1 1 2 7 M12 8v5l3 2',
   down:'M6 9l6 6 6-6',
   folder:'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2z',
+  save:'M12 3v12 M7 10l5 5 5-5 M4 20h16',
+  saved:'M4 20h16 M6 10l4 4 8-9',
 };
 function symbol(name){
   return `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="${symbols[name]}"/></svg>`;
