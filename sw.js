@@ -1,5 +1,5 @@
 /* Tủ sách — offline app-shell cache */
-const CACHE = 'reader-v19';
+const CACHE = 'reader-v20';
 // Vỏ app + catalog. Chương sách (books/<dir>/*.html?v=rev) được cache lazily khi
 // tải lần đầu (xem fetch handler); rev mới = URL mới nên không cần bump CACHE.
 // API Supabase là cross-origin nên fetch handler bỏ qua: đồng bộ không bao giờ ăn
@@ -10,11 +10,13 @@ const ASSETS = [
   'books/library.json'
 ];
 
-// cache each asset on its own: one 404 must not abort the whole install
+// cache each asset on its own: one 404 must not abort the whole install.
+// cache:'reload' bypasses the HTTP cache, which would otherwise hand the new CACHE
+// the previous release's files (GitHub Pages serves max-age=600).
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.allSettled(ASSETS.map(a => c.add(a))))
+      .then(c => Promise.allSettled(ASSETS.map(a => c.add(new Request(a, { cache: 'reload' })))))
       .then(() => self.skipWaiting())
   );
 });
