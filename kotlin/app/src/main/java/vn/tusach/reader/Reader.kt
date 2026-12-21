@@ -128,9 +128,16 @@ fun Reader(book: Book,prefs: SharedPreferences,start: Int,home: () -> Unit,exit:
     }
     val style=readerStyle(opt)
     val ink=style.color
+    // Chương liền trước/sau được đọc sẵn để lúc chuyển chương không phải chờ giải mã HTML.
+    val parsed = remember { mutableStateMapOf<Int,List<Block>>() }
     val blocks by produceState<Pair<Int,List<Block>>?>(null,index,reload) {
         val i = index
-        value = i to withContext(Dispatchers.IO) { parse(ctx.assets.read("${book.dir}/${book.chapters[i].file}")) }
+        suspend fun load(n: Int) = parsed[n] ?: withContext(Dispatchers.IO) {
+            parse(ctx.assets.read("${book.dir}/${book.chapters[n].file}"))
+        }.also { parsed[n] = it }
+        parsed.keys.filter { it !in i-1..i+1 }.forEach { parsed.remove(it) }
+        value = i to load(i)
+        for (n in listOf(i+1,i-1)) if (n in book.chapters.indices) load(n)
     }
     LaunchedEffect(blocks,listening) {
         val (i,rows) = blocks ?: return@LaunchedEffect
@@ -171,7 +178,7 @@ fun Reader(book: Book,prefs: SharedPreferences,start: Int,home: () -> Unit,exit:
                 if (page == null) Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center) { CircularProgressIndicator() }
                 else {
                     val (i,rows) = page
-                    ReadingArea(rows,style,opt.pages,book,i,prefs,i==index,auto,
+                    ReadingArea(rows,listOfNotNull(parsed[i+1],parsed[i-1]),style,opt.pages,book,i,prefs,i==index,auto,
                         {auto=false},{menu=0},{ percent=it }) { dest -> jump(dest,if(dest<i) 1f else 0f) }
                 }
             }
@@ -201,7 +208,7 @@ fun Reader(book: Book,prefs: SharedPreferences,start: Int,home: () -> Unit,exit:
                         }
                         menu=-1
                     }
-                    3 -> { reload++; menu=-1 }
+                    3 -> { parsed.clear(); reload++; menu=-1 }
                     4 -> { opt.night=!opt.night; opt.save();menu=-1 }
                     5 -> exit()
                     6 -> home()

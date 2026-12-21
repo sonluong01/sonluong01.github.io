@@ -38,6 +38,14 @@ private val images = object : android.util.LruCache<ByteArray, ImageBitmap>((Run
 }
 private class Layout(val rows: List<Piece>, val pages: List<List<Piece>>, val starts: List<Int>)
 
+// Dàn trang của chương đang đọc và hai chương kề bên, để chương mới trượt vào đã có chữ thay vì trang trống.
+private class Typeset(val rows: List<Block>, val style: TextStyle, val density: Density, val w: Int, val h: Int) {
+    override fun equals(other: Any?) = other is Typeset && other.rows===rows && other.style==style &&
+        other.density==density && other.w==w && other.h==h
+    override fun hashCode() = (System.identityHashCode(rows)*31+style.hashCode())*31+w*7+h
+}
+private val layouts = android.util.LruCache<Typeset, Layout>(3)
+
 // Split only between complete lines, retaining the layout of styled paragraphs.
 private fun typeset(blocks: List<Block>, measure: TextMeasurer, style: TextStyle, width: Int, height: Int,
                     gap: Int, imageGap: Int): Layout {
@@ -100,7 +108,7 @@ private fun typeset(blocks: List<Block>, measure: TextMeasurer, style: TextStyle
 }
 
 @Composable
-fun ReadingArea(rows: List<Block>,style: TextStyle,pages: Boolean,book: Book,i: Int,prefs: SharedPreferences,
+fun ReadingArea(rows: List<Block>,ahead: List<List<Block>>,style: TextStyle,pages: Boolean,book: Book,i: Int,prefs: SharedPreferences,
                 active: Boolean, auto: Boolean,pause: ()->Unit,show: ()->Unit,percent: (Int)->Unit,jump: (Int)->Unit) {
     val measure=rememberTextMeasurer(cacheSize=0)
     val density=LocalDensity.current
@@ -113,12 +121,15 @@ fun ReadingArea(rows: List<Block>,style: TextStyle,pages: Boolean,book: Book,i: 
         val h=constraints.maxHeight-with(density){22.dp.roundToPx()}
         if (w<=0 || h<=0) return@BoxWithConstraints
         val gap=with(density){style.lineHeight.toDp()}
-        val layout by produceState<Layout?>(null,rows,style,w,h,measure) {
-            value=withContext(Dispatchers.Default) {
-                with(density) { typeset(rows,measure,style,w,h,gap.roundToPx(),12.dp.roundToPx()) }
-            }
+        suspend fun layOut(r: List<Block>): Layout {
+            val key=Typeset(r,style,density,w,h)
+            return layouts.get(key) ?: withContext(Dispatchers.Default) {
+                with(density) { typeset(r,measure,style,w,h,gap.roundToPx(),12.dp.roundToPx()) }
+            }.also { layouts.put(key,it) }
         }
+        val layout by produceState(layouts.get(Typeset(rows,style,density,w,h)),rows,style,w,h,measure) { value=layOut(rows) }
         val data=layout ?: return@BoxWithConstraints
+        LaunchedEffect(data,ahead) { ahead.forEach { layOut(it) } }
         val maxScroll=(data.starts.last()-(h*.74f).roundToInt()).coerceAtLeast(1)
         key(data,pages) {
             val initial=remember {
@@ -162,8 +173,6 @@ fun ReadingArea(rows: List<Block>,style: TextStyle,pages: Boolean,book: Book,i: 
                 }
             }
             var pull by remember { mutableFloatStateOf(0f) }
-            var atStart by remember { mutableStateOf(false) }
-            var atEnd by remember { mutableStateOf(false) }
             val nested=remember {
                 object: NestedScrollConnection {
                     override fun onPostScroll(consumed: Offset,available: Offset,source: NestedScrollSource): Offset {
@@ -188,10 +197,15 @@ fun ReadingArea(rows: List<Block>,style: TextStyle,pages: Boolean,book: Book,i: 
                     awaitFirstDown(requireUnconsumed=false)
                     pause()
                     pull=0f
-                    atStart=if(pages) !pager.canScrollBackward else !scroll.canScrollBackward
-                    atEnd=if(pages) !pager.canScrollForward else !scroll.canScrollForward
                     do { val e=awaitPointerEvent() } while(e.changes.any { it.pressed })
-                    if(enabled && ((pull>42 && atStart) || (pull< -42 && atEnd))) currentJump(i-pull.sign.toInt())
+                    // Xét mép lúc thả tay, không phải lúc chạm: một lần vuốt vừa cuộn tới cuối vừa kéo quá mép vẫn sang chương.
+                    val atStart=if(pages) !pager.canScrollBackward else !scroll.canScrollBackward
+                    val atEnd=if(pages) !pager.canScrollForward else !scroll.canScrollForward
+                    if(enabled && ((pull>42 && atStart) || (pull< -42 && atEnd))) {
+                        // Lưu ngay vị trí cuối chương (lần lưu định kỳ trễ 0,5 giây) để chương vừa đọc hết được đánh dấu.
+                        if(prefs.getInt(id,-1)==i) prefs.position(id,i,ratio())
+                        currentJump(i-pull.sign.toInt())
+                    }
                     pull=0f
                 }
             }.pointerInput(Unit) {
@@ -205,7 +219,8 @@ fun ReadingArea(rows: List<Block>,style: TextStyle,pages: Boolean,book: Book,i: 
             }.graphicsLayer {
                 if(pages) translationX=offset*density.density else translationY=offset*density.density
             }
-            val bottom=maxHeight*.26f
+            // Khác bản web (26vh): đệm lớn khiến cú kéo đầu tiên chỉ cuộn hết khoảng trống, phải kéo lần hai mới sang chương.
+            val bottom=24.dp
             if (pages) Column(area) {
                 HorizontalPager(pager,Modifier.weight(1f),verticalAlignment=Alignment.Top,overscrollEffect=null) { page ->
                     Column(Modifier.fillMaxSize().padding(horizontal=16.dp)) {
