@@ -134,12 +134,12 @@ fun Panel(book: Book,index: Int,section: Int,opt: Options,saved: Boolean,speakin
         Slider(opt.size.toFloat(),{opt.size=it.roundToInt();opt.save()},Modifier.weight(1f),valueRange=14f..40f,steps=25)
         Text("A",fontSize=33.sp)
     }
-    Label("Màu")
+    Label(if(opt.night) "Màu nền ban đêm" else "Màu nền ban ngày")
     Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceAround) {
         papers.forEachIndexed { i,color ->
             val accent=Color(0xff03a9f4)
             Box(Modifier.size(28.dp).background(color,CircleShape).border(2.dp,if(i==opt.paper) accent else gray,CircleShape)
-                .clickable { opt.paper=i;opt.save() },contentAlignment=Alignment.Center) {
+                .clickable { opt.pick(i) },contentAlignment=Alignment.Center) {
                 if(i==opt.paper) Icon(Icons.Default.Check,null,Modifier.size(17.dp),tint=accent)
             }
         }
@@ -154,6 +154,23 @@ fun Panel(book: Book,index: Int,section: Int,opt: Options,saved: Boolean,speakin
     }
     Label("Giãn dòng   ${opt.spacing}%")
     Slider(opt.spacing.toFloat(),{opt.spacing=it.toInt();opt.save()},valueRange=120f..220f)
+    Row(verticalAlignment=Alignment.CenterVertically) {
+        Label("Độ sáng   ${if(opt.light<0) "theo máy" else "${opt.light}%"}")
+        Spacer(Modifier.weight(1f))
+        Text("Theo máy",fontSize=14.sp)
+        Switch(opt.light<0,{opt.light=if(it) -1 else 60;opt.save()},Modifier.padding(start=8.dp))
+    }
+    if(opt.light>=0) Slider(opt.light.toFloat(),{opt.light=it.roundToInt();opt.save()},valueRange=5f..100f)
+    Label("Nghe: tốc độ   ${opt.rate}%")
+    Slider(opt.rate.toFloat(),{opt.rate=it.roundToInt();opt.save()},valueRange=50f..200f,steps=14)
+    Label("Nghe: tông giọng   ${opt.pitch}%")
+    Slider(opt.pitch.toFloat(),{opt.pitch=it.roundToInt();opt.save()},valueRange=50f..200f,steps=14)
+    Label("Hẹn giờ tắt")
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+        listOf(0,15,30,45,60,90).forEach { m ->
+            FilterChip(opt.timer==m,{opt.timer=m;opt.save()},{Text(if(m==0) "Không" else "$m'")})
+        }
+    }
 }
 
 

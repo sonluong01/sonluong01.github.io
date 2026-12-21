@@ -37,7 +37,8 @@ class Speech(private val context: Context) {
         engine=null
     }
 
-    fun read(rows: List<Block>) {
+    /** [done] chạy khi đọc hết ([true]) hoặc không phát được ([false]); không chạy khi bị [stop]. */
+    fun read(rows: List<Block>, opt: Options, done: (Boolean)->Unit) {
         stop()
         val token=generation
         active=true
@@ -47,11 +48,15 @@ class Speech(private val context: Context) {
             if(token!=generation) return
             Toast.makeText(context,"Không phát được. Hãy kiểm tra giọng tiếng Việt ngoại tuyến.",Toast.LENGTH_LONG).show()
             stop()
+            done(false)
         }
         fun next() {
             if(token!=generation) return
-            if(!chunks.hasNext()) stop()
-            else if(engine?.speak(chunks.next(),TextToSpeech.QUEUE_ADD,null,"chapter")==TextToSpeech.ERROR) fail()
+            if(!chunks.hasNext()) { stop(); done(true); return }
+            // Đọc lại mỗi đoạn để chỉnh tốc độ/tông giữa chừng có tác dụng ngay đoạn sau.
+            engine?.setSpeechRate(opt.rate/100f)
+            engine?.setPitch(opt.pitch/100f)
+            if(engine?.speak(chunks.next(),TextToSpeech.QUEUE_ADD,null,"chapter")==TextToSpeech.ERROR) fail()
         }
         engine=TextToSpeech(context) { status ->
             main.post {

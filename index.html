@@ -158,13 +158,22 @@
     <div class="modes"><button data-mode="pages">Lật trang</button><button data-mode="scroll">Cuộn dọc</button></div>
     <label for="size">Cỡ chữ <output id="sizeValue"></output></label>
     <input id="size" type="range" min="14" max="40">
-    <strong>Màu nền</strong><div id="papers"></div>
+    <strong id="paperLabel">Màu nền</strong><div id="papers"></div>
     <label for="font">Font chữ</label><select id="font">
       <option value="reader">Avenir Next / Nunito</option><option value="system">Hệ thống</option>
       <option value="serif">Có chân</option><option value="mono">Đơn cách</option>
     </select>
     <label for="spacing">Giãn dòng <output id="spacingValue"></output></label>
     <input id="spacing" type="range" min="120" max="220" step="1">
+    <strong>Nghe</strong>
+    <label for="rate">Tốc độ <output id="rateValue"></output></label>
+    <input id="rate" type="range" min="50" max="200" step="10">
+    <label for="pitch">Tông giọng <output id="pitchValue"></output></label>
+    <input id="pitch" type="range" min="50" max="200" step="10">
+    <label for="timer">Hẹn giờ tắt</label><select id="timer">
+      <option value="0">Không</option><option value="15">15 phút</option><option value="30">30 phút</option>
+      <option value="45">45 phút</option><option value="60">60 phút</option><option value="90">90 phút</option>
+    </select>
     <div id="libraryOptions"><button data-act="theme" data-symbol="moon">Giao diện sáng/tối</button>
       <button data-act="refresh" data-symbol="refresh">Cập nhật thư viện</button>
       <button data-act="clear" data-symbol="reset">Xóa toàn bộ lịch sử đọc</button></div>

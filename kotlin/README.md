@@ -11,6 +11,6 @@ Gradle đóng gói danh mục, mục lục và các chương từ `../books`. C�
 
 Nếu có `../NovelFever-1.4.4/base.apk` hoặc biến môi trường `READER_FONT_APK` trỏ tới APK cá nhân, tác vụ art lấy phông Avenir Next. Nếu thiếu, dùng phông hệ thống. Chỉ phân phối khi có quyền sử dụng phông và sách.
 
-Chạm giữa trang để mở bảng điều khiển. Kéo thêm qua đầu hoặc cuối chương rồi thả để đổi chương. Nút Nghe dùng giọng tiếng Việt ngoại tuyến có sẵn trên máy. Khi thoát chương hoặc đưa ứng dụng xuống nền, âm thanh sẽ dừng.
+Chạm giữa trang để mở bảng điều khiển. Kéo thêm qua đầu hoặc cuối chương rồi thả để đổi chương. Nút Nghe dùng giọng tiếng Việt ngoại tuyến có sẵn trên máy, nghe hết chương thì đánh dấu đã đọc và tự sang chương sau. Tốc độ, tông giọng và hẹn giờ tắt nằm trong Cài đặt. Khi rời trình đọc, đổi chương bằng tay hoặc đưa ứng dụng xuống nền, âm thanh sẽ dừng. Màn hình luôn sáng khi đang đọc.
 
 Bánh răng ở menu chính mở Cài đặt với đoạn văn xem trước. Cài đặt này dùng chung với bánh răng trong chương. Khi lật trang, vuốt ngang hoặc chạm hai bên để chuyển trang. Chạm giữa để mở bảng Thông tin.

@@ -59,7 +59,9 @@ const LS = {
   get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
-let settings = {theme:'dark',fontSize:21,font:'reader',spacing:156,mode:'scroll',...LS.get('reader-settings',{})};
+let settings = {theme:'dark',fontSize:21,font:'reader',spacing:156,mode:'scroll',ttsRate:100,ttsPitch:100,ttsTimer:0,...LS.get('reader-settings',{})};
+// Bản cũ chỉ có một màu nền; giữ nó cho chế độ đang bật, chế độ kia dùng mặc định.
+if ('paper' in settings) { settings[effTheme()==='dark'?'paperNight':'paperDay'] = settings.paper; delete settings.paper; }
 const marks = LS.get('reader-marks',{});
 /* progress[bookId] = { i, ratio, read: [chương đã đọc], resetAt, updatedAt } */
 let progress = LS.get('reader-progress', {});
@@ -586,6 +588,7 @@ function showView(v){
   closeSheet(); hideHint(); resetEdge();
   document.querySelectorAll('.old-page').forEach(node=>node.remove());
   currentView = v;
+  keepAwake(v === 'reader');
   applyFont();
   $('#view-library').hidden = v !== 'library';
   $('#view-detail').hidden  = v !== 'detail';

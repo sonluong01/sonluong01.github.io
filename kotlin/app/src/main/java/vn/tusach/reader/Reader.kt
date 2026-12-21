@@ -31,13 +31,26 @@ val papers = listOf(Color.White, Color(0xfff4f4f4),Color(0xfff6e5e5),Color(0xfff
     Color(0xffb6ac98),Color(0xffbdaaa3),bar,Color.Black)
 
 class Options(val prefs: SharedPreferences) {
-    var paper by mutableIntStateOf(prefs.getInt("paper",6))
+    // Bản cũ chỉ có một màu nền "paper"; nó quyết định đang ở ngày hay đêm và giữ màu cho chế độ đó.
+    private val legacy = prefs.getInt("paper",6)
+    var night by mutableStateOf(prefs.getBoolean("nightMode",legacy>=6))
+    var paperDay by mutableIntStateOf(prefs.getInt("paperDay",if(legacy<6) legacy else 0))
+    var paperNight by mutableIntStateOf(prefs.getInt("paperNight",if(legacy>=6) legacy else 6))
+    val paper get() = if(night) paperNight else paperDay
     var size by mutableIntStateOf(prefs.getInt("size",21))
     var spacing by mutableIntStateOf(prefs.getInt("spacing",156))
     var font by mutableIntStateOf(prefs.getInt("font",0))
     var pages by mutableStateOf(prefs.getBoolean("pages",false))
+    var rate by mutableIntStateOf(prefs.getInt("ttsRate",100))
+    var pitch by mutableIntStateOf(prefs.getInt("ttsPitch",100))
+    var timer by mutableIntStateOf(prefs.getInt("ttsTimer",0))
+    /** Phần trăm độ sáng màn hình khi đọc; -1 = theo máy. */
+    var light by mutableIntStateOf(prefs.getInt("brightness",-1))
+    fun pick(i: Int) { if(night) paperNight=i else paperDay=i; save() }
     fun save() {
-        prefs.edit().putBoolean("pages",pages).putInt("paper",paper).putInt("size",size).putInt("spacing",spacing).putInt("font",font).apply()
+        prefs.edit().putBoolean("pages",pages).putBoolean("nightMode",night).putInt("paperDay",paperDay).putInt("paperNight",paperNight)
+            .putInt("size",size).putInt("spacing",spacing).putInt("font",font)
+            .putInt("ttsRate",rate).putInt("ttsPitch",pitch).putInt("ttsTimer",timer).putInt("brightness",light).apply()
     }
 }
 
@@ -63,20 +76,48 @@ fun Reader(book: Book,prefs: SharedPreferences,start: Int,home: () -> Unit,exit:
     var auto by remember { mutableStateOf(false) }
     var saved by remember(index) { mutableStateOf(index in prefs.marks(id)) }
     val speech = remember { Speech(ctx) }
-    val lifecycle = (ctx as MainActivity).lifecycle
+    // Đang nghe: hết chương thì tự đọc sang chương sau, cho tới khi bấm Dừng, hết giờ hẹn hay hết sách.
+    var listening by remember { mutableStateOf(false) }
+    var deadline by remember { mutableLongStateOf(0L) }
+    fun quiet() { listening=false; deadline=0L; speech.stop() }
+    val activity = ctx as MainActivity
+    val lifecycle = activity.lifecycle
     DisposableEffect(Unit) {
         val listener = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
-                speech.stop()
+                quiet()
                 auto = false
             }
         }
         lifecycle.addObserver(listener)
         onDispose { lifecycle.removeObserver(listener); speech.stop() }
     }
-    fun jump(i: Int, ratio:Float=0f) {
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
+    LaunchedEffect(opt.light) {
+        activity.window.attributes = activity.window.attributes.apply {
+            screenBrightness = if (opt.light < 0) android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE else opt.light/100f
+        }
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            activity.window.attributes = activity.window.attributes.apply {
+                screenBrightness = android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            }
+        }
+    }
+    LaunchedEffect(deadline) {
+        if (deadline == 0L) return@LaunchedEffect
+        delay(deadline - System.currentTimeMillis())
+        quiet()
+        android.widget.Toast.makeText(ctx,"Hết giờ hẹn, đã dừng đọc.",android.widget.Toast.LENGTH_SHORT).show()
+    }
+    fun jump(i: Int, ratio:Float=0f, keepListening:Boolean=false) {
         if (i !in book.chapters.indices) return
-        speech.stop()
+        if (keepListening) speech.stop() else quiet()
         auto = false
         menu = -1
         if (i != index) {
@@ -90,6 +131,24 @@ fun Reader(book: Book,prefs: SharedPreferences,start: Int,home: () -> Unit,exit:
     val blocks by produceState<Pair<Int,List<Block>>?>(null,index,reload) {
         val i = index
         value = i to withContext(Dispatchers.IO) { parse(ctx.assets.read("${book.dir}/${book.chapters[i].file}")) }
+    }
+    LaunchedEffect(blocks,listening) {
+        val (i,rows) = blocks ?: return@LaunchedEffect
+        if (!listening || i != index || speech.active) return@LaunchedEffect
+        speech.read(rows,opt) { finished ->
+            if (!finished) quiet()
+            else {
+                prefs.finish(id,i)
+                if (i < book.chapters.lastIndex) jump(i+1,keepListening=true) else quiet()
+            }
+        }
+    }
+    var hint by remember { mutableStateOf(!prefs.getBoolean("readerHint",false)) }
+    LaunchedEffect(Unit) {
+        if (!hint) return@LaunchedEffect
+        prefs.edit().putBoolean("readerHint",true).apply()
+        delay(3500)
+        hint = false
     }
     var percent by remember { mutableIntStateOf(0) }
     BackHandler(menu>=0) { menu = if (menu==2) 0 else -1 }
@@ -117,6 +176,11 @@ fun Reader(book: Book,prefs: SharedPreferences,start: Int,home: () -> Unit,exit:
                 }
             }
         }
+        AnimatedVisibility(hint && menu<0, Modifier.align(Alignment.BottomCenter).padding(bottom=26.dp),
+            enter=fadeIn(),exit=fadeOut()) {
+            Text("Chạm giữa trang để mở bảng điều khiển",Modifier.background(Color(0xe6303030),RoundedCornerShape(20.dp))
+                .padding(18.dp,10.dp),color=Color.White,fontSize=14.sp)
+        }
         val open=menu>=0
         AnimatedVisibility(open, enter=fadeIn(tween(250)),exit=fadeOut(tween(200))) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha=.54f)).pointerInput(Unit){detectTapGestures {menu=-1}})
@@ -125,16 +189,20 @@ fun Reader(book: Book,prefs: SharedPreferences,start: Int,home: () -> Unit,exit:
             exit=slideOutVertically(tween(200)){it}) {
             var section by remember { mutableIntStateOf(0) }
             if (open) section=menu
-            Panel(book,index,section,opt,saved,speech.active,{menu=it},{jump(it)},{ action ->
+            Panel(book,index,section,opt,saved,listening,{menu=it},{jump(it)},{ action ->
                 when(action) {
                     0 -> { opt.pages=false; opt.save(); auto=true; menu=-1 }
                     1 -> { saved=prefs.toggleMark(id,index) }
                     2 -> {
-                        if (speech.active) speech.stop() else blocks?.second?.let { speech.read(it) }
+                        if (listening) quiet()
+                        else {
+                            listening=true
+                            deadline=if(opt.timer>0) System.currentTimeMillis()+opt.timer*60_000L else 0L
+                        }
                         menu=-1
                     }
                     3 -> { reload++; menu=-1 }
-                    4 -> { opt.paper=if(opt.paper<6) 6 else 0; opt.save();menu=-1 }
+                    4 -> { opt.night=!opt.night; opt.save();menu=-1 }
                     5 -> exit()
                     6 -> home()
                 }

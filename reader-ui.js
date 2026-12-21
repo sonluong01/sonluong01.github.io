@@ -56,7 +56,9 @@ const papers = ['#ffffff','#f4f4f4','#f6e5e5','#f7f1e4','#b6ac98','#bdaaa3','#27
 const faces = {reader:'"Avenir Next", Avenir, Nunito, sans-serif',system:'system-ui',serif:'Georgia, serif',mono:'monospace'};
 function applyFont(){
   const root=document.documentElement.style;
-  const k=settings.paper ?? (effTheme()==='dark'?6:0);
+  const night=effTheme()==='dark';
+  const k=night?settings.paperNight??6:settings.paperDay??0;
+  $('#paperLabel').textContent=night?'Màu nền ban đêm':'Màu nền ban ngày';
   root.setProperty('--reader-bg',papers[k]);
   root.setProperty('--reader-text',k===6?'#8c8c8f':k===7?'#d6d6d6':'#352f29');
   root.setProperty('--reader-font',faces[settings.font] || faces.reader);
@@ -66,6 +68,9 @@ function applyFont(){
   $('#spacing').value=settings.spacing;
   $('#spacingValue').value=settings.spacing+'%';
   $('#font').value=settings.font;
+  $('#rate').value=settings.ttsRate; $('#rateValue').value=settings.ttsRate+'%';
+  $('#pitch').value=settings.ttsPitch; $('#pitchValue').value=settings.ttsPitch+'%';
+  $('#timer').value=settings.ttsTimer;
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===settings.mode));
   document.querySelectorAll('[data-paper]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.paper===k));
   document.body.classList.toggle('paginated',settings.mode==='pages' && currentView==='reader');
@@ -129,30 +134,56 @@ function autoRead(){
   };
   autoFrame=requestAnimationFrame(tick);
 }
-let speechToken=0;
+let speechToken=0, sleepTimer;
 function stopSpeech(){
   speechToken++;
   if(speaking) window.speechSynthesis.cancel();
   speaking=false;
 }
-function narrate(){
-  if(speaking) return stopSpeech();
+// Hẹn giờ tính từ lúc bấm Nghe và giữ nguyên khi tự sang chương sau.
+function narrate(cont=false){
+  if(speaking && !cont) return stopSpeech();
   const synth=window.speechSynthesis;
   const voice=synth?.getVoices().find(v=>/^vi/i.test(v.lang)&&v.localService);
   if(!voice) return toast('Cần giọng tiếng Việt ngoại tuyến trên thiết bị.');
+  if(!cont){
+    clearTimeout(sleepTimer);
+    if(settings.ttsTimer) sleepTimer=setTimeout(()=>{if(speaking){stopSpeech();toast('Hết giờ hẹn, đã dừng đọc.');}},settings.ttsTimer*60000);
+  }
   const lines=prose().innerText.match(/[\s\S]{1,220}(?:\s|$)|[\s\S]{1,220}/g)||[];
   const token=++speechToken;
-  function next(){
+  speaking=true;
+  async function step(){
     if(token!==speechToken) return;
-    if(!lines.length) return stopSpeech();
-    speaking=true;
+    if(!lines.length){
+      const i=R.i;
+      markRead(i);
+      if(i>=R.meta.nCh-1) return stopSpeech();
+      await loadChapter(i+1,0,1);
+      // loadChapter tự dừng lượt này đúng một lần; dừng thêm nghĩa là người đọc đã bấm Dừng hay đổi chương.
+      if(token+1===speechToken && R.i===i+1) narrate(true);
+      return;
+    }
     const message=new SpeechSynthesisUtterance(lines.shift());
     message.voice=voice; message.lang=voice.lang;
-    message.onend=next;
+    message.rate=settings.ttsRate/100; message.pitch=settings.ttsPitch/100;
+    message.onend=step;
     message.onerror=()=>{if(token===speechToken){stopSpeech();toast('Không phát được giọng đọc.');}};
     synth.speak(message);
   }
-  next();
+  step();
+}
+
+// Giữ màn hình sáng khi đang ở trình đọc. Trình duyệt tự nhả khoá khi ẩn tab, nên phải xin lại khi quay về.
+let wakeLock=null;
+async function keepAwake(on){
+  if(!on){ wakeLock?.release().catch(()=>{}); wakeLock=null; return; }
+  if(wakeLock || !navigator.wakeLock || document.hidden) return;
+  try{
+    const lock=await navigator.wakeLock.request('screen');
+    if(currentView!=='reader' || wakeLock){ lock.release().catch(()=>{}); return; }
+    wakeLock=lock; lock.onrelease=()=>{ if(wakeLock===lock) wakeLock=null; };
+  }catch{}
 }
 
 // Dùng cột CSS để giữ nguyên các dòng và định dạng HTML khi lật trang.
@@ -190,21 +221,20 @@ function wireUI(){
   $('#size').oninput=e=>configure({fontSize:+e.target.value});
   $('#spacing').oninput=e=>configure({spacing:+e.target.value});
   $('#font').onchange=e=>configure({font:e.target.value});
+  $('#rate').oninput=e=>configure({ttsRate:+e.target.value});
+  $('#pitch').oninput=e=>configure({ttsPitch:+e.target.value});
+  $('#timer').onchange=e=>configure({ttsTimer:+e.target.value});
   const names=['Trắng','Xám nhạt','Hồng','Kem','Nâu nhạt','Hồng đất','Xám đậm','Đen'];
   $('#papers').innerHTML=papers.map((value,i)=>`<button data-paper="${i}" style="background:${value}" aria-label="${names[i]}"></button>`).join('');
   applyFont();
   $('#sheet').onclick=async e=>{
     const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.panel) return openSheet(b.dataset.panel);
-    if(b.dataset.paper!=null) return configure({paper:+b.dataset.paper});
+    if(b.dataset.paper!=null) return configure({[effTheme()==='dark'?'paperNight':'paperDay']:+b.dataset.paper});
     if(b.dataset.mode) return configure({mode:b.dataset.mode});
     const act=b.dataset.act;
     if(act==='mark') return toggleMark(R.id,R.i);
-    if(act==='theme'){
-      if(currentView==='library') configure({theme:effTheme()==='dark'?'light':'dark'});
-      else configure({paper:(settings.paper??(effTheme()==='dark'?6:0))>=6?0:6});
-      return;
-    }
+    if(act==='theme') return configure({theme:effTheme()==='dark'?'light':'dark'});
     closeSheet();
     if(act==='auto') autoRead();
     if(act==='listen') narrate();
@@ -230,6 +260,6 @@ function wireUI(){
   window.addEventListener('resize',()=>{if(isPaged() && R.meta) positionAt(prog(R.id)?.ratio||0);});
   window.addEventListener('pointerdown',stopAuto,{passive:true});
   window.addEventListener('wheel',stopAuto,{passive:true});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAuto();stopSpeech();}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAuto();stopSpeech();} else keepAwake(currentView==='reader');});
   window.speechSynthesis?.getVoices();
 }

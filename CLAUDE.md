@@ -89,7 +89,8 @@ tiến độ và dấu ✓ đã lưu** (chúng lưu theo chỉ số), sửa nộ
     biến khỏi catalog. `DB_VER` = 1.
 
 Chương được đánh dấu **đã đọc** khi cuộn tới ≥90%, khi bấm sang chương sau lúc đã
-cuộn quá nửa, hoặc ngay lập tức nếu chương ngắn tới mức không cuộn được (`scrollable()`).
+cuộn quá nửa, ngay lập tức nếu chương ngắn tới mức không cuộn được (`scrollable()`), hoặc
+khi nút Nghe đọc hết chương (rồi tự sang chương sau, xem `narrate()`).
 
 ## Conventions that matter
 
