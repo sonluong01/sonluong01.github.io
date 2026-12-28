@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides</title>
+<meta name="description" content="Walkthrough game, có checklist tick được lưu trên máy.">
+<style>
+:root{
+  --bg:#f7f5f0; --panel:#ffffff; --ink:#1d1f24; --muted:#5d636e; --line:#e2ded4;
+  --accent:#2f5fb3; --accent-soft:#e6eefb; --done:#2e8b57;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --panel:#1d2026; --ink:#e7e9ee; --muted:#9aa1ad; --line:#2e323a;
+    --accent:#7ea6ff; --accent-soft:#1f2a40; --done:#5fcf8f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1d2026; --ink:#e7e9ee; --muted:#9aa1ad; --line:#2e323a;
+  --accent:#7ea6ff; --accent-soft:#1f2a40; --done:#5fcf8f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+main{max-width:720px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;margin:0 0 4px}
+.meta{font-size:14px;color:var(--muted);margin:0 0 20px}
+ul.guides{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.guides a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+ul.guides a:hover{border-color:var(--accent);background:var(--accent-soft)}
+ul.guides strong{display:block;font-size:17px}
+ul.guides span{font-size:14px;color:var(--muted)}
+.bar{height:6px;margin-top:10px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--done)}
+.prog{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+  <h1>Guides</h1>
+  <p class="meta">Walkthrough game. Dấu tick lưu trong trình duyệt của từng máy. <a href="../">← Tủ sách</a></p>
+  <ul class="guides">
+    <!-- data-key = the guide's localStorage KEY; data-total = its unique checklist IDs -->
+    <li><a href="ff3-pixel-remaster-100.html" data-key="ff3pr-100" data-total="709">
+      <strong>Final Fantasy III Pixel Remaster — 100%</strong>
+      <span>Steam · rương, hidden item, bestiary, achievement, missable, boss, job & level</span>
+      <span class="prog"></span>
+      <div class="bar"><i></i></div>
+    </a></li>
+  </ul>
+</main>
+<script>
+document.querySelectorAll('a[data-key]').forEach(a => {
+  let n = 0;
+  try { n = Object.keys(JSON.parse(localStorage.getItem(a.dataset.key)) || {}).length; } catch (e) {}
+  const total = +a.dataset.total;
+  if (!n) return;
+  a.querySelector('.prog').textContent = ` · ${n}/${total} (${Math.floor(n / total * 100)}%)`;
+  a.querySelector('.bar i').style.width = Math.min(100, n / total * 100) + '%';
+});
+</script>
+</body>
+</html>
