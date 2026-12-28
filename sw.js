@@ -44,7 +44,8 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;                // leave cross-origin alone
 
   // catalog: network-first, nếu không sách mới thêm trên server sẽ không bao giờ hiện
-  if (req.cache === 'reload' || url.pathname.endsWith('/library.json')) {
+  // guides/ cũng vậy: trang độc lập, không có ?v=rev nên cache-first sẽ giữ bản cũ mãi
+  if (req.cache === 'reload' || url.pathname.endsWith('/library.json') || url.pathname.includes('/guides/')) {
     e.respondWith(fetch(req).then(res => save(req, res)).catch(() => caches.match(req)));
     return;
   }
